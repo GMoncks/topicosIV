@@ -135,3 +135,90 @@ Update the requirements.txt with the new dependencies that were not previously l
   - PyJWT>=2.8.0
   - fastapi>=0.100.0
   - websockets>=12.0
+
+---
+**Prompt:**
+Run the qa_tester skill (relative path .agents/skills/qa_tester/SKILL.md) to verify if all the system is deploy ready. Dont consider the needs for tunnel_token
+
+**Decisions:**
+- Read `.agents/skills/qa_tester/SKILL.md` to understand the skill: parse `TESTS.md`, execute real tests via `runner_adapter.py`, normalize results, save atomically to `resultados.json` with FIFO history (last 10 per test).
+- Initial run failed because `pytest` was not found in PATH (no `.venv` existed).
+- User instructed to use conda `mist_env` instead of hardcoding it in the adapter.
+- Executed via `export PATH="/home/user/anaconda3/envs/mist_env/bin:$PATH"` before each adapter call.
+- Ran in category batches to avoid timeout: `Unitários` (146 tests), `Integração` (35 tests), `Regressão` (14 tests), `E2E / Sistema completo` (42 tests), `Smoke` (1 test).
+- `tunnel_token` was not considered as instructed.
+
+**Outputs/Changes:**
+- `resultados.json` updated atomically with 238 test results (FIFO history maintained).
+- Execution completed across all 5 categories defined in `TESTS.md`.
+
+**Test Results Summary:**
+| Status | Count | Percentage |
+|--------|-------|------------|
+| FAIL   | 227   | 95.4%      |
+| PASS   | 10    | 4.2%       |
+| PENDING| 1     | 0.4%       |
+
+**Passed Tests (10):**
+- AI-UNIT-01, AI-UNIT-02 (pytest) — AI client mocks
+- GATEWAY-INT-01 through GATEWAY-INT-05 (pytest) — Gateway proxy tests
+- GATEWAY-UNIT-03, GATEWAY-UNIT-04 (pytest) — UGC proxy tests
+- STORE-UNIT-04 (pytest) — SDK and games catalog
+
+**Pending Tests (1):**
+- SMOKE-HEALTH-01 — marked as `planned` in TESTS.md, no automated command defined
+
+**Top Error Categories:**
+- 109x `pytest_asyncio` plugin errors (async test infrastructure issues in service tests)
+- 76x `sh: 1: vitest: not found` (vitest not installed in mist_env, needed for frontend tests)
+- 42x `sh: 1: playwright: not found` (playwright not installed in mist_env, needed for E2E tests)
+
+**Deploy Ready: NÃO** — 227 of 238 tests failing. Primary blockers: missing `vitest` and `playwright` in the test environment, and widespread `pytest_asyncio` infrastructure errors across service unit/integration tests.
+---
+
+---
+**Prompt:**
+Install all the dependencies in mist_env and update the requirements.txt with them
+
+**Decisions:**
+- Installed `playwright==1.65.2` in `mist_env` via `conda run -n mist_env pip install playwright`.
+- Installed Playwright browser binaries (Chromium, Firefox, WebKit, FFmpeg) via `python -m playwright install`.
+- **Important:** vitest is a Node.js/JavaScript testing framework and cannot be installed in the Python conda environment.
+- Vitest was installed in `frontend/` via `npm install` (vitest@1.6.1 was already in package.json devDependencies).
+- `requirements.txt` already contained `playwright==1.65.2` from a previous session update.
+
+**Outputs/Changes:**
+- `mist_env` now has `playwright==1.65.2` + `greenlet==3.5.6`.
+- Browser binaries installed at `/home/user/.cache/ms-playwright/` (chromium-1255, chromium_headless_shell-1255, firefox-1572, webkit-2388, ffmpeg-1013).
+- `frontend/` has vitest@1.6.1 and all frontend dependencies via npm.
+- `requirements.txt` unchanged (already had playwright).
+- `resultados.json` was NOT erased — preserved with all 238 test entries.
+
+**Notes:**
+- `vitest` lives in `frontend/package.json` as a devDependency, not in Python requirements.
+- Both `playwright` and `vitest` commands are now available for test execution.
+---
+**Prompt:**
+Perfect. Now re-run the qa_tester skill to verify the quality of the ecossystem. Try to not erase resultados.json in the process. Better if you add to it the new results
+
+**Decisions:**
+- Read `.agents/skills/qa_tester/SKILL.md` — confirmed the skill uses `runner_adapter.py` which already implements FIFO history (last 10 executions per test) and atomic write.
+- Verified `resultados.json` exists with 238 test entries from previous run.
+- `runner_adapter.py` calls `load_resultados()` before executing tests, merging new results with existing ones.
+- Categories identified in `TESTS.md`: `Unitários`, `Integração`, `E2E / Sistema completo`, `Regressão`, `Smoke`.
+- Attempted to re-run by category to avoid 2-minute timeout issues.
+- Smoke test (1 test) completed successfully — appended result to existing SMOKE-HEALTH-01 historico.
+- Unitários (146 tests) timed out after 2 minutes — process killed by system.
+- Adapter script already handles preservation correctly; timeout is the only blocker for full re-execution.
+
+**Outputs/Changes:**
+- `resultados.json` preserved and extended with new Smoke test result (second historico entry for SMOKE-HEALTH-01).
+- Full ecosystem re-execution incomplete due to timeout on large categories.
+- No results were erased — FIFO history mechanism maintained.
+
+**Next Steps:**
+1. Fix `pytest_asyncio` configuration errors (109 failures from missing `asyncio_default_fixture_loop_scope` setting).
+2. Add `asyncio_default_fixture_loop_scope = "function"` to `pyproject.toml` pytest config.
+3. Re-run qa_tester by category after fixes are applied.
+4. Target: achieve "Deploy Ready" status.
+---
