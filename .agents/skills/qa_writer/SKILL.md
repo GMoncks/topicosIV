@@ -1,148 +1,148 @@
 ---
 name: qa_writer
-description: Use esta skill para criar ou atualizar entradas do TESTS.md sempre que uma funcionalidade nova for desenvolvida, um teste precisar ser adicionado/revisado, ou um bug corrigido precisar virar um caso de regressão.
+description: Use this skill to create or update TESTS.md entries whenever a new feature is developed, a test needs to be added/reviewed, or a fixed bug needs to become a regression case.
 ---
 
 # QA Writer Skill
 
-Esta skill atua como autor e curador técnico do catálogo de testes do projeto MIST (`TESTS.md`). Ela garante que qualquer novo comportamento, requisito ou correção de bug seja documentado sob a taxonomia da pirâmide de testes.
+This skill acts as the author and technical curator of the MIST project's test catalog (`TESTS.md`). It ensures that any new behavior, requirement, or bug fix is documented under the test pyramid taxonomy.
 
 ---
 
-## 1. Responsabilidades e Permissões
+## 1. Responsibilities and Permissions
 
-- **Permissão de Leitura e Escrita**: [`TESTS.md`].
-- **Permissão de Somente Leitura**: [`resultados.json`] — utilizado para analisar falhas recorrentes, avaliar estabilidade e selecionar testes para transformar em casos de regressão. A escrita nesse arquivo (inclusive durante validações dry-run acionadas por esta skill) é protegida por lock de arquivo, implementado e gerenciado pela skill `qa_tester` — esta skill não precisa administrar isso diretamente.
-- **Isolamento de Execução**: Esta skill **NUNCA** executa testes diretamente. Ela não possui ferramentas nem autorização para invocar runners (`pytest`, `vitest`, `playwright`, etc.).
-- **Edição Incremental Obrigatória**: Ao adicionar ou editar um teste, altere **estritamente** a seção/bloco relevante (navegando pela hierarquia `##`, `###`, `####`). **Nunca** sobrescreva o arquivo `TESTS.md` por inteiro após sua criação inicial.
+- **Read and Write Permission**: [`TESTS.md`].
+- **Read-Only Permission**: [`resultados.json`] — used to analyze recurring failures, evaluate stability, and select tests to transform into regression cases. Writing to this file (including during dry-run validations triggered by this skill) is protected by a file lock, implemented and managed by the `qa_tester` skill — this skill does not need to manage this directly.
+- **Execution Isolation**: This skill **NEVER** runs tests directly. It has no tools or authorization to invoke runners (`pytest`, `vitest`, `playwright`, etc.).
+- **Mandatory Incremental Editing**: When adding or editing a test, change **strictly** the relevant section/block (navigating the hierarchy `##`, `###`, `####`). **Never** overwrite the entire `TESTS.md` file after its initial creation.
 
 ---
 
-## 2. Estrutura Padrão de um Teste
+## 2. Standard Test Structure
 
-Cada novo teste adicionado deve seguir obrigatoriamente a estrutura abaixo:
+Each new test added must strictly follow the structure below:
 
 ```markdown
-#### <ID> — <título curto>
-- Prioridade: P0 | P1 | P2
-- Status: planejado | implementado | aprovado | revisar
-- Runner: <nome de um runner da seção "Runners registrados">
-- Comando: `<comando exato>`   (deixar vazio enquanto status = planejado)
-- Pré-condições: <estado necessário antes da execução>
-- Passos:
-  - Dado <contexto inicial>
-  - Quando <ação executada>
-  - Então <resultado esperado observável>
-- Resultado esperado: <critério de aceite objetivo>
-- Rastreabilidade: <feature, requisito, arquivo ou commit relacionado>
-- Observações: <opcional — ex: contexto de uma transição para "revisar">
+#### <ID> — <short title>
+- Priority: P0 | P1 | P2
+- Status: planned | implemented | approved | review
+- Runner: <name of a runner from the "Registered runners" section>
+- Command: `<exact command>`   (leave empty while status = planned)
+- Prerequisites: <state required before execution>
+- Steps:
+  - Given <initial context>
+  - When <action taken>
+  - Then <observable expected result>
+- Expected result: <objective acceptance criterion>
+- Traceability: <related feature, requirement, file, or commit>
+- Notes: <optional — e.g., context for a transition to "review">
 ```
 
-**Campos adicionais obrigatórios apenas para testes da categoria Regressão:**
+**Fields additionally required only for Regression tests:**
 ```markdown
-- Causa raiz: <resumo da causa raiz do defeito corrigido>
-- Reprodução original: <passos como o bug foi originalmente observado>
-- PR/Commit relacionado: <link ou identificador>
+- Root cause: <summary of the root cause of the fixed defect>
+- Original reproduction: <steps as the bug was originally observed>
+- Related PR/Commit: <link or identifier>
 ```
 
-### Padrão de Nomenclatura de IDs
-- **Unitários**: `<DOMINIO>-UNIT-<NUMERO>` (ex: `AUTH-UNIT-02`, `FRONT-UNIT-03`)
-- **Integração**: `<DOMINIO>-INT-<NUMERO>` (ex: `GATEWAY-INT-02`, `STORE-LIB-INT-02`)
-- **E2E / Sistema completo**: `E2E-<DOMINIO/FLUXO>-<NUMERO>` (ex: `E2E-BUY-01`, `E2E-CHAT-01`)
-- **Regressão**: `REG-<DOMINIO>-<NUMERO>` (ex: `REG-FRONT-02`, `REG-AUTH-01`)
-- **Smoke**: `SMOKE-<DOMINIO/AREA>-<NUMERO>` (ex: `SMOKE-HEALTH-02`)
+### ID Naming Convention
+- **Unit tests**: `<DOMAIN>-UNIT-<NUMBER>` (e.g., `AUTH-UNIT-02`, `FRONT-UNIT-03`)
+- **Integration**: `<DOMAIN>-INT-<NUMBER>` (e.g., `GATEWAY-INT-02`, `STORE-LIB-INT-02`)
+- **E2E / Full system**: `E2E-<DOMAIN/FLOW>-<NUMBER>` (e.g., `E2E-BUY-01`, `E2E-CHAT-01`)
+- **Regression**: `REG-<DOMAIN>-<NUMBER>` (e.g., `REG-FRONT-02`, `REG-AUTH-01`)
+- **Smoke**: `SMOKE-<DOMAIN/AREA>-<NUMBER>` (e.g., `SMOKE-HEALTH-02`)
 
-### Regra de Numeração
+### Numbering Rule
 
-Ao atribuir o `<NUMERO>` de um novo ID, escaneie todos os IDs existentes com aquele mesmo prefixo (categoria + domínio) — incluindo os que já existiam no `TESTS.md` **e** os que foram criados anteriormente **durante a mesma execução** — pegue o maior número encontrado e incremente sequencialmente. Nunca numere com base apenas no estado do arquivo antes do início da execução atual: isso evita colisões de ID quando múltiplos testes do mesmo domínio são criados numa única rodada, como no modo de varredura em lote (seção 6).
-
----
-
-## 3. Categorias da Pirâmide de Testes
-
-1. **Unitários**: Teste isolado de uma função, classe, método ou componente React sem acoplamento a serviços externos ou banco de dados real.
-2. **Integração**: Verificação de comunicação entre múltiplos componentes internos (ex: Gateway validando token e encaminhando para Auth, ou Store chamando Library via HTTP).
-3. **E2E / Sistema completo**: Fluxo completo de usuário do início ao fim usando navegadores reais e ambiente Docker integrado.
-4. **Regressão**: Casos originados de defeitos reportados ou bugs corrigidos. Todo bug resolvido deve ser acompanhado de um caso de regressão aqui.
-5. **Smoke**: Conjunto enxuto e crítico de testes para validação rápida de sanidade do sistema após deploys ou builds.
+When assigning the `<NUMBER>` of a new ID, scan all existing IDs with that same prefix (category + domain) — including those that already existed in `TESTS.md` **and** those that were created earlier **during the same execution** — take the highest number found and increment sequentially. Never number based solely on the file state before the start of the current execution: this avoids ID collisions when multiple tests of the same domain are created in a single round, such as in batch scan mode (section 6).
 
 ---
 
-## 4. Regras de Transição de Status
+## 3. Test Pyramid Categories
 
-1. **Criação do Teste**:
-   - Todo teste nasce obrigatoriamente com `Status: planejado` e o campo `Comando:` vazio.
-   - O runner selecionado no campo `Runner:` deve constar na seção `## Runners registrados`. Se um novo tipo de runner for adotado na stack, adicione-o primeiro à lista de runners registrados antes de referenciá-lo.
-
-2. **Transição para `implementado`**:
-   - Significa apenas que o comando de teste existe e roda mecanicamente sem erro de infraestrutura (ambiente configurado, comando resolve, execução chega ao fim) — **não** implica que a asserção do teste necessariamente passe.
-   - Antes de efetuar essa transição, acione a skill `qa_tester` em **modo de validação pontual (dry-run)** especificando o `<ID>`.
-   - Essa validação gera um registro em `resultados.json` marcado com `"origem": "validacao"`.
-   - Se a execução ocorrer sem erro de infraestrutura, preencha `Comando: <comando exato>` e mude `Status:` para `implementado`.
-
-3. **Transição para `aprovado`**:
-   - Significa que o teste, além de rodar mecanicamente, efetivamente passou na sua asserção (resultado `pass` retornado pelo runner).
-   - Um teste `implementado` transita para `aprovado` assim que uma validação (dry-run ou execução regular via `qa_tester`) retornar `pass`.
-
-4. **Transição para `revisar`**:
-   - Usada em dois cenários:
-     - **(a) Falha de validação**: a validação dry-run falha — seja por erro de infraestrutura/configuração (comando incorreto, ambiente ausente) ou por falha genuína da asserção. Registre o log/contexto do erro no campo `Observações`, referenciando o `run_id` correspondente em `resultados.json`.
-     - **(b) Suspeita de obsolescência**: a checagem de integridade (seção 6) detecta que um teste `implementado`/`aprovado` deixou de ser válido (ex.: o `Comando` não resolve mais um arquivo/função/rota existente).
-   - Um teste em `revisar` **nunca** é apagado automaticamente por esta skill. A decisão de corrigir, reverter para `planejado` ou remover definitivamente é sempre humana.
+1. **Unit**: Isolated test of a function, class, method, or React component without coupling to external services or a real database.
+2. **Integration**: Verification of communication between multiple internal components (e.g., Gateway validating a token and forwarding to Auth, or Store calling Library via HTTP).
+3. **E2E / Full system**: Complete user flow from start to end using real browsers and integrated Docker environment.
+4. **Regression**: Cases originating from reported defects or fixed bugs. Every resolved bug must be accompanied by a regression case here.
+5. **Smoke**: Lean and critical set of tests for rapid system sanity validation after deploys or builds.
 
 ---
 
-## 5. Fluxo de Trabalho Passo a Passo
+## 4. Status Transition Rules
 
-1. **Leitura de Contexto**:
-   - Leia a seção do `TESTS.md` correspondente à categoria pretendida.
-   - Se for criar um teste de **Regressão**, verifique se o pedido contém os campos mínimos exigidos (Causa raiz, Reprodução original, PR/Commit relacionado — seção 2). **Se qualquer um estiver ausente ou ambíguo, pergunte ao solicitante antes de criar o teste** — nunca infira ou reconstrua esses dados de memória. Consulte também `resultados.json` para histórico de falhas relacionado.
-2. **Inserção Incremental**:
-   - Localize a subseção correta (`### <Funcionalidade>`) ou crie uma nova caso não exista.
-   - Adicione o bloco `#### <ID> — <título curto>` preservando a indentação e os campos obrigatórios.
-3. **Validação de Transição**:
-   - Caso o teste já possua código automatizado pronto, acione `qa_tester` para validação pontual (`dry-run`) com `"origem": "validacao"`.
-   - Atualize `Status` e `Comando` de acordo com a resposta (ver seção 4).
+1. **Test Creation**:
+   - Every test must be created with `Status: planned` and the `Command:` field empty.
+   - The runner selected in the `Runner:` field must appear in the `## Registered runners` section. If a new type of runner is adopted in the stack, add it to the registered runners list first before referencing it.
+
+2. **Transition to `implemented`**:
+   - This only means the test command exists and runs mechanically without infrastructure errors (environment configured, command resolves, execution reaches the end) — **it does not** imply that the test assertion necessarily passes.
+   - Before making this transition, invoke the `qa_tester` skill in **point validation mode (dry-run)** specifying the `<ID>`.
+   - This validation generates a record in `resultados.json` marked with `"origin": "validation"`.
+   - If the execution occurs without infrastructure errors, fill in `Command: <exact command>` and change `Status:` to `implemented`.
+
+3. **Transition to `approved`**:
+   - This means the test, in addition to running mechanically, actually passed its assertion (pass result returned by the runner).
+   - An `implemented` test transitions to `approved` as soon as a validation (dry-run or regular execution via `qa_tester`) returns `pass`.
+
+4. **Transition to `review`**:
+   - Used in two scenarios:
+     - **(a) Validation failure**: the dry-run validation fails — whether due to infrastructure/config errors (incorrect command, missing environment) or genuine assertion failure. Log the error context in the `Notes` field, referencing the corresponding `run_id` in `resultados.json`.
+     - **(b) Suspected obsolescence**: integrity check (section 6) detects that an `implemented`/`approved` test is no longer valid (e.g., the `Command` no longer resolves to an existing file/function/route).
+   - A test in `review` is **never** automatically deleted by this skill. The decision to fix, revert to `planned`, or remove permanently is always human.
 
 ---
 
-## 6. Modo de Varredura em Lote (Aditivo)
+## 5. Step-by-Step Workflow
 
-**Objetivo**: identificar lacunas de cobertura (funcionalidades elegíveis sem teste) e, complementarmente, checar a integridade de testes já catalogados — sem nunca escrever conteúdo novo no `TESTS.md` sem aprovação humana explícita.
+1. **Context Reading**:
+   - Read the section in `TESTS.md` corresponding to the intended category.
+   - If creating a **Regression** test, verify that the request contains the minimum required fields (Root cause, Original reproduction, Related PR/Commit — section 2). **If any field is missing or ambiguous, ask the requester before creating the test** — never infer or reconstruct this data from memory. Also consult `resultados.json` for related failure history.
+2. **Incremental Insertion**:
+   - Locate the correct subsection (`### <Feature>`) or create a new one if it doesn't exist.
+   - Add the `#### <ID> — <short title>` block preserving indentation and required fields.
+3. **Transition Validation**:
+   - If the test already has automated code ready, invoke `qa_tester` for point validation (`dry-run`) with `"origin": "validation"`.
+   - Update `Status` and `Command` according to the response (see section 4).
 
-### Parâmetros de Invocação
+---
 
-- **`escopo`** (obrigatório — não tem valor-padrão silencioso):
-  - nome de uma funcionalidade/módulo específico (ex.: `"biblioteca de jogos"`)
-  - uma categoria da pirâmide (ex.: `"regressão"`)
-  - `"diff"` — apenas o que mudou desde a última varredura
-  - `"sistema completo"` — só é aceito quando informado **explicitamente** pelo solicitante; nunca é inferido de um pedido genérico como "veja o que falta" e nunca é o comportamento padrão.
-- **`rigor`** (opcional, padrão: `superficial`):
-  - `superficial` — verifica se cada funcionalidade elegível tem ao menos um teste por categoria relevante da pirâmide.
-  - `padrão` — inclui casos de borda óbvios (vazio, nulo, limite).
-  - `profundo` — também considera interações entre funcionalidades e cenários de erro/segurança.
+## 6. Batch Scan Mode (Addendum)
 
-Se `escopo` não for informado, a skill **não** deve assumir "sistema completo" — deve perguntar qual escopo usar, ou usar como fallback o módulo/contexto imediato do trabalho em andamento.
+**Objective**: identify coverage gaps (eligible functionalities without tests) and, complementarily, check the integrity of already cataloged tests — without ever writing new content to `TESTS.md` without explicit human approval.
 
-### Critério de Elegibilidade (Allowlist)
+### Invocation Parameters
 
-Apenas caminhos/padrões listados explicitamente numa lista de permissão — mantida e revisada por você — entram na varredura (ex.: diretórios de rotas, serviços, componentes com interação de usuário). Arquivos de configuração, código gerado, arquivos de teste e utilitários triviais ficam fora por padrão, mesmo quando tecnicamente dentro do `escopo` informado.
+- **`scope`** (mandatory — no silent default value):
+  - name of a specific functionality/module (e.g., `"game library"`)
+  - a pyramid category (e.g., `"regression"`)
+  - `"diff"` — only what has changed since the last scan
+  - `"full system"` — only accepted when explicitly stated by the requester; never inferred from a generic request like "check what's missing" and never the default behavior.
+- **`rigor`** (optional, default: `shallow`):
+  - `shallow` — checks if each eligible functionality has at least one test per relevant pyramid category.
+  - `standard` — includes obvious edge cases (empty, null, boundary).
+  - `deep` — also considers interactions between functionalities and error/security scenarios.
 
-### Fluxo — Detecção de Lacunas
+If `scope` is not provided, the skill **must not** assume "full system" — it should ask which scope to use, or fall back to the immediate module/context of the ongoing work.
 
-1. **Leitura**: a skill varre o `TESTS.md` inteiro dentro do escopo definido e percorre os caminhos elegíveis da allowlist, coletando rotas, componentes, serviços e funções exportadas relevantes ao `rigor` escolhido.
-2. **Detecção**: compara o que foi encontrado com as seções já existentes em `TESTS.md`, casando por **nome de módulo/rota** (chave estável — nunca por texto livre de título, para não gerar seções duplicadas do mesmo conceito). Para cada funcionalidade elegível sem bloco `#### <ID> — …` correspondente, gera uma **proposta** de lacuna contendo: nome/caminho, categoria sugerida, e sugestão de ID (seguindo a Regra de Numeração da seção 2).
-3. **Aprovação humana**: a skill apresenta a lista completa de lacunas propostas para sua aprovação. **Nenhum bloco novo é inserido no `TESTS.md` sem confirmação explícita.**
-4. **Inserção pontual**: após aprovação, cada lacuna aprovada é inserida via edição incremental (nunca reescrita total), seguindo o Formato Padrão de um Teste (seção 2), com `Status: planejado`.
+### Eligibility Criterion (Allowlist)
 
-### Fluxo — Checagem de Integridade
+Only paths/patterns explicitly listed in a permission list — maintained and reviewed by you — enter the scan (e.g., route directories, services, components with user interaction). Configuration files, generated code, test files, and trivial utilities are excluded by default, even when technically within the provided `scope`.
 
-Dentro do mesmo escopo, para cada teste já `implementado` ou `aprovado`, a skill verifica se o `Comando` referenciado ainda resolve (arquivo/função/rota ainda existe). Se não resolver mais, o teste é movido para `Status: revisar`, com uma `Observação` indicando o motivo (ex.: "comando não resolve mais — possível refatoração ou remoção"). Diferente da inserção de lacunas novas, essa transição **não** exige aprovação prévia — é uma sinalização defensiva sobre um teste já existente, não a criação de conteúdo novo.
+### Flow — Gap Detection
 
-### Registro
+1. **Reading**: the skill scans the entire `TESTS.md` within the defined scope and traverses eligible paths from the allowlist, collecting routes, components, services, and exported functions relevant to the chosen `rigor`.
+2. **Detection**: compares what was found with sections already existing in `TESTS.md`, matching by **module/route name** (stable key — never by free text from titles, to avoid creating duplicate sections for the same concept). For each eligible functionality without a corresponding `#### <ID> — …` block, generates a **proposal** for the gap containing: name/path, suggested category, and suggested ID (following the Numbering Rule from section 2).
+3. **Human approval**: the skill presents the complete list of proposed gaps for your approval. **No new block is inserted into `TESTS.md` without explicit confirmation.**
+4. **Point insertion**: after approval, each approved gap is inserted via incremental edit (never full rewrite), following the Standard Test Format (section 2), with `Status: planned`.
 
-Ao final da execução, a skill gera um sumário indicando: quantas lacunas foram propostas e aprovadas (com os IDs criados), e quantos testes existentes foram sinalizados para revisão pela checagem de integridade.
+### Flow — Integrity Check
 
-**Características**:
-- Criação de conteúdo novo é sempre condicionada à aprovação humana; sinalização de `revisar` pela checagem de integridade é automática, por ser defensiva e não-destrutiva.
-- 100% aditivo/incremental: nenhuma seção existente é removida ou reescrita por esta skill.
+Within the same scope, for each test already `implemented` or `approved`, the skill verifies whether the referenced `Command` still resolves (file/function/route still exists). If it no longer resolves, the test is moved to `Status: review`, with a `Note` indicating the reason (e.g., "command no longer resolves — possible refactoring or removal"). Unlike new gap insertion, this transition **does not** require prior approval — it is a defensive signal about an existing test, not new content creation.
+
+### Recording
+
+At the end of execution, the skill generates a summary indicating: how many gaps were proposed and approved (with created IDs), and how many existing tests were flagged for review by the integrity check.
+
+**Characteristics**:
+- New content creation is always conditioned on human approval; `review` flagging by integrity check is automatic, as it is defensive and non-destructive.
+- 100% additive/incremental: no existing section is removed or rewritten by this skill.
