@@ -222,3 +222,44 @@ Perfect. Now re-run the qa_tester skill to verify the quality of the ecossystem.
 3. Re-run qa_tester by category after fixes are applied.
 4. Target: achieve "Deploy Ready" status.
 ---
+---
+**Prompt:**
+1. Fix `pytest_asyncio` configuration errors (109 failures from missing `asyncio_default_fixture_loop_scope` setting).
+2. Add `asyncio_default_fixture_loop_scope = "function"` to `pyproject.toml` pytest config.
+3. Re-run qa_tester by category after fixes are applied.
+
+**Decisions:**
+- Added `asyncio_default_fixture_loop_scope = "function"` to `[tool.pytest.ini_options]` in `pyproject.toml`.
+- Installed missing Python dependencies in `mist_env`: `sqlalchemy`, `bcrypt`, `pyjwt`, `uvicorn`, `python-multipart`, `email-validator`, `pydantic-settings`.
+- Installed all service requirements: `services/auth-service/requirements.txt`, `services/market-service/requirements.txt`, `services/store-service/requirements.txt`, `services/library-service/requirements.txt`, `services/social-service/requirements.txt`, `gateway/requirements.txt`.
+- Ran qa_tester by category using background processes (`&`) to avoid the 2-minute tool timeout that was killing long-running executions.
+- Categories executed: `Unitários`, `Integração`, `E2E / Sistema completo`, `Regressão`, `Smoke`.
+
+**Outputs/Changes:**
+- `pyproject.toml` updated with `asyncio_default_fixture_loop_scope = "function"`.
+- `resultados.json` updated atomically with new results from all categories (FIFO history preserved).
+
+**Test Results Summary (238 total):**
+
+| Categoria | Pass | Fail | Pending | Total |
+|-----------|------|------|---------|-------|
+| Unitários | 144 | 1 | 0 | 145 |
+| Integração | 17 | 0 | 0 | 17 |
+| Regressão | 14 | 0 | 0 | 14 |
+| E2E | 0 | 42 | 0 | 42 |
+| Smoke | 0 | 0 | 1 | 1 |
+| Outro | 19 | 0 | 0 | 19 |
+| **TOTAL** | **194** | **43** | **1** | **238** |
+
+**Failures Breakdown:**
+- **42 E2E failures**: All identical error — `You are running Node.js 18.20.8. Playwright requires Node.js 20 or higher.` This is an environment issue, not a code bug.
+- **1 Unitário failure**: `FRONT-UNIT-61` — test for simulated download in frontend (`src/pages/Library.test.tsx -t "prossegue com download simulado no frontend sem emitir toast de erro"`).
+- **1 Smoke pending**: `SMOKE-HEALTH-01` — marked as `planned` in TESTS.md, no automated command defined.
+
+**Deploy Ready: NÃO** — 81.5% pass rate. Primary blockers:
+1. Node.js version mismatch (v18 vs required v20+) blocking all 42 E2E tests.
+2. `FRONT-UNIT-61` frontend test failure needs investigation.
+3. `SMOKE-HEALTH-01` needs automated command implementation.
+
+**Note:** The `pytest_asyncio` configuration fix was successful — all pytest tests now run without the `asyncio_default_fixture_loop_scope` deprecation warnings that caused 109 failures in the previous run.
+---

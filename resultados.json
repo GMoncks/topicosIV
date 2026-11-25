@@ -8,6 +8,20 @@
         "duracao_ms": 1006,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:16:52.307159+00:00",
+        "status": "pass",
+        "duracao_ms": 2097,
+        "erro": null,
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2144,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -19,6 +33,13 @@
         "status": "fail",
         "duracao_ms": 972,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1463,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -32,6 +53,13 @@
         "duracao_ms": 1118,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1310,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -43,6 +71,13 @@
         "status": "fail",
         "duracao_ms": 1123,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2002,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -56,6 +91,13 @@
         "duracao_ms": 1221,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1705,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -67,6 +109,13 @@
         "status": "fail",
         "duracao_ms": 1528,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1782,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -80,6 +129,13 @@
         "duracao_ms": 1279,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2361,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -91,6 +147,13 @@
         "status": "fail",
         "duracao_ms": 1129,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1894,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -104,6 +167,13 @@
         "duracao_ms": 1110,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1447,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -115,6 +185,13 @@
         "status": "fail",
         "duracao_ms": 1249,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2388,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -128,6 +205,13 @@
         "duracao_ms": 1081,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1467,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -139,6 +223,13 @@
         "status": "fail",
         "duracao_ms": 1017,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1183,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -152,6 +243,13 @@
         "duracao_ms": 1561,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1410,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -163,6 +261,13 @@
         "status": "fail",
         "duracao_ms": 1077,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2348,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -176,6 +281,13 @@
         "duracao_ms": 925,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1966,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -187,6 +299,13 @@
         "status": "fail",
         "duracao_ms": 1037,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1903,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -200,6 +319,13 @@
         "duracao_ms": 1132,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1968,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -211,6 +337,13 @@
         "status": "fail",
         "duracao_ms": 1077,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1539,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -224,6 +357,13 @@
         "duracao_ms": 1150,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1238,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -235,6 +375,13 @@
         "status": "fail",
         "duracao_ms": 1162,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 916,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -248,6 +395,13 @@
         "duracao_ms": 1020,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 976,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -259,6 +413,13 @@
         "status": "fail",
         "duracao_ms": 1082,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1164,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -272,6 +433,13 @@
         "duracao_ms": 1207,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1606,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -282,6 +450,13 @@
         "run_id": "2026-11-25T19:56:08.949355+00:00",
         "status": "pass",
         "duracao_ms": 564,
+        "erro": null,
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 414,
         "erro": null,
         "origem": "execucao"
       }
@@ -296,6 +471,13 @@
         "duracao_ms": 1103,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1360,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -307,6 +489,13 @@
         "status": "fail",
         "duracao_ms": 1231,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1459,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -320,6 +509,13 @@
         "duracao_ms": 1298,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1579,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -331,6 +527,13 @@
         "status": "fail",
         "duracao_ms": 1377,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1543,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -344,6 +547,13 @@
         "duracao_ms": 1371,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1672,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -355,6 +565,13 @@
         "status": "fail",
         "duracao_ms": 1218,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1577,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -368,6 +585,13 @@
         "duracao_ms": 999,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1534,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -379,6 +603,13 @@
         "status": "fail",
         "duracao_ms": 944,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1249,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -392,6 +623,13 @@
         "duracao_ms": 1035,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 889,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -403,6 +641,13 @@
         "status": "fail",
         "duracao_ms": 1157,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1086,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -416,6 +661,13 @@
         "duracao_ms": 685,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 708,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -427,6 +679,13 @@
         "status": "fail",
         "duracao_ms": 1115,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1251,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -440,6 +699,13 @@
         "duracao_ms": 1233,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1722,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -451,6 +717,13 @@
         "status": "fail",
         "duracao_ms": 958,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1590,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -464,6 +737,13 @@
         "duracao_ms": 788,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1754,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -475,6 +755,13 @@
         "status": "fail",
         "duracao_ms": 855,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1521,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -488,6 +775,13 @@
         "duracao_ms": 931,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1435,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -499,6 +793,13 @@
         "status": "fail",
         "duracao_ms": 893,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1717,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -512,6 +813,13 @@
         "duracao_ms": 1068,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1179,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -523,6 +831,13 @@
         "status": "fail",
         "duracao_ms": 1035,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1033,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -536,6 +851,13 @@
         "duracao_ms": 980,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1158,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -547,6 +869,13 @@
         "status": "fail",
         "duracao_ms": 1223,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1105,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -560,6 +889,13 @@
         "duracao_ms": 878,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1027,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -571,6 +907,13 @@
         "status": "fail",
         "duracao_ms": 1148,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1146,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -584,6 +927,13 @@
         "duracao_ms": 1062,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1251,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -595,6 +945,13 @@
         "status": "fail",
         "duracao_ms": 1252,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1497,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -608,6 +965,13 @@
         "duracao_ms": 926,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1831,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -618,6 +982,13 @@
         "run_id": "2026-11-25T19:56:08.949355+00:00",
         "status": "pass",
         "duracao_ms": 486,
+        "erro": null,
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 517,
         "erro": null,
         "origem": "execucao"
       }
@@ -632,6 +1003,13 @@
         "duracao_ms": 431,
         "erro": null,
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 437,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -643,6 +1021,13 @@
         "status": "fail",
         "duracao_ms": 1003,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1226,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -656,6 +1041,13 @@
         "duracao_ms": 1024,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1219,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -667,6 +1059,13 @@
         "status": "fail",
         "duracao_ms": 1046,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1378,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -680,6 +1079,13 @@
         "duracao_ms": 1321,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1380,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -691,6 +1097,13 @@
         "status": "fail",
         "duracao_ms": 1069,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1266,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -704,6 +1117,13 @@
         "duracao_ms": 976,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1355,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -715,6 +1135,13 @@
         "status": "fail",
         "duracao_ms": 957,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1299,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -728,6 +1155,13 @@
         "duracao_ms": 949,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1202,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -739,6 +1173,13 @@
         "status": "fail",
         "duracao_ms": 941,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1322,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -752,6 +1193,13 @@
         "duracao_ms": 946,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1313,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -763,6 +1211,13 @@
         "status": "fail",
         "duracao_ms": 1132,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1284,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -776,6 +1231,13 @@
         "duracao_ms": 1134,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1337,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -787,6 +1249,13 @@
         "status": "fail",
         "duracao_ms": 1621,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1289,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -800,6 +1269,13 @@
         "duracao_ms": 1103,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1373,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -811,6 +1287,13 @@
         "status": "fail",
         "duracao_ms": 1067,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1360,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -824,6 +1307,13 @@
         "duracao_ms": 903,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1408,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -835,6 +1325,13 @@
         "status": "fail",
         "duracao_ms": 932,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1266,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -848,6 +1345,13 @@
         "duracao_ms": 940,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1309,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -859,6 +1363,13 @@
         "status": "fail",
         "duracao_ms": 1049,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1325,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -872,6 +1383,13 @@
         "duracao_ms": 1154,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1457,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -884,6 +1402,13 @@
         "duracao_ms": 1299,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1399,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -894,6 +1419,13 @@
         "run_id": "2026-11-25T19:56:08.949355+00:00",
         "status": "pass",
         "duracao_ms": 1219,
+        "erro": null,
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1088,
         "erro": null,
         "origem": "execucao"
       }
@@ -908,6 +1440,13 @@
         "duracao_ms": 998,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1361,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -919,6 +1458,13 @@
         "status": "fail",
         "duracao_ms": 920,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1388,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -932,6 +1478,13 @@
         "duracao_ms": 885,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1697,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -943,6 +1496,13 @@
         "status": "fail",
         "duracao_ms": 881,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1413,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -956,6 +1516,13 @@
         "duracao_ms": 989,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1518,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -966,6 +1533,13 @@
         "run_id": "2026-11-25T19:56:08.949355+00:00",
         "status": "pass",
         "duracao_ms": 924,
+        "erro": null,
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 887,
         "erro": null,
         "origem": "execucao"
       }
@@ -980,6 +1554,13 @@
         "duracao_ms": 181,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2209,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -991,6 +1572,13 @@
         "status": "fail",
         "duracao_ms": 237,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2144,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1004,6 +1592,13 @@
         "duracao_ms": 186,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2544,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1015,6 +1610,13 @@
         "status": "fail",
         "duracao_ms": 182,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2411,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1028,6 +1630,13 @@
         "duracao_ms": 219,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1781,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1039,6 +1648,13 @@
         "status": "fail",
         "duracao_ms": 203,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1559,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1052,6 +1668,13 @@
         "duracao_ms": 193,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1656,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1063,6 +1686,13 @@
         "status": "fail",
         "duracao_ms": 181,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1558,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1076,6 +1706,13 @@
         "duracao_ms": 175,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1802,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1087,6 +1724,13 @@
         "status": "fail",
         "duracao_ms": 178,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1834,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1100,6 +1744,13 @@
         "duracao_ms": 187,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1917,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1111,6 +1762,13 @@
         "status": "fail",
         "duracao_ms": 179,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1958,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1124,6 +1782,13 @@
         "duracao_ms": 187,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1931,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1135,6 +1800,13 @@
         "status": "fail",
         "duracao_ms": 215,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1857,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1148,6 +1820,13 @@
         "duracao_ms": 225,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1888,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1159,6 +1838,13 @@
         "status": "fail",
         "duracao_ms": 165,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1610,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1172,6 +1858,13 @@
         "duracao_ms": 183,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2556,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1183,6 +1876,13 @@
         "status": "fail",
         "duracao_ms": 163,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1858,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1196,6 +1896,13 @@
         "duracao_ms": 196,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1922,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1207,6 +1914,13 @@
         "status": "fail",
         "duracao_ms": 183,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2022,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1220,6 +1934,13 @@
         "duracao_ms": 153,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1810,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1231,6 +1952,13 @@
         "status": "fail",
         "duracao_ms": 164,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 3612,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1244,6 +1972,13 @@
         "duracao_ms": 159,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1862,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1255,6 +1990,13 @@
         "status": "fail",
         "duracao_ms": 143,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1813,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1268,6 +2010,13 @@
         "duracao_ms": 168,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2287,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1279,6 +2028,13 @@
         "status": "fail",
         "duracao_ms": 227,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1965,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1292,6 +2048,13 @@
         "duracao_ms": 263,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2163,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1303,6 +2066,13 @@
         "status": "fail",
         "duracao_ms": 183,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2161,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1316,6 +2086,13 @@
         "duracao_ms": 152,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1839,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1327,6 +2104,13 @@
         "status": "fail",
         "duracao_ms": 178,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2295,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1340,6 +2124,13 @@
         "duracao_ms": 171,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1889,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1351,6 +2142,13 @@
         "status": "fail",
         "duracao_ms": 155,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1883,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1364,6 +2162,13 @@
         "duracao_ms": 165,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1708,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1375,6 +2180,13 @@
         "status": "fail",
         "duracao_ms": 201,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1880,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1388,6 +2200,13 @@
         "duracao_ms": 194,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2033,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1399,6 +2218,13 @@
         "status": "fail",
         "duracao_ms": 180,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2190,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1412,6 +2238,13 @@
         "duracao_ms": 160,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1821,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1423,6 +2256,13 @@
         "status": "fail",
         "duracao_ms": 161,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1942,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1436,6 +2276,13 @@
         "duracao_ms": 289,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1982,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1447,6 +2294,13 @@
         "status": "fail",
         "duracao_ms": 277,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2378,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1460,6 +2314,13 @@
         "duracao_ms": 228,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2419,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1471,6 +2332,13 @@
         "status": "fail",
         "duracao_ms": 220,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2022,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1484,6 +2352,13 @@
         "duracao_ms": 244,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2340,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1495,6 +2370,13 @@
         "status": "fail",
         "duracao_ms": 193,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 2370,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1508,6 +2390,13 @@
         "duracao_ms": 256,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1815,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1519,6 +2408,13 @@
         "status": "fail",
         "duracao_ms": 204,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1972,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1532,6 +2428,13 @@
         "duracao_ms": 188,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1939,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1543,6 +2446,13 @@
         "status": "fail",
         "duracao_ms": 212,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1868,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1556,6 +2466,13 @@
         "duracao_ms": 164,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1704,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1567,6 +2484,13 @@
         "status": "fail",
         "duracao_ms": 167,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1732,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1580,6 +2504,13 @@
         "duracao_ms": 163,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1710,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1591,6 +2522,13 @@
         "status": "fail",
         "duracao_ms": 214,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1653,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1604,6 +2542,13 @@
         "duracao_ms": 169,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1802,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1615,6 +2560,13 @@
         "status": "fail",
         "duracao_ms": 158,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1748,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1628,6 +2580,13 @@
         "duracao_ms": 165,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1930,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1639,6 +2598,13 @@
         "status": "fail",
         "duracao_ms": 158,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1956,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1652,6 +2618,13 @@
         "duracao_ms": 162,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1580,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1663,6 +2636,13 @@
         "status": "fail",
         "duracao_ms": 164,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1879,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1676,6 +2656,13 @@
         "duracao_ms": 166,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1603,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1687,6 +2674,13 @@
         "status": "fail",
         "duracao_ms": 167,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1855,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1700,6 +2694,13 @@
         "duracao_ms": 140,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "fail",
+        "duracao_ms": 2834,
+        "erro": "\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[1m\u001b[7m Failed Tests 1 \u001b[27m\u001b[22m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[31m\u001b[1m\u001b[7m FAIL \u001b[27m\u001b[22m\u001b[39m src/pages/Library.test.tsx\u001b[2m > \u001b[22mLibrary Page Component (D-04 & D-05)\u001b[2m > \u001b[22mprossegue com download simulado no frontend sem emitir toast de erro quando o jogo não possui pacote binário no backend (jogos não-MIST)\n\u001b[31m\u001b[1mTestingLibraryElementError\u001b[22m: Unable to find an element with the text: The Blood of the Dawnwalker. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.\n\nIgnored nodes: comments, script, style\n\u001b[36m<body>\u001b[31m\n  \u001b[36m<div>\u001b[31m\n    \u001b[36m<main\u001b[31m\n      \u001b[33mclass\u001b[31m=\u001b[32m\"p-8 pb-24 max-w-[1600px] mx-auto text-white\"\u001b[31m\n    \u001b[36m>\u001b[31m\n      \u001b[36m<div\u001b[31m\n        \u001b[33mclass\u001b[31m=\u001b[32m\"flex flex-col items-center justify-center py-24 px-4 text-center bg-brand-card/40 rounded-3xl border border-gray-800 shadow-2xl max-w-2xl mx-auto my-12\"\u001b[31m\n      \u001b[36m>\u001b[31m\n        \u001b[36m<div\u001b[31m\n          \u001b[33mclass\u001b[31m=\u001b[32m\"w-20 h-20 rounded-2xl bg-brand-purple/20 border border-brand-purple/40 text-brand-purple flex items-center justify-center text-4xl mb-6 shadow-[0_0_30px_rgba(160,32,240,0.2)]\"\u001b[31m\n        \u001b[36m>\u001b[31m\n          \u001b[36m<i\u001b[31m\n            \u001b[33mclass\u001b[31m=\u001b[32m\"fa-solid fa-lock\"\u001b[31m\n          \u001b[36m/>\u001b[31m\n        \u001b[36m</div>\u001b[31m\n        \u001b[36m<h2\u001b[31m\n          \u001b[33mclass\u001b[31m=\u001b[32m\"text-3xl font-display font-black text-white mb-3\"\u001b[31m\n        \u001b[36m>\u001b[31m\n          \u001b[0mFaça login para ver sua biblioteca\u001b[0m\n        \u001b[36m</h2>\u001b[31m\n        \u001b[36m<p\u001b[31m\n          \u001b[33mclass\u001b[31m=\u001b[32m\"text-gray-400 text-sm max-w-md mb-8 leading-relaxed\"\u001b[31m\n        \u001b[36m>\u001b[31m\n          \u001b[0mConecte-se com sua conta MIST para acessar todos os seus jogos adquiridos, acompanhar o progresso de conquistas e gerenciar instalações.\u001b[0m\n        \u001b[36m</p>\u001b[31m\n        \u001b[36m<button\u001b[31m\n          \u001b[33mclass\u001b[31m=\u001b[32m\"bg-brand-purple hover:bg-brand-purpleDark text-white font-bold py-3.5 px-8 rounded-xl transition shadow-lg shadow-brand-purple/30 flex items-center gap-2 cursor-pointer text-base\"\u001b[31m\n          \u001b[33mtype\u001b[31m=\u001b[32m\"button\"\u001b[31m\n        \u001b[36m>\u001b[31m\n          \u001b[36m<i\u001b[31m\n            \u001b[33mclass\u001b[31m=\u001b[32m\"fa-solid fa-arrow-right-to-bracket\"\u001b[31m\n          \u001b[36m/>\u001b[31m\n          \u001b[0mEntrar na Minha Conta\u001b[0m\n        \u001b[36m</button>\u001b[31m\n      \u001b[36m</div>\u001b[31m\n    \u001b[36m</main>\u001b[31m\n  \u001b[36m</div>\u001b[31m\n\u001b[36m</body>\u001b[31m\n\nIgnored nodes: comments, script, style\n\u001b[36m<html>\u001b[31m\n  \u001b[36m<head />\u001b[31m\n  \u001b[36m<body>\u001b[31m\n    \u001b[36m<div>\u001b[31m\n      \u001b[36m<main\u001b[31m\n        \u001b[33mclass\u001b[31m=\u001b[32m\"p-8 pb-24 max-w-[1600px] mx-auto text-white\"\u001b[31m\n      \u001b[36m>\u001b[31m\n        \u001b[36m<div\u001b[31m\n          \u001b[33mclass\u001b[31m=\u001b[32m\"flex flex-col items-center justify-center py-24 px-4 text-center bg-brand-card/40 rounded-3xl border border-gray-800 shadow-2xl max-w-2xl mx-auto my-12\"\u001b[31m\n        \u001b[36m>\u001b[31m\n          \u001b[36m<div\u001b[31m\n            \u001b[33mclass\u001b[31m=\u001b[32m\"w-20 h-20 rounded-2xl bg-brand-purple/20 border border-brand-purple/40 text-brand-purple flex items-center justify-center text-4xl mb-6 shadow-[0_0_30px_rgba(160,32,240,0.2)]\"\u001b[31m\n          \u001b[36m>\u001b[31m\n            \u001b[36m<i\u001b[31m\n              \u001b[33mclass\u001b[31m=\u001b[32m\"fa-solid fa-lock\"\u001b[31m\n            \u001b[36m/>\u001b[31m\n          \u001b[36m</div>\u001b[31m\n          \u001b[36m<h2\u001b[31m\n            \u001b[33mclass\u001b[31m=\u001b[32m\"text-3xl font-display font-black text-white mb-3\"\u001b[31m\n          \u001b[36m>\u001b[31m\n            \u001b[0mFaça login para ver sua biblioteca\u001b[0m\n          \u001b[36m</h2>\u001b[31m\n          \u001b[36m<p\u001b[31m\n            \u001b[33mclass\u001b[31m=\u001b[32m\"text-gray-400 text-sm max-w-md mb-8 leading-relaxed\"\u001b[31m\n          \u001b[36m>\u001b[31m\n            \u001b[0mConecte-se com sua conta MIST para acessar todos os seus jogos adquiridos, acompanhar o progresso de conquistas e gerenciar instalações.\u001b[0m\n          \u001b[36m</p>\u001b[31m\n          \u001b[36m<button\u001b[31m\n            \u001b[33mclass\u001b[31m=\u001b[32m\"bg-brand-purple hover:bg-brand-purpleDark text-white font-bold py-3.5 px-8 rounded-xl transition shadow-lg shadow-brand-purple/30 flex items-center gap-2 cursor-pointer text-base\"\u001b[31m\n            \u001b[33mtype\u001b[31m=\u001b[32m\"button\"\u001b[31m\n          \u001b[36m>\u001b[31m\n            \u001b[36m<i\u001b[31m\n              \u001b[33mclass\u001b[31m=\u001b[32m\"fa-solid fa-arrow-right-to-bracket\"\u001b[31m\n            \u001b[36m/>\u001b[31m\n            \u001b[0mEntrar na Minha Conta\u001b[0m\n          \u001b[36m</button>\u001b[31m\n        \u001b[36m</div>\u001b[31m\n      \u001b[36m</main>\u001b[31m\n    \u001b[36m</div>\u001b[31m\n  \u001b[36m</body>\u001b[31m\n\u001b[36m</html>\u001b[31m\u001b[39m\n\u001b[90m \u001b[2m❯\u001b[22m Proxy.waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:\u001b[2m163:27\u001b[22m\u001b[39m\n\u001b[36m \u001b[2m❯\u001b[22m src/pages/Library.test.tsx:\u001b[2m288:11\u001b[22m\u001b[39m\n    \u001b[90m286| \u001b[39m    \u001b[34mrender\u001b[39m(\u001b[33m<\u001b[39m\u001b[33mLibrary\u001b[39m \u001b[33m/\u001b[39m\u001b[33m>\u001b[39m)\u001b[33m;\u001b[39m\n    \u001b[90m287| \u001b[39m\n    \u001b[90m288| \u001b[39m    \u001b[35mawait\u001b[39m \u001b[34mwaitFor\u001b[39m(() \u001b[33m=>\u001b[39m {\n    \u001b[90m   | \u001b[39m          \u001b[31m^\u001b[39m\n    \u001b[90m289| \u001b[39m      \u001b[34mexpect\u001b[39m(screen\u001b[33m.\u001b[39m\u001b[34mgetByText\u001b[39m(\u001b[32m'The Blood of the Dawnwalker'\u001b[39m))\u001b[33m.\u001b[39m\u001b[34mtoBeInTh\u001b[39m…\n    \u001b[90m290| \u001b[39m    })\u001b[33m;\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+        "origem": "execucao"
       }
     ]
   },
@@ -1711,6 +2712,13 @@
         "status": "fail",
         "duracao_ms": 166,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1906,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1724,6 +2732,13 @@
         "duracao_ms": 151,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1576,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1735,6 +2750,13 @@
         "status": "fail",
         "duracao_ms": 142,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1714,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1748,6 +2770,13 @@
         "duracao_ms": 152,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:27:46.834557+00:00",
+        "status": "pass",
+        "duracao_ms": 1732,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1758,6 +2787,13 @@
         "run_id": "2026-11-25T19:59:09.588622+00:00",
         "status": "pass",
         "duracao_ms": 857,
+        "erro": null,
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 899,
         "erro": null,
         "origem": "execucao"
       }
@@ -1772,6 +2808,13 @@
         "duracao_ms": 786,
         "erro": null,
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 946,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1782,6 +2825,13 @@
         "run_id": "2026-11-25T19:59:09.588622+00:00",
         "status": "pass",
         "duracao_ms": 797,
+        "erro": null,
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 971,
         "erro": null,
         "origem": "execucao"
       }
@@ -1796,6 +2846,13 @@
         "duracao_ms": 737,
         "erro": null,
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 997,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1806,6 +2863,13 @@
         "run_id": "2026-11-25T19:59:09.588622+00:00",
         "status": "pass",
         "duracao_ms": 750,
+        "erro": null,
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 940,
         "erro": null,
         "origem": "execucao"
       }
@@ -1820,6 +2884,13 @@
         "duracao_ms": 648,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 3781,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1831,6 +2902,13 @@
         "status": "fail",
         "duracao_ms": 849,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 7595,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1844,6 +2922,13 @@
         "duracao_ms": 657,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1765,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1855,6 +2940,13 @@
         "status": "fail",
         "duracao_ms": 648,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1503,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1868,6 +2960,13 @@
         "duracao_ms": 657,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1568,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1879,6 +2978,13 @@
         "status": "fail",
         "duracao_ms": 667,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1528,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1892,6 +2998,13 @@
         "duracao_ms": 669,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1262,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1903,6 +3016,13 @@
         "status": "fail",
         "duracao_ms": 660,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1235,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1916,6 +3036,13 @@
         "duracao_ms": 714,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1378,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1927,6 +3054,13 @@
         "status": "fail",
         "duracao_ms": 926,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1266,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1940,6 +3074,13 @@
         "duracao_ms": 745,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1256,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1951,6 +3092,13 @@
         "status": "fail",
         "duracao_ms": 647,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1539,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1964,6 +3112,13 @@
         "duracao_ms": 637,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1330,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1975,6 +3130,13 @@
         "status": "fail",
         "duracao_ms": 703,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1400,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -1988,6 +3150,13 @@
         "duracao_ms": 687,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1396,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -1999,6 +3168,13 @@
         "status": "fail",
         "duracao_ms": 704,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1341,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2012,6 +3188,13 @@
         "duracao_ms": 715,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1281,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2023,6 +3206,13 @@
         "status": "fail",
         "duracao_ms": 960,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1284,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2036,6 +3226,13 @@
         "duracao_ms": 914,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1245,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2047,6 +3244,13 @@
         "status": "fail",
         "duracao_ms": 711,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1420,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2060,6 +3264,13 @@
         "duracao_ms": 680,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1650,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2071,6 +3282,13 @@
         "status": "fail",
         "duracao_ms": 707,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1478,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2084,6 +3302,13 @@
         "duracao_ms": 650,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1420,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2095,6 +3320,13 @@
         "status": "fail",
         "duracao_ms": 691,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1360,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2108,6 +3340,13 @@
         "duracao_ms": 706,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1465,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2119,6 +3358,13 @@
         "status": "fail",
         "duracao_ms": 695,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 2077,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2132,6 +3378,13 @@
         "duracao_ms": 675,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1256,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2143,6 +3396,13 @@
         "status": "fail",
         "duracao_ms": 702,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 1057,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2156,6 +3416,13 @@
         "duracao_ms": 683,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 913,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2167,6 +3434,13 @@
         "status": "fail",
         "duracao_ms": 662,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:34:40.084545+00:00",
+        "status": "pass",
+        "duracao_ms": 957,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2180,6 +3454,13 @@
         "duracao_ms": 158,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 1964,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2191,6 +3472,13 @@
         "status": "fail",
         "duracao_ms": 170,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 2791,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2204,6 +3492,13 @@
         "duracao_ms": 178,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 2849,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2215,6 +3510,13 @@
         "status": "fail",
         "duracao_ms": 160,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 2837,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2228,6 +3530,13 @@
         "duracao_ms": 165,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 3229,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2239,6 +3548,13 @@
         "status": "fail",
         "duracao_ms": 162,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 2618,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2252,6 +3568,13 @@
         "duracao_ms": 185,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 1646,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2263,6 +3586,13 @@
         "status": "fail",
         "duracao_ms": 144,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 1807,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2276,6 +3606,13 @@
         "duracao_ms": 184,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 2348,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2287,6 +3624,13 @@
         "status": "fail",
         "duracao_ms": 159,
         "erro": "sh: 1: vitest: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 1953,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2300,6 +3644,13 @@
         "duracao_ms": 834,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 1783,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2311,6 +3662,13 @@
         "status": "fail",
         "duracao_ms": 806,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 999,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2324,6 +3682,13 @@
         "duracao_ms": 161,
         "erro": "sh: 1: vitest: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 2023,
+        "erro": null,
+        "origem": "execucao"
       }
     ]
   },
@@ -2335,6 +3700,13 @@
         "status": "fail",
         "duracao_ms": 924,
         "erro": "/home/user/anaconda3/envs/mist_env/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.\nThe event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.\n\n  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:44:48.146182+00:00",
+        "status": "pass",
+        "duracao_ms": 948,
+        "erro": null,
         "origem": "execucao"
       }
     ]
@@ -2348,6 +3720,13 @@
         "duracao_ms": 146,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 216,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2359,6 +3738,13 @@
         "status": "fail",
         "duracao_ms": 181,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 221,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2372,6 +3758,13 @@
         "duracao_ms": 164,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 275,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2383,6 +3776,13 @@
         "status": "fail",
         "duracao_ms": 153,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 280,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2396,6 +3796,13 @@
         "duracao_ms": 161,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 217,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2407,6 +3814,13 @@
         "status": "fail",
         "duracao_ms": 152,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 231,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2420,6 +3834,13 @@
         "duracao_ms": 151,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 213,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2431,6 +3852,13 @@
         "status": "fail",
         "duracao_ms": 164,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 222,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2444,6 +3872,13 @@
         "duracao_ms": 142,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 232,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2455,6 +3890,13 @@
         "status": "fail",
         "duracao_ms": 153,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 230,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2468,6 +3910,13 @@
         "duracao_ms": 201,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 231,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2479,6 +3928,13 @@
         "status": "fail",
         "duracao_ms": 148,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 212,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2492,6 +3948,13 @@
         "duracao_ms": 171,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 218,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2503,6 +3966,13 @@
         "status": "fail",
         "duracao_ms": 156,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 215,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2516,6 +3986,13 @@
         "duracao_ms": 160,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 215,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2527,6 +4004,13 @@
         "status": "fail",
         "duracao_ms": 153,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 228,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2540,6 +4024,13 @@
         "duracao_ms": 146,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 238,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2551,6 +4042,13 @@
         "status": "fail",
         "duracao_ms": 162,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 221,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2564,6 +4062,13 @@
         "duracao_ms": 149,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 224,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2575,6 +4080,13 @@
         "status": "fail",
         "duracao_ms": 146,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 237,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2588,6 +4100,13 @@
         "duracao_ms": 202,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 230,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2599,6 +4118,13 @@
         "status": "fail",
         "duracao_ms": 231,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 220,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2612,6 +4138,13 @@
         "duracao_ms": 161,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 218,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2623,6 +4156,13 @@
         "status": "fail",
         "duracao_ms": 140,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 221,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2636,6 +4176,13 @@
         "duracao_ms": 155,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 218,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2647,6 +4194,13 @@
         "status": "fail",
         "duracao_ms": 192,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 224,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2660,6 +4214,13 @@
         "duracao_ms": 143,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 217,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2671,6 +4232,13 @@
         "status": "fail",
         "duracao_ms": 148,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 221,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2684,6 +4252,13 @@
         "duracao_ms": 144,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 233,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2695,6 +4270,13 @@
         "status": "fail",
         "duracao_ms": 153,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 229,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2708,6 +4290,13 @@
         "duracao_ms": 160,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 221,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2719,6 +4308,13 @@
         "status": "fail",
         "duracao_ms": 138,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 247,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2732,6 +4328,13 @@
         "duracao_ms": 158,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 272,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2743,6 +4346,13 @@
         "status": "fail",
         "duracao_ms": 146,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 243,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2756,6 +4366,13 @@
         "duracao_ms": 164,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 245,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2767,6 +4384,13 @@
         "status": "fail",
         "duracao_ms": 161,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 242,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2780,6 +4404,13 @@
         "duracao_ms": 177,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 243,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2791,6 +4422,13 @@
         "status": "fail",
         "duracao_ms": 179,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 244,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2804,6 +4442,13 @@
         "duracao_ms": 159,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 311,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2815,6 +4460,13 @@
         "status": "fail",
         "duracao_ms": 149,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 221,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2828,6 +4480,13 @@
         "duracao_ms": 178,
         "erro": "sh: 1: playwright: not found",
         "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 251,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
+        "origem": "execucao"
       }
     ]
   },
@@ -2839,6 +4498,13 @@
         "status": "fail",
         "duracao_ms": 153,
         "erro": "sh: 1: playwright: not found",
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:37:30.495229+00:00",
+        "status": "fail",
+        "duracao_ms": 167,
+        "erro": "You are running Node.js 18.20.8.\nPlaywright requires Node.js 20 or higher. \nPlease update your version of Node.js.",
         "origem": "execucao"
       }
     ]
@@ -2855,6 +4521,13 @@
       },
       {
         "run_id": "2026-11-25T21:12:21.349123+00:00",
+        "status": "pending",
+        "duracao_ms": 0,
+        "erro": null,
+        "origem": "execucao"
+      },
+      {
+        "run_id": "2026-11-25T22:45:26.252555+00:00",
         "status": "pending",
         "duracao_ms": 0,
         "erro": null,
