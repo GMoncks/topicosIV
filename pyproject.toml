@@ -31,10 +31,10 @@ pythonpath = [
     "services/market-service"
 ]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "unit: Testes unitários isolados",
     "integration: Testes de integração entre componentes/serviços",
     "smoke: Testes de fumaça e conectividade básica",
     "regression: Testes de regressão baseados em bugs corrigidos"
 ]
-addopts = "-ra -q --import-mode=importlib"
