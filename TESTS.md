@@ -3240,10 +3240,10 @@
 ### Health Check dos Serviços
 #### SMOKE-HEALTH-01 — Conectividade básica de todos os microsserviços
 - Prioridade: P0
-- Status: planned
-- Runner: pytest
-- Comando: 
-- Pré-condições: Gateway, Auth, Store, Library e Social iniciados.
+- Status: approved
+- Runner: python
+- Comando: python scripts/smoke_health_check.py
+- Pré-condições: Gateway, Auth, Store, Library, Market, Social e UGC serviços iniciados via Docker Compose.
 - Passos:
   - Dado que os serviços estão em execução
   - Quando uma requisição GET for enviada aos endpoints de health check de cada serviço

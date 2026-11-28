@@ -112,6 +112,12 @@ def run_command(command, runner_name, cwd=ROOT_DIR):
     if local_bin.exists():
         env["PATH"] = str(local_bin) + os.pathsep + env.get("PATH", "")
 
+    # Inject Node.js 20 into PATH for playwright and vitest tests
+    if runner_name in ("playwright", "vitest"):
+        nvm_node20_bin = Path.home() / ".nvm/versions/node/v20.20.2/bin"
+        if nvm_node20_bin.exists():
+            env["PATH"] = str(nvm_node20_bin) + os.pathsep + env.get("PATH", "")
+
     try:
         proc = subprocess.run(
             command,
