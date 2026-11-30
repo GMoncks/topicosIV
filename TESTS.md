@@ -18,7 +18,7 @@
 ### Autenticação (Auth Service)
 #### AUTH-UNIT-01 — Validação de hash e verificação de senha
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_auth.py -k "test_bcrypt_hashing_and_verification or test_jwt_generation_and_decoding"`
 - Pré-condições: Módulo de hashing de senhas e geração de JWT implementados no `auth-service`.
@@ -32,7 +32,7 @@
 
 #### AUTH-UNIT-02 — Validação de regras estritas de complexidade de senha
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_auth.py -k "test_password_strength_validation_rejections"`
 - Pré-condições: Schema `UserRegisterRequest` com validator de força de senha no `auth-service`.
@@ -45,7 +45,7 @@
 
 #### AUTH-UNIT-03 — Validação de segurança estrita em ambiente de produção (JWT_SECRET_KEY)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_auth.py -k "test_production_security_validation_rejection"`
 - Pré-condições: Módulo `auth_service.py` com guard clause para `ENVIRONMENT=production`.
@@ -58,7 +58,7 @@
 
 #### AUTH-UNIT-04 — Débito com saldo suficiente e rejeição por saldo insuficiente
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_wallet.py -k "test_debit_wallet_sufficient_funds or test_debit_wallet_insufficient_funds"`
 - Pré-condições: Usuário cadastrado com saldo em carteira.
@@ -71,7 +71,7 @@
 
 #### AUTH-UNIT-05 — Estorno / Crédito compensatório na carteira
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_wallet.py -k "test_credit_wallet_and_compensation"`
 - Pré-condições: Usuário com histórico de débito na carteira.
@@ -84,7 +84,7 @@
 
 #### AUTH-UNIT-06 — Crédito atômico de Pontos MIST na conta do usuário (I-01)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_points_and_inventory.py -k "test_credit_points_success or test_credit_points_invalid_user_or_amount"`
 - Pré-condições: Usuário cadastrado no `auth-service` com saldo de pontos inicial.
@@ -97,7 +97,7 @@
 
 #### AUTH-UNIT-07 — Resgate de cosméticos na Loja de Pontos com validação de saldo e posse única (I-02 & I-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_points_and_inventory.py -k "test_purchase_points_shop_item_success or test_purchase_points_shop_duplicate_conflict or test_purchase_points_shop_insufficient_points"`
 - Pré-condições: Catálogo canônico da Loja de Pontos e usuário com saldo de pontos.
@@ -110,7 +110,7 @@
 
 #### AUTH-UNIT-08 — Equipamento e desequipamento de moldura e plano de fundo no perfil (I-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_points_and_inventory.py -k "test_equip_and_unequip_cosmetics"`
 - Pré-condições: Usuário com itens cosméticos no inventário.
@@ -123,7 +123,7 @@
 
 #### AUTH-UNIT-09 — Agrupamento de itens por tipo e filtros no inventário (J-01 & J-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_inventory_full.py -k "test_get_inventory_grouped_and_filtering"`
 - Pré-condições: Itens de múltiplos tipos (cartas, emoticons, planos de fundo, molduras e insígnias) e status (disponível, listado) persistidos no inventário do usuário.
@@ -136,7 +136,7 @@
 
 #### AUTH-UNIT-10 — Equipamento e desequipamento granular de itens com bloqueio de itens no mercado (J-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_inventory_full.py -k "test_equip_and_unequip_item_endpoints or test_cannot_equip_listed_item_conflict or test_equip_other_user_item_forbidden"`
 - Pré-condições: Itens disponíveis e itens listados no mercado no inventário do usuário.
@@ -149,7 +149,7 @@
 
 #### AUTH-UNIT-11 — Custódia e transferência de itens do inventário para o Mercado da Comunidade (J-01 & L-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_inventory_full.py -k "test_market_custody_lock_unlock_and_transfer"`
 - Pré-condições: Usuário dono de itens no inventário e segundo usuário cadastrado.
@@ -162,7 +162,7 @@
 
 #### AUTH-UNIT-12 — Cálculo de XP progressivo e progressão de nível (K-06)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_xp_and_crafting.py -k "test_xp_engine_math"`
 - Pré-condições: Módulo xp_service disponível com função calculate_level e thresholds.
@@ -175,7 +175,7 @@
 
 #### AUTH-UNIT-13 — Forja de insígnias consumindo set completo de cartas colecionáveis (K-04 & K-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_xp_and_crafting.py -k "test_crafting_full_set_success_and_level_up"`
 - Pré-condições: Usuário autenticado com conjunto completo de cartas colecionáveis de um jogo.
@@ -188,7 +188,7 @@
 
 #### AUTH-UNIT-14 — Visita ao perfil público com visibilidade de seções por privacidade (P-01)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_public_profile.py -k "test_public_profile_anonymous_visitor_privacy"`
 - Pré-condições: Usuário com seções configuradas como Privado/Todos no modelo User.
@@ -201,7 +201,7 @@
 
 #### AUTH-UNIT-15 — Visualização do próprio perfil público com acesso integral e configurações (P-01 & P-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_public_profile.py -k "test_public_profile_self_view"`
 - Pré-condições: Usuário autenticado consultando o próprio perfil público.
@@ -214,7 +214,7 @@
 
 #### AUTH-UNIT-16 — Atualização granular de preferências de privacidade via PATCH /me/privacy (P-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_public_profile.py -k "test_update_privacy_settings"`
 - Pré-condições: Usuário autenticado com opções de privacidade padrão ('Todos').
@@ -227,7 +227,7 @@
 
 #### AUTH-UNIT-17 — Erro 404 ao buscar perfil público inexistente (P-01)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_public_profile.py -k "test_public_profile_not_found"`
 - Pré-condições: Banco de usuários sem o username buscado.
@@ -240,7 +240,7 @@
 
 #### AUTH-UNIT-18 — Atualização cadastral de perfil com validação de unicidade de username
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_profile_and_wallet.py -k "test_update_user_profile_success or test_update_user_profile_duplicate_username"`
 - Pré-condições: Usuário autenticado com token JWT no auth-service.
@@ -253,7 +253,7 @@
 
 #### AUTH-UNIT-19 — Recarga instantânea simulada e adição de saldo à Carteira MIST
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_profile_and_wallet.py -k "test_recharge_wallet_endpoint"`
 - Pré-condições: Usuário cadastrado no sistema auth-service.
@@ -266,7 +266,7 @@
 
 #### AUTH-UNIT-20 — Catálogo de avatares cosméticos adicionados à Loja de Pontos
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_profile_and_wallet.py -k "test_points_shop_catalog_has_avatars"`
 - Pré-condições: Catálogo de pontos inicializado em `points_shop_catalog.py`.
@@ -281,7 +281,7 @@
 
 #### STORE-UNIT-01 — Criação e tipagem do modelo Game
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_games.py -k "test_game_model_creation"`
 - Pré-condições: Modelo SQLAlchemy `Game` definido com todos os 11 atributos obrigatórios.
@@ -294,7 +294,7 @@
 
 #### STORE-UNIT-02 — Integridade e idempotência do catálogo de seed de jogos
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_games.py -k "test_seed_games_catalog_integrity"`
 - Pré-condições: Função `seed_games` e lista `SEED_GAMES` implementadas.
@@ -307,7 +307,7 @@
 
 #### STORE-UNIT-03 — Download dinâmico do pacote de jogo standalone multiplataforma (.zip com game.py, mist_sdk.py, session.json, jogar.bat, jogar.sh e LEIAME.txt)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_download.py`
 - Pré-condições: Endpoints `/games/{id}/download` implementados no `store-service` com os 3 mini-jogos da MIST Studios disponíveis.
@@ -320,7 +320,7 @@
 
 #### STORE-UNIT-04 — Validação do SDK client-side (mist_sdk.py) e compilação dos mini-jogos
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_sdk_and_games.py`
 - Pré-condições: Módulo `mist_sdk.py` e mini-jogos `forca.py`, `labirinto.py`, `quiz.py` criados em `app/data/`.
@@ -333,7 +333,7 @@
 
 #### STORE-UNIT-05 — Recomendações do AI Curator para visitante sem autenticação (G-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_curator.py -k "test_curator_recommendations_guest"`
 - Pré-condições: Catálogo de jogos inicializado e rota `GET /store/recommendations` disponível.
@@ -346,7 +346,7 @@
 
 #### STORE-UNIT-06 — Recomendações personalizadas do AI Curator com histórico e tags (G-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_curator.py -k "test_curator_recommendations_authenticated"`
 - Pré-condições: Usuário autenticado com jogos na biblioteca ou itens favoritados na wishlist.
@@ -359,7 +359,7 @@
 
 #### STORE-UNIT-07 — Criação e atualização (upsert) de avaliações de jogos (H-01/H-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_reviews.py -k "test_post_review_creates_with_playtime or test_post_review_twice_updates_existing"`
 - Pré-condições: Jogo existente no catálogo; library-service mockado confirmando posse e horas jogadas.
@@ -372,7 +372,7 @@
 
 #### STORE-UNIT-08 — Falha fechada na validação de posse via library-service (H-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_reviews.py -k "test_post_review_requires_ownership or test_post_review_fails_closed_when_library_unavailable"`
 - Pré-condições: library-service mockado retornando `owned: false`, erro de conexão ou HTTP 500.
@@ -385,7 +385,7 @@
 
 #### STORE-UNIT-09 — Listagem de avaliações com ordenação e filtro (H-05)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_reviews.py -k "test_list_reviews_default_order_is_most_recent_first or test_list_reviews_sorted_by_helpful or test_list_reviews_filters_by_recommendation"`
 - Pré-condições: Múltiplas avaliações cadastradas para o mesmo jogo, com votos úteis variados.
@@ -398,7 +398,7 @@
 
 #### STORE-UNIT-10 — Voto útil idempotente e bloqueio de autovoto (H-02); aprovação calculada dinamicamente (H-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_reviews.py -k "test_helpful_is_idempotent_per_user or test_helpful_cannot_vote_own_review or test_game_detail_injects_approval_from_real_reviews"`
 - Pré-condições: Avaliações publicadas por diferentes usuários.
@@ -411,7 +411,7 @@
 
 #### STORE-UNIT-11 — Cálculo e rota de Top Vendidos a partir de checkouts (S-01)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_ai_curator_advanced.py -k "test_calculate_top_sellers_ranking or test_top_sellers_api_endpoint"`
 - Pré-condições: Módulo `ai_trends.py` e compras registradas na tabela `purchases`.
@@ -424,7 +424,7 @@
 
 #### STORE-UNIT-12 — Algoritmo de jogos 'Em Alta' (Trending) com compras recentes e notas (S-01)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_ai_curator_advanced.py -k "test_calculate_trending_games or test_trending_api_endpoint"`
 - Pré-condições: Módulo `ai_trends.py` com fórmula de peso para compras recentes, review_score e desconto.
@@ -437,7 +437,7 @@
 
 #### STORE-UNIT-13 — Justificativas contextuais em linguagem natural do AI Curator (S-02)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_ai_curator_advanced.py -k "test_contextual_ai_curator_justifications"`
 - Pré-condições: Módulo `ai_curator.py` com gerador de justificativa por biblioteca e tags.
@@ -450,7 +450,7 @@
 
 #### STORE-UNIT-14 — Notificador proativo de descontos em itens da Wishlist (S-03)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_ai_curator_advanced.py -k "test_wishlist_discount_alerts or test_wishlist_discount_alerts_api_endpoint"`
 - Pré-condições: Jogos com desconto na tabela `games` e salvos na lista de desejos do usuário.
@@ -463,7 +463,7 @@
 
 #### STORE-UNIT-15 — Catálogo expandido, jogos promocionais e persistência de modificações em banco pós-restart
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_promotional_games_and_persistence.py`
 - Pré-condições: Módulo `seed.py` e `database.py` com esquema de persistência idempotente e jogos promocionais configurados.
@@ -478,7 +478,7 @@
 
 #### STORE-UNIT-16 — Conexão do acúmulo de Pontos MIST ao checkout de jogos (100 pts por R$ 1,00) (I-01)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_checkout.py -k "test_checkout_credits_points_to_auth_service"`
 - Pré-condições: Catálogo de jogos ativo e serviço financeiro/auth disponível.
@@ -491,7 +491,7 @@
 
 #### STORE-UNIT-17 — Listagem e criação de reviews da plataforma MIST com limite de 500 caracteres
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_system_reviews.py`
 - Pré-condições: Tabela `system_reviews` persistida no SQLite do `store-service` e rota `/system-reviews` exposta.
@@ -511,7 +511,7 @@
 #### SOCIAL-UNIT-01 — Envio e aceitação de solicitações de amizade
 
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_social.py -k "test_friend_request_flow"`
 - Pré-condições: Modelos `Friend`, `Message`, `Activity` e rotas `/friends/request` e `/friends/accept/{id}` implementados.
@@ -524,7 +524,7 @@
 
 #### SOCIAL-UNIT-02 — Validação de regras e restrições de amizade (auto-solicitação e duplicidade)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_social.py -k "test_cannot_friend_self or test_duplicate_friend_request or test_only_addressee_can_accept"`
 - Pré-condições: Validações de integridade e segurança no `SocialService`.
@@ -537,7 +537,7 @@
 
 #### SOCIAL-UNIT-03 — Remoção de amizade e listagem exclusiva de amigos aceitos
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_social.py -k "test_delete_friendship"`
 - Pré-condições: Endpoints `DELETE /friends/{id}` e `GET /friends` implementados.
@@ -550,7 +550,7 @@
 
 #### SOCIAL-UNIT-04 — Conexão WebSocket de chat, envio/recebimento de mensagens e indicador de digitação (F-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_social.py -k "test_websocket_chat_send_receive_and_history or test_websocket_chat_typing_indicator or test_chat_mark_read"`
 - Pré-condições: ChatConnectionManager e rotas WS /ws/chat/{room_id} e POST /chat/{room_id}/read implementados.
@@ -563,7 +563,7 @@
 
 #### SOCIAL-UNIT-05 — Conexão WebSocket de presença, snapshot inicial e transição para status de jogo (F-04 & F-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_social.py -k "test_websocket_presence_connect_and_snapshot or test_presence_status_update_playing or test_list_friends_with_presence_and_profiles"`
 - Pré-condições: PresenceManager e endpoints WS /ws/presence e POST /presence/status ativos.
@@ -576,7 +576,7 @@
 
 #### SOCIAL-UNIT-06 — Injeção permanente do MIST Companion Bot na lista de amigos (G-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_companion_bot.py -k "test_bot_presence_in_friend_list"`
 - Pré-condições: Serviço Social ativo e endpoint `GET /friends`.
@@ -589,7 +589,7 @@
 
 #### SOCIAL-UNIT-07 — Auto-resposta do Companion Bot via endpoint REST e WebSocket (G-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_companion_bot.py -k "test_bot_chat_message_auto_reply_rest or test_bot_websocket_chat_flow"`
 - Pré-condições: Sala de chat direta com o bot (`direct_0_{user_id}`).
@@ -602,7 +602,7 @@
 
 #### SOCIAL-UNIT-08 — Modelo e ciclo de vida de Notificações com unread_count (Q-01 & Q-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_notifications.py -k "test_notification_model_creation or test_create_and_list_notifications"`
 - Pré-condições: Modelo `Notification` e rotas `/notifications` implementadas no `social-service`.
@@ -615,7 +615,7 @@
 
 #### SOCIAL-UNIT-09 — Marcação individual e em lote de notificações como lidas com isolamento entre usuários (Q-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_notifications.py -k "test_mark_notification_as_read or test_mark_all_notifications_as_read or test_notification_user_isolation"`
 - Pré-condições: Endpoints `/notifications/{id}/read` e `/notifications/read-all` implementados.
@@ -629,7 +629,7 @@
 
 #### SOCIAL-UNIT-10 — Push de notificações em tempo real via WebSocket e NotificationManager (Q-03 & Q-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_notifications.py -k "test_websocket_notifications_broadcast"`
 - Pré-condições: `NotificationManager` e endpoint `WS /ws/notifications` ativos no `social-service`.
@@ -642,7 +642,7 @@
 
 #### SOC-UNIT-05 — Verificação de auto-relação retornando status 'self' (P-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_relationship.py -k "test_relationship_self"`
 - Pré-condições: Endpoints `/social/relationship/{a}/{b}` implementados no social-service.
@@ -655,7 +655,7 @@
 
 #### SOC-UNIT-06 — Detecção bidirecional de amizade confirmada (P-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_relationship.py -k "test_relationship_friend"`
 - Pré-condições: Relação de amizade com status 'accepted' no banco do social-service.
@@ -668,7 +668,7 @@
 
 #### SOC-UNIT-07 — Resolução de relação sem vínculo e membros do mesmo grupo (P-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_relationship.py -k "test_relationship_none_and_group"`
 - Pré-condições: Usuários sem amizade mútua, com e sem grupo compartilhado.
@@ -682,7 +682,7 @@
 
 #### SOC-UNIT-08 — Listagem e processamento de solicitações pendentes de amizade com notificações em tempo real
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_friend_requests.py -k "test_list_friend_requests_pending or test_accept_friend_request_flow or test_reject_friend_request_flow"`
 - Pré-condições: Usuário remetente enviando solicitação para destinatário no social-service.
@@ -696,7 +696,7 @@
 ### Inteligência Artificial e Agentes (MIST AI)
 #### AI-UNIT-01 — Resolução multi-provedor e fallback determinístico do AIClient
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/common/tests/test_ai_client.py -k "test_ai_client_provider_resolution or test_ai_client_mock_text_and_json_generation or test_ai_client_fallback_on_network_error"`
 - Pré-condições: Módulo `services/common/ai_client.py` implementado com suporte a Gemini, OpenAI, Groq e Mock.
@@ -709,7 +709,7 @@
 
 #### AI-UNIT-02 — Heurísticas determinísticas das personas MIST (Curator, Quest Master, Companion Bot)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/common/tests/test_ai_client.py -k "test_ai_curator_mock_recommendations or test_ai_quest_master_mock_quests or test_ai_companion_bot_mock_chat"`
 - Pré-condições: Métodos `curate_recommendations`, `generate_dynamic_quests` e `companion_chat_reply` disponíveis no `AIClient`.
@@ -723,7 +723,7 @@
 ### Biblioteca e Licenças (Library Service)
 #### LIB-UNIT-01 — Criação e valores padrão do modelo LibraryItem
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_library.py -k "test_lib_unit_01_create_library_item_defaults"`
 - Pré-condições: Modelo SQLAlchemy `LibraryItem` implementado.
@@ -736,7 +736,7 @@
 
 #### LIB-UNIT-02 — Restrição de unicidade (user_id, game_id) em LibraryItem
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_library.py -k "test_lib_unit_02_unique_constraint_user_game"`
 - Pré-condições: UniqueConstraint configurada na tabela `library_items`.
@@ -749,7 +749,7 @@
 
 #### LIB-UNIT-03 — Modelo SQLAlchemy GameSession e ciclo de telemetria
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_sessions.py -k "test_session_lifecycle_start_ping_end"`
 - Pré-condições: Tabela `game_sessions` inicializada no SQLite.
@@ -762,7 +762,7 @@
 
 #### LIB-UNIT-04 — Geração dinâmica e idempotência de missões semanais pelo Quest Master (G-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_quest_master.py -k "test_generate_dynamic_quests or test_idempotent_weekly_quests"`
 - Pré-condições: Tabela `dynamic_quests` inicializada e rota `GET /library/games/{game_id}/quests` implementada.
@@ -775,7 +775,7 @@
 
 #### LIB-UNIT-05 — Ciclo de vida e resgate de recompensas de missões do Quest Master (G-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_quest_master.py -k "test_claim_quest_lifecycle"`
 - Pré-condições: Missão cadastrada no banco de dados para o usuário autenticado.
@@ -788,7 +788,7 @@
 
 #### LIB-UNIT-06 — Exposição de horas jogadas na checagem de posse (H-02)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_ownership.py -k "test_has_game_exposes_playtime_minutes"`
 - Pré-condições: Usuário sem e com licença concedida, com `playtime_minutes` variável.
@@ -801,7 +801,7 @@
 
 #### LIB-UNIT-07 — Drop de cartas colecionáveis no ping de sessão com probabilidade configurável (K-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_sessions.py -k "test_session_ping_card_drop_mechanic"`
 - Pré-condições: Sessão de jogo ativa iniciada na biblioteca.
@@ -815,7 +815,7 @@
 ### Mercado e Carteira (Market Service)
 #### MARKET-UNIT-01 — Esqueleto do serviço: health check e CORS (L-01)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/market-service/tests/test_health.py`
 - Pré-condições: `market-service` inicializado com banco `market.db` dedicado.
@@ -828,7 +828,7 @@
 
 #### MARKET-UNIT-02 — Registro de lançamentos no extrato e direção crédito/débito por tipo (T-01/T-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/market-service/tests/test_wallet.py -k "test_record_transaction_direction_by_type or test_record_transaction_rejects_unknown_type or test_record_transaction_rejects_non_positive_amount"`
 - Pré-condições: Nenhuma (banco em memória por teste).
@@ -841,7 +841,7 @@
 
 #### MARKET-UNIT-03 — Extrato paginado com filtro por tipo e período, isolado por usuário (T-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/market-service/tests/test_wallet.py -k "test_get_history_only_returns_own_transactions or test_get_history_filters_by_type or test_get_history_filters_by_period or test_get_history_paginates"`
 - Pré-condições: Lançamentos de múltiplos usuários e datas cadastrados.
@@ -854,7 +854,7 @@
 
 #### MARKET-UNIT-04 — Anúncio de item com validação e bloqueio no inventário, falha fechada (L-02/L-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/market-service/tests/test_listings.py -k "test_create_listing_success_locks_item_and_persists or test_create_listing_propagates_inventory_validation_errors or test_create_listing_fails_closed_when_auth_service_unavailable"`
 - Pré-condições: auth-service mockado respondendo `POST /inventory/items/{id}/lock` (contrato assumido, Bloco J do Dev 2 ainda não implementado).
@@ -867,7 +867,7 @@
 
 #### MARKET-UNIT-05 — Catálogo público, "Meus Anúncios" e cancelamento com desbloqueio (L-04/L-11)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/market-service/tests/test_listings.py -k "test_list_listings_only_shows_active_sorted_by_price or test_my_listings_only_returns_own_listings or test_cancel_listing_unlocks_item_and_updates_status"`
 - Pré-condições: Anúncios de múltiplos vendedores em diferentes status.
@@ -880,7 +880,7 @@
 
 #### MARKET-UNIT-06 — Compra do mercado com Saga de compensação (L-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/market-service/tests/test_checkout.py -k "test_buy_success_transfers_balance_and_custody or test_buy_seller_credit_failure_refunds_buyer or test_buy_item_transfer_failure_reverses_both_wallets"`
 - Pré-condições: auth-service mockado para débito/crédito de carteira e transferência de custódia.
@@ -893,7 +893,7 @@
 
 #### MARKET-UNIT-07 — Criação de oferta de troca bloqueando só os itens ofertados (L-06/L-07)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/market-service/tests/test_trades.py -k "test_create_offer_locks_only_offered_items or test_create_offer_rejects_self_trade or test_create_offer_requires_at_least_one_item_each_side or test_create_offer_propagates_inventory_validation_errors"`
 - Pré-condições: auth-service mockado respondendo `POST /inventory/items/{id}/lock`.
@@ -906,7 +906,7 @@
 
 #### MARKET-UNIT-08 — Aceite de troca com validação tardia do destinatário e rollback parcial (L-07)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/market-service/tests/test_trades.py -k "test_accept_success_locks_requested_items_and_transfers_both_ways or test_accept_fails_when_requested_item_validation_fails or test_accept_rolls_back_completed_transfer_if_second_transfer_fails or test_decline_unlocks_offered_items"`
 - Pré-condições: oferta pendente existente; auth-service mockado para lock/transfer.
@@ -919,7 +919,7 @@
 
 #### MARKET-UNIT-09 — Histórico de trocas recebidas/enviadas com autorização e filtro por status (L-08)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/market-service/tests/test_trades.py -k "test_list_received_and_sent_offers or test_list_offers_filters_by_status or test_decline_requires_receiver or test_accept_requires_receiver"`
 - Pré-condições: ofertas de múltiplos remetentes/destinatários em diferentes status.
@@ -933,7 +933,7 @@
 ### UGC e Capturas de Tela (UGC Service)
 #### UGC-UNIT-01 — Upload multipart de captura de tela com metadados e validação de formato (N-01)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/ugc-service/tests/test_screenshots.py -k "test_upload_screenshot_success or test_upload_rejects_invalid_extension or test_upload_rejects_empty_file"`
 - Pré-condições: ugc-service iniciado com pasta de uploads configurada.
@@ -946,7 +946,7 @@
 
 #### UGC-UNIT-02 — Listagem paginada e filtros por jogo, usuário e ordenação (N-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/ugc-service/tests/test_screenshots.py -k "test_list_and_filter_screenshots"`
 - Pré-condições: Capturas de múltiplos jogos e autores cadastradas.
@@ -959,7 +959,7 @@
 
 #### UGC-UNIT-03 — Curtir e descurtir capturas com idempotência e contagem reativa (N-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/ugc-service/tests/test_screenshots.py -k "test_like_and_unlike_screenshot"`
 - Pré-condições: Captura cadastrada e usuário autenticado.
@@ -972,7 +972,7 @@
 
 #### UGC-UNIT-04 — Exclusão de captura de tela com autorização e limpeza de arquivos
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/ugc-service/tests/test_screenshots.py -k "test_delete_screenshot_authorization"`
 - Pré-condições: Captura cadastrada pelo usuário A.
@@ -985,7 +985,7 @@
 
 #### UGC-UNIT-05 — SDK MIST - Captura de tela com fallback tolerante a falhas offline (N-02)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/ugc-service/tests/test_screenshots.py -k "test_mist_sdk_take_screenshot_resilience"`
 - Pré-condições: SDK MIST em ambiente isolado sem conexão com o servidor UGC.
@@ -998,7 +998,7 @@
 
 #### GATEWAY-UNIT-03 — Proxy reverso para UGC Service com sanitização e injeção de identidade confiável
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest gateway/tests/test_ugc_proxy.py`
 - Pré-condições: API Gateway em execução com rota `/api/ugc/*`.
@@ -1011,7 +1011,7 @@
 
 #### UGC-UNIT-06 — Upload de mod e skin multipart com metadados, validação de extensão e versionamento (O-01, O-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/ugc-service/tests/test_workshop.py -k "test_upload_workshop_item_success or test_upload_workshop_item_requires_auth or test_upload_workshop_item_invalid_extension"`
 - Pré-condições: Microsserviço UGC inicializado e diretório de uploads montado.
@@ -1024,7 +1024,7 @@
 
 #### UGC-UNIT-07 — Listagem paginada, busca textual e filtros combinados por jogo e categoria (O-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/ugc-service/tests/test_workshop.py -k "test_list_workshop_items_and_search"`
 - Pré-condições: Itens do Workshop de múltiplos jogos e categorias cadastrados.
@@ -1037,7 +1037,7 @@
 
 #### UGC-UNIT-08 — Inscrição e cancelamento idempotente de mods (O-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/ugc-service/tests/test_workshop.py -k "test_subscribe_and_unsubscribe_workshop_item"`
 - Pré-condições: Mod publicado e usuário autenticado.
@@ -1050,7 +1050,7 @@
 
 #### UGC-UNIT-09 — Download com incremento atômico de contadores de downloads (O-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/ugc-service/tests/test_workshop.py -k "test_increment_mod_download"`
 - Pré-condições: Item de mod registrado com arquivo físico no disco.
@@ -1063,7 +1063,7 @@
 
 #### UGC-UNIT-10 — Exclusão de modificação pelo criador e bloqueio de exclusão por terceiros (O-06)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/ugc-service/tests/test_workshop.py -k "test_delete_workshop_item_author_only"`
 - Pré-condições: Mod criado pelo autor A.
@@ -1076,7 +1076,7 @@
 
 #### GATEWAY-UNIT-04 — Proxy reverso para Workshop de Conteúdo com injeção de identidade e acesso público
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest gateway/tests/test_ugc_proxy.py -k "test_ugc_proxy_allows_public_workshop_items_list or test_ugc_proxy_blocks_workshop_upload_without_token"`
 - Pré-condições: Gateway MIST ativo.
@@ -1090,7 +1090,7 @@
 ### Frontend Components
 #### FRONT-UNIT-01 — Renderização do Card de Jogo com Preço e Desconto
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/GameCard.test.tsx`
 - Pré-condições: Componente `GameCard.tsx` disponível.
@@ -1103,7 +1103,7 @@
 
 #### FRONT-UNIT-02 — Interceptor de requisições e captura de 401 no cliente HTTP
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/api/client.test.ts`
 - Pré-condições: Módulo `client.ts` disponível com interceptores.
@@ -1116,7 +1116,7 @@
 
 #### FRONT-UNIT-03 — Renderização e alternância de abas no AuthModal com bônus de R$ 200,00
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/AuthModal.test.tsx`
 - Pré-condições: Componente `AuthModal.tsx` integrado ao `AuthContext`.
@@ -1129,7 +1129,7 @@
 
 #### FRONT-UNIT-04 — Alternância de visibilidade da senha digitada (Show/Hide)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/AuthModal.test.tsx -t "FRONT-UNIT-04"`
 - Pré-condições: Componente `AuthModal.tsx` com botões de alternância de visibilidade.
@@ -1142,7 +1142,7 @@
 
 #### FRONT-UNIT-05 — Validação de requisitos de senha e bloqueio no frontend
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/AuthModal.test.tsx -t "FRONT-UNIT-05"`
 - Pré-condições: Função `isPasswordStrong` e validação no submit do cadastro.
@@ -1155,7 +1155,7 @@
 
 #### FRONT-UNIT-06 — Interceptação amigável de erro de conexão com backend
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/api/client.test.ts -t "Failed to fetch"`
 - Pré-condições: Interceptor de rede no cliente HTTP (`client.ts`).
@@ -1168,7 +1168,7 @@
 
 #### FRONT-UNIT-07 — Dropdown de seleção de itens por página na loja (5, 10, 15, 25, 50)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/PaginationSelector.test.tsx`
 - Pré-condições: Componente `PaginationSelector` implementado e renderizado.
@@ -1181,7 +1181,7 @@
 
 #### FRONT-UNIT-08 — Gerenciamento do estado global do Carrinho de Compras (CartContext)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/context/CartContext.test.tsx`
 - Pré-condições: CartProvider envolvendo a aplicação.
@@ -1194,7 +1194,7 @@
 
 #### FRONT-UNIT-09 — Modal de Checkout Unitário com Verificação de Saldo e Extrato
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/CheckoutModal.test.tsx`
 - Pré-condições: CheckoutModal instanciado com jogo selecionado e contexto de usuário.
@@ -1207,7 +1207,7 @@
 
 #### FRONT-UNIT-10 — Interatividade do Card de Loja: Wishlist e Tag "Adquirido"
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/GameCard.test.tsx`
 - Pré-condições: Componente GameCard com props de wishlist e posse.
@@ -1220,7 +1220,7 @@
 
 #### FRONT-UNIT-11 — Setas Inteligentes de Navegação de Screenshots na Modal de Detalhes
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/GameDetailModal.test.tsx -t "setas inteligentes"`
 - Pré-condições: Modal de detalhes renderizada com lista de 3 capturas de tela.
@@ -1233,7 +1233,7 @@
 
 #### FRONT-UNIT-12 — Alerta Toast, Fechamento de Modal e Redirecionamento sem Sobreposição para Usuário Deslogado
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/GameDetailModal.test.tsx -t "Usuário não autenticado"`
 - Pré-condições: Usuário visitante sem credenciais de autenticação ativas (isAuthenticated: false).
@@ -1246,7 +1246,7 @@
 
 #### FRONT-UNIT-13 — Alternância Suave e Otimista da Lista de Desejos (Sem Flickering)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/GameDetailModal.test.tsx -t "Lista de Desejos"`
 - Pré-condições: Usuário logado interagindo com o botão de Lista de Desejos da modal.
@@ -1259,7 +1259,7 @@
 
 #### FRONT-UNIT-14 — Conexão do botão Baixar na Library ao download de arquivo .zip e disparo de mist:start-download (E-06)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Library.test.tsx -t "deve acionar download do pacote e emitir mist:start-download"`
 - Pré-condições: Usuário autenticado na tela da Biblioteca com jogo não instalado.
@@ -1272,7 +1272,7 @@
 
 #### FRONT-UNIT-15 — Transição reativa para Jogar e inicialização de sessão após evento mist:game-installed (E-04 & E-06)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Library.test.tsx -t "deve transitar dinamicamente para Jogar ao receber evento mist:game-installed"`
 - Pré-condições: Biblioteca renderizada aguardando conclusão de download.
@@ -1285,7 +1285,7 @@
 
 #### FRONT-UNIT-16 — Progresso simulado de download e emissão de evento de jogo instalado no DownloadBar (E-06)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/DownloadBar.test.tsx`
 - Pré-condições: Componente DownloadBar montado na interface.
@@ -1298,7 +1298,7 @@
 
 #### FRONT-UNIT-17 — Notificação Toast de conquista desbloqueada e polling leve de telemetria (E-07)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/AchievementToast.test.tsx`
 - Pré-condições: Usuário autenticado na SPA com suporte a polling leve de conquistas.
@@ -1311,7 +1311,7 @@
 
 #### FRONT-UNIT-18 — Renderização da janela de chat (ChatWindow), histórico e indicador de digitação (F-07)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/ChatWindow.test.tsx`
 - Pré-condições: Componente ChatWindow integrado ao WebSocket e mock de histórico de mensagens.
@@ -1324,7 +1324,7 @@
 
 #### FRONT-UNIT-19 — Exibição do feed de atividades com conquistas e compras na página Social (F-06)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Social.test.tsx -t "deve renderizar o feed de atividades"`
 - Pré-condições: Rota Social montada com mock de feed contendo achievement_unlocked e game_purchased.
@@ -1337,7 +1337,7 @@
 
 #### FRONT-UNIT-20 — Agrupamento e atualização reativa de presença em tempo real via WebSocket na página Social (F-08)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Social.test.tsx -t "deve exibir amigos agrupados por presença|deve atualizar dinamicamente a presença|deve abrir a janela de ChatWindow"`
 - Pré-condições: Canal de presença WebSocket conectado na montagem da tela Social.
@@ -1350,7 +1350,7 @@
 
 #### FRONT-UNIT-21 — Renderização da vitrine AI Curator com afinidade e justificativa na Store (G-05)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/CuratorSection.test.tsx`
 - Pré-condições: Componente CuratorSection montado na página Store com dados de recomendações mockados.
@@ -1363,7 +1363,7 @@
 
 #### FRONT-UNIT-22 — Apresentação especial do MIST Bot e Quick Prompts no chat (G-06)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/ChatWindow.test.tsx -t "Quick Prompts|badge" && npm --prefix frontend run test:unit -- src/pages/Social.test.tsx -t "MIST Bot"`
 - Pré-condições: Amigo MIST Bot (`is_bot: true`) exibido na lista social e ChatWindow inicializado.
@@ -1376,7 +1376,7 @@
 
 #### FRONT-UNIT-23 — Posicionamento contextual da vitrine AI Curator por aba na Loja (Destaques no topo vs. Lista de Desejos/Promoções na base)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Store.test.tsx`
 - Pré-condições: Página Store montada com suporte a abas de navegação (destaques, wishlist, promotions).
@@ -1389,7 +1389,7 @@
 
 #### FRONT-UNIT-24 — Formulário de avaliação: recomendação, validação e edição (H-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/ReviewFormModal.test.tsx`
 - Pré-condições: `reviewApi.submitReview` mockado.
@@ -1402,7 +1402,7 @@
 
 #### FRONT-UNIT-25 — Lista de avaliações: ordenação, voto útil e integração na modal de detalhes (H-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/ReviewsList.test.tsx src/components/GameDetailModal.test.tsx`
 - Pré-condições: `reviewApi.listReviews`/`markHelpful` mockados.
@@ -1415,7 +1415,7 @@
 
 #### FRONT-UNIT-26 — Extrato da carteira: filtros, paginação e acesso pelo Header (T-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/WalletHistoryModal.test.tsx src/components/Header.test.tsx`
 - Pré-condições: `walletApi.getHistory` mockado.
@@ -1428,7 +1428,7 @@
 
 #### FRONT-UNIT-27 — Página do Mercado: catálogo, compra e gerenciamento de anúncios (L-09/L-11)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Market.test.tsx`
 - Pré-condições: `marketApi` mockado.
@@ -1441,7 +1441,7 @@
 
 #### FRONT-UNIT-28 — Aba "Trocas": ofertas recebidas/enviadas, aceitar e recusar (L-08/L-10)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Market.test.tsx`
 - Pré-condições: `marketApi` (métodos de trocas) mockado.
@@ -1454,7 +1454,7 @@
 
 #### FRONT-UNIT-29 — AI Curator Avançado: abas dinâmicas, tendências e banner inteligente de Wishlist (S-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit src/components/CuratorSection.test.tsx`
 - Pré-condições: Componente `CuratorSection.tsx` implementado com abas de recomendação, top sellers, trending e alertas de wishlist.
@@ -1468,7 +1468,7 @@
 
 #### FRONT-UNIT-30 — Tooltips informativos nos cards de jogos e Seção de Informação Relevante na modal de detalhes
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit src/components/Tooltip.test.tsx src/components/GameDetailModal.test.tsx`
 - Pré-condições: Componentes `Tooltip.tsx`, `CuratorSection.tsx`, `GameCard.tsx` e `GameDetailModal.tsx` implementados.
@@ -1483,7 +1483,7 @@
 
 #### FRONT-UNIT-31 — Dropdown de Notificações com badge dinâmico, lista categorizada e marcação de leitura (Q-05 & Q-06)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit src/components/NotificationsDropdown.test.tsx`
 - Pré-condições: Componente `NotificationsDropdown.tsx` integrado ao `Header.tsx` e cliente `socialApi` implementado.
@@ -1497,7 +1497,7 @@
 
 #### FRONT-UNIT-32 — Redirecionamento Contextual de Notificações para Jogos, Biblioteca, Carteira e Comunicados
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit src/components/NotificationsDropdown.test.tsx`
 - Pré-condições: Dropdown de notificações montado com notificações de tipos diversificados (wishlist, catálogo, conquista, carteira, amizade).
@@ -1512,7 +1512,7 @@
 
 #### FRONT-UNIT-33 — Modal de Comunicados Oficiais do Sistema (SystemNoticeModal) com Jogos Deixando o Catálogo
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit src/components/SystemNoticeModal.test.tsx`
 - Pré-condições: Componente `SystemNoticeModal.tsx` montado com dados de comunicado do sistema.
@@ -1524,7 +1524,7 @@
 - Resultado esperado: Apresentação estética e funcional de avisos críticos de sistema e catálogo.
 #### FRONT-UNIT-34 — Alinhamento Vertical Dinâmico e Desacoplamento via Portal da Modal de Carteira (WalletHistoryModal)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit src/components/WalletHistoryModal.test.tsx`
 - Pré-condições: Componente `WalletHistoryModal.tsx` montado com `topOffset` e renderização via `createPortal`.
@@ -1534,7 +1534,7 @@
   - Então a árvore do modal é renderizada via `createPortal` diretamente no `document.body` com `z-[130]`, utiliza alinhamento `items-start`, aplica `paddingTop` dinâmico em pixels e limita a altura máxima (`max-h-[calc(100vh-32px)]`)
 #### FRONT-UNIT-35 — Interface de Grupos, Fórum de Discussões e Chat Coletivo (Groups.tsx)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit src/pages/Groups.test.tsx`
 - Pré-condições: Componente `Groups.tsx` montado com mocks da `groupsApi`.
@@ -1549,7 +1549,7 @@
 
 #### FRONT-UNIT-36 — Dropdown de Busca Global com 4 seções categorizadas, debounce e navegação (R-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit src/components/GlobalSearchDropdown.test.tsx`
 - Pré-condições: Componente `GlobalSearchDropdown.tsx` renderizado com mock da `searchApi`.
@@ -1565,7 +1565,7 @@
 
 #### FRONT-UNIT-37 — Modal de Upload de Capturas com validação, preview instantâneo e feedback (N-06)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/ScreenshotUploadModal.test.tsx`
 - Pré-condições: Componente `ScreenshotUploadModal.tsx` montado com usuário autenticado.
@@ -1579,7 +1579,7 @@
 
 #### FRONT-UNIT-38 — Galeria de Capturas com ordenação (Recentes/Populares), curtidas e visualizador Lightbox (N-05)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/ScreenshotsGallery.test.tsx`
 - Pré-condições: Componente `ScreenshotsGallery.tsx` carregado.
@@ -1594,7 +1594,7 @@
 
 #### FRONT-UNIT-39 — Catálogo e Navegação da Oficina (Workshop) com filtros, busca e detalhe de mod (O-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Workshop.test.tsx`
 - Pré-condições: Componente `Workshop.tsx` carregado.
@@ -1607,7 +1607,7 @@
 
 #### FRONT-UNIT-40 — Integração do Criador no Perfil: contagem, estatísticas acumuladas e modal de criações (O-06)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Profile.test.tsx`
 - Pré-condições: Página de perfil carregada com usuário autenticado.
@@ -1620,7 +1620,7 @@
 
 #### FRONT-UNIT-41 — Exibição dinâmica de moldura e plano de fundo e alternância para o inventário no Profile (I-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Profile.test.tsx`
 - Pré-condições: Componente Profile montado com usuário autenticado contendo cosméticos equipados.
@@ -1633,7 +1633,7 @@
 
 #### FRONT-UNIT-42 — Catálogo, resgate de cosméticos e atualização de saldo de pontos no PointsShop (I-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/PointsShop.test.tsx`
 - Pré-condições: Catálogo de cosméticos disponível e usuário com saldo de pontos.
@@ -1646,7 +1646,7 @@
 
 #### FRONT-UNIT-43 — Atividade recente inteligente e contador dinâmico de jogos no Profile (I-06)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Profile.test.tsx`
 - Pré-condições: Perfil do usuário renderizado com integração a feed de atividades e biblioteca de jogos.
@@ -1659,7 +1659,7 @@
 
 #### FRONT-UNIT-44 — Listagem de jogos com barra de progresso de conquistas e tempo de jogo no Profile (I-07)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Profile.test.tsx`
 - Pré-condições: Usuário possuindo jogos na biblioteca com horas jogadas e conquistas desbloqueadas.
@@ -1672,7 +1672,7 @@
 
 #### FRONT-UNIT-45 — Renderização do Inventário Completo com abas de categorias e contadores (J-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Inventory.test.tsx -t "renderiza o cabeçalho, abas e grid com contadores corretos"`
 - Pré-condições: Endpoint de inventário mockado retornando itens distribuídos em cartas, emoticons, planos de fundo, molduras e insígnias.
@@ -1685,7 +1685,7 @@
 
 #### FRONT-UNIT-46 — Filtros por status, busca e ações de equipar/desequipar no Inventário (J-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Inventory.test.tsx -t "filtra itens ao selecionar uma aba de categoria|filtra itens por status|equipa um item disponível|desequipa um item previamente equipado|impede ação de equipar em itens com status listado"`
 - Pré-condições: Itens disponíveis, equipados e anunciados no mercado exibidos no inventário.
@@ -1698,7 +1698,7 @@
 
 #### FRONT-UNIT-47 — Exibição da barra de XP progressivo e nível no Profile (K-06 & K-07)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Profile.test.tsx -t "exibe a barra de XP progressivo"`
 - Pré-condições: Usuário autenticado com resposta da API de nível e progresso de XP.
@@ -1711,7 +1711,7 @@
 
 #### FRONT-UNIT-48 — Conjuntos de cartas colecionáveis e fluxo modal de forja de insígnias no Inventário (K-04 & K-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Inventory.test.tsx -t "exibe banner de crafting de insígnias|executa forja de insígnia"`
 - Pré-condições: Usuário no inventário na aba "Cartas" com conjunto de 3 cartas disponíveis.
@@ -1724,7 +1724,7 @@
 
 #### FRONT-UNIT-49 — Exibição de badge de relação contextual no Perfil Público (P-03 & P-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/PublicProfile.test.tsx -t "FRONT-UNIT-49"`
 - Pré-condições: Página `PublicProfile.tsx` montada para usuários com relações `none`, `friend` e `self`.
@@ -1737,7 +1737,7 @@
 
 #### FRONT-UNIT-50 — Ocultação de seções privadas com cadeado no Perfil Público (P-01 & P-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/PublicProfile.test.tsx -t "FRONT-UNIT-50"`
 - Pré-condições: Perfil retornado com campos de seções iguais a `null` por restrição de privacidade.
@@ -1750,7 +1750,7 @@
 
 #### FRONT-UNIT-51 — Exibição e cópia do ID de usuário para solicitação de amizade (P-03 & P-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/PublicProfile.test.tsx -t "FRONT-UNIT-51"`
 - Pré-condições: Perfil com ID numérico conhecido e botão de cópia de ID.
@@ -1763,7 +1763,7 @@
 
 #### FRONT-UNIT-52 — Modal de configurações de privacidade de seções (P-02 & P-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/PrivacySettingsModal.test.tsx -t "FRONT-UNIT-52"`
 - Pré-condições: Modal `PrivacySettingsModal.tsx` aberta com 6 seções configuráveis.
@@ -1776,7 +1776,7 @@
 
 #### FRONT-UNIT-53 — Modal de recarga de saldo da Carteira MIST com opções pré-definidas e valor customizado
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/AddFundsModal.test.tsx`
 - Pré-condições: Componente `AddFundsModal.tsx` renderizado.
@@ -1789,7 +1789,7 @@
 
 #### FRONT-UNIT-54 — Modal de seleção de foto de perfil com avatares do inventário e upload de imagem própria
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/AvatarSelectModal.test.tsx`
 - Pré-condições: Componente `AvatarSelectModal.tsx` renderizado.
@@ -1802,7 +1802,7 @@
 
 #### FRONT-UNIT-55 — Edição de nome de usuário e foto de perfil na página Profile
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Profile.test.tsx -t "permite iniciar edição do perfil"`
 - Pré-condições: Perfil do usuário montado com botão de editar perfil.
@@ -1815,7 +1815,7 @@
 
 #### FRONT-UNIT-56 — Gestão visual e ações de aceitar/rejeitar pedidos de amizade na página Social
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Social.test.tsx -t "exibe a seção de solicitações de amizade pendentes"`
 - Pré-condições: Usuário com solicitações de amizade pendentes recebidas.
@@ -1828,7 +1828,7 @@
 
 #### FRONT-UNIT-57 — Banner de Disclaimer Acadêmico com exibição condicional e liberação do botão de fechar após 5 segundos
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/AcademicDisclaimer.test.tsx`
 - Pré-condições: Componente `AcademicDisclaimer.tsx` renderizado.
@@ -1841,7 +1841,7 @@
 
 #### FRONT-UNIT-58 — Estado vazio de atividade recente e ausência de jogos mockados para novos usuários no Profile
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Profile.test.tsx -t "FRONT-UNIT-58"`
 - Pré-condições: Usuário recém-criado sem histórico de jogos ou feed de atividades.
@@ -1854,7 +1854,7 @@
 
 #### FRONT-UNIT-59 — Fechamento do overlay de download concluído ao ser clicado na barra inferior (DownloadBar)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/DownloadBar.test.tsx -t "deve ocultar o overlay quando o download concluído for clicado"`
 - Pré-condições: Componente `DownloadBar.tsx` renderizado com download atingindo 100% de conclusão.
@@ -1867,7 +1867,7 @@
 
 #### FRONT-UNIT-60 — Persistência do status de jogo instalado entre reloads e sincronização com o backend na Library
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Library.test.tsx -t "persiste o status de jogo instalado"`
 - Pré-condições: Usuário autenticado na tela da Biblioteca recebendo evento `mist:game-installed`.
@@ -1880,7 +1880,7 @@
 
 #### FRONT-UNIT-61 — Download simulado resiliente para jogos do catálogo sem pacote binário (não-MIST)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Library.test.tsx -t "prossegue com download simulado no frontend sem emitir toast de erro"`
 - Pré-condições: Usuário acionando o download de título do catálogo geral sem binário físico no backend.
@@ -1893,7 +1893,7 @@
 
 #### FRONT-UNIT-62 — Modal com instruções de execução multiplataforma (jogar.bat e jogar.sh) na Biblioteca
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Library.test.tsx -t "exibe modal instrutivo com orientações multiplataforma"`
 - Pré-condições: Usuário com jogo instalado desenvolvido pela MIST Studios (ex: *MIST Forca*) na tela da Biblioteca.
@@ -1906,7 +1906,7 @@
 
 #### FRONT-UNIT-63 — Renderização do rodapé global com links para Sobre, Reviews e GitHub público
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/Footer.test.tsx`
 - Pré-condições: Componente `Footer` montado com handler de navegação global.
@@ -1923,7 +1923,7 @@
 
 #### FRONT-UNIT-64 — Exibição das seções do README e link público na página Sobre o MIST
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/About.test.tsx`
 - Pré-condições: Componente `About` montado no catálogo SPA.
@@ -1938,7 +1938,7 @@
 
 #### FRONT-UNIT-65 — Página de Reviews com validação de limite de 500 caracteres e controle de autenticação
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Reviews.test.tsx`
 - Pré-condições: Componente `Reviews` com cliente `systemReviewsApi` mockado em testes unitários.
@@ -1961,7 +1961,7 @@
 ### Gateway e Autenticação
 #### GATEWAY-INT-01 — Encaminhamento de requisição com injeção de header de identidade
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest gateway/tests/test_gateway.py -k "test_gateway_strips_spoofed_x_user_headers_and_injects_trusted_identity"`
 - Pré-condições: API Gateway instanciado em ambiente de teste com FastAPI TestClient.
@@ -1974,7 +1974,7 @@
 
 #### GATEWAY-INT-02 — Encaminhamento de consulta do catálogo da Store via Gateway
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest gateway/tests/test_gateway.py -k "test_gateway_store_games_proxy_passthrough"`
 - Pré-condições: API Gateway com rotas de proxy reverso `/api/games`.
@@ -1987,7 +1987,7 @@
 
 #### GATEWAY-INT-03 — Autenticação centralizada e injeção de X-User-Id no proxy da Library
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest gateway/tests/test_gateway.py -k "test_gateway_library_my_games_proxy"`
 - Pré-condições: API Gateway com rotas de proxy reverso `/api/library/my-games`.
@@ -2002,7 +2002,7 @@
 
 #### GATEWAY-INT-04 — Proxy reverso do market-service com injeção de identidade e fallback 503 (L-01/T-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest gateway/tests/test_gateway.py -k "test_gateway_market_wallet_history_proxy or test_gateway_market_proxy_unavailable_returns_503"`
 - Pré-condições: Rota `/api/market/{path}` registrada no Gateway.
@@ -2015,7 +2015,7 @@
 
 #### GATEWAY-INT-05 — Agregação assíncrona da Busca Global e resiliência a falhas downstream (R-01)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest gateway/tests/test_global_search.py`
 - Pré-condições: Endpoint `GET /api/search` implementado no Gateway com `asyncio.gather(*tasks, return_exceptions=True)`.
@@ -2031,7 +2031,7 @@
 ### Autenticação e Persistência
 #### AUTH-INT-01 — Registro de usuário com saldo inicial de R$ 200,00 e login com JWT
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_auth.py -k "test_user_registration_initial_wallet or test_duplicate_user_registration_fails or test_user_login_success_and_failure or test_get_current_user_profile_via_token_and_header"`
 - Pré-condições: Auth Service conectado a banco SQLite de teste.
@@ -2044,7 +2044,7 @@
 
 #### AUTH-INT-02 — Busca pública de jogadores por username ou e-mail com limite e case-insensitive (R-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_search.py`
 - Pré-condições: Endpoint interno `GET /users/search` implementado no auth-service e posicionado antes de `/users/{user_id}`.
@@ -2058,7 +2058,7 @@
 ### Catálogo de Jogos (Store Service)
 #### STORE-INT-01 — Listagem completa e filtros do catálogo de jogos (GET /games)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_games.py -k "test_get_games_unfiltered or test_get_games_filter_by_category or test_get_games_filter_by_tag or test_get_games_filter_by_price_range or test_get_games_text_search or test_get_games_sorting"`
 - Pré-condições: Endpoints da Store ativos com banco SQLite populado pela seed.
@@ -2071,7 +2071,7 @@
 
 #### STORE-INT-02 — Consulta de detalhes completos de um jogo por ID (GET /games/{id})
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_games.py -k "test_get_game_details_success or test_get_game_details_not_found"`
 - Pré-condições: Endpoints da Store ativos com catálogo inicial cadastrado.
@@ -2084,7 +2084,7 @@
 
 #### STORE-INT-09 — Ciclo completo da Wishlist no Backend (Adicionar, Idempotência, Listar e Remover)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_games.py -k "test_wishlist_add_list_and_remove"`
 - Pré-condições: store-service em execução com banco de dados de teste.
@@ -2097,7 +2097,7 @@
 
 #### STORE-INT-10 — Rejeição 401 de acesso não autenticado às rotas de Wishlist
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_games.py -k "test_wishlist_unauthenticated_rejection"`
 - Pré-condições: Requisições para /wishlist emitidas sem header X-User-Id.
@@ -2111,7 +2111,7 @@
 ### Biblioteca e Licenças (Library Service)
 #### LIB-INT-01 — Concessão de licença via POST /library/grant
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_library.py -k "test_lib_int_01_grant_game_creates_item"`
 - Pré-condições: Endpoint `/library/grant` ativo e banco SQLite configurado.
@@ -2124,7 +2124,7 @@
 
 #### LIB-INT-02 — Idempotência da concessão de licença (POST /library/grant)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_library.py -k "test_lib_int_02_grant_game_idempotent"`
 - Pré-condições: Item de biblioteca previamente concedido ao usuário.
@@ -2137,7 +2137,7 @@
 
 #### LIB-INT-03 — Consulta de jogos do usuário com autenticação (GET /library/my-games)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_library.py -k "test_lib_int_03_get_my_games_success"`
 - Pré-condições: Usuário autenticado com jogos concedidos em sua biblioteca.
@@ -2150,7 +2150,7 @@
 
 #### LIB-INT-04 — Rejeição de consulta sem credenciais em GET /library/my-games
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_library.py -k "test_lib_int_04_get_my_games_unauthorized_when_missing_header"`
 - Pré-condições: Endpoint `/library/my-games` protegido por identidade.
@@ -2163,7 +2163,7 @@
 
 #### LIB-INT-05 — Retorno de lista vazia para usuário sem jogos adquiridos
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_library.py -k "test_lib_int_05_get_my_games_empty_for_user_without_games"`
 - Pré-condições: Usuário recém-cadastrado sem aquisições de jogos.
@@ -2176,7 +2176,7 @@
 
 #### LIB-INT-06 — Endpoint de validação de posse unitária (GET /library/users/{id}/has-game/{game_id})
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_ownership.py -k "test_ownership_check_false_then_true_after_grant"`
 - Pré-condições: Usuário e catálogo iniciados no library-service.
@@ -2189,7 +2189,7 @@
 
 #### LIB-INT-07 — Ciclo de vida da sessão de jogo: início, heartbeat acumulativo e encerramento (E-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_sessions.py -k "test_session_lifecycle_start_ping_end"`
 - Pré-condições: Usuário e jogo registrados no Library Service.
@@ -2202,7 +2202,7 @@
 
 #### LIB-INT-08 — Desbloqueio de conquistas com persistência relacional e disparo de evento ao Social Service (E-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_sessions.py -k "test_unlock_achievement_with_activity_dispatch"`
 - Pré-condições: Catálogo de conquistas populado no banco de dados.
@@ -2215,7 +2215,7 @@
 
 #### LIB-INT-09 — Consulta de telemetria de conquistas recentes para polling leve (E-07)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_sessions.py -k "test_recent_achievements_polling"`
 - Pré-condições: Usuário autenticado com conquistas recém-conquistadas.
@@ -2229,7 +2229,7 @@
 ### Compra e Concessão de Licença
 #### STORE-LIB-INT-01 — Sincronização, concessão de posse e remoção da Wishlist após compra
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_checkout.py -k "test_checkout_single_game_success"`
 - Pré-condições: store-service em execução com mocks/serviços de auth-service e library-service, usuário com saldo e jogo na wishlist.
@@ -2242,7 +2242,7 @@
 
 #### STORE-LIB-INT-02 — Compra em lote via Carrinho de Compras (Multi-game Checkout)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_checkout.py -k "test_checkout_cart_multiple_games_success"`
 - Pré-condições: Múltiplos jogos válidos no catálogo e saldo de carteira suficiente.
@@ -2255,7 +2255,7 @@
 
 #### STORE-LIB-INT-03 — Bloqueio de compra de jogo já adquirido (Prevenção de duplicidade)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_checkout.py -k "test_checkout_already_owned_conflict"`
 - Pré-condições: Usuário já possui o jogo na sua biblioteca (/library/users/{id}/has-game/{game_id} retorna owned: true).
@@ -2268,7 +2268,7 @@
 
 #### STORE-LIB-INT-04 — Compensação Saga com estorno de carteira em caso de falha de concessão
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_checkout.py -k "test_checkout_saga_compensation_refund"`
 - Pré-condições: Usuário com saldo e simulação de falha no endpoint de concessão do library-service.
@@ -2281,7 +2281,7 @@
 
 #### STORE-LIB-INT-05 — Checkout direto de jogos 100% gratuitos (R$ 0,00)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_checkout.py -k "test_checkout_free_game_success"`
 - Pré-condições: Jogo gratuito (preço R$ 0,00) disponível no catálogo.
@@ -2294,7 +2294,7 @@
 
 #### STORE-MARKET-INT-01 — Registro best-effort de lançamento no extrato após o checkout (T-02)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_checkout.py -k "test_checkout_records_wallet_ledger_transaction or test_checkout_free_game_does_not_record_wallet_ledger_transaction or test_checkout_succeeds_even_if_wallet_ledger_call_fails"`
 - Pré-condições: market-service mockado no client HTTP do store-service.
@@ -2308,7 +2308,7 @@
 ### Amizades e Atividades (Social Service)
 #### SOCIAL-INT-01 — Registro e listagem de eventos de atividade no Social Service (E-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_social.py -k "test_record_and_list_activities"`
 - Pré-condições: Banco de dados SQLite do social-service inicializado com tabela activities.
@@ -2321,7 +2321,7 @@
 
 #### SOCIAL-INT-02 — Comunicação bidirecional via WebSocket no Chat de amigos com persistência de histórico (F-03)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_social.py -k "test_websocket_chat_send_receive_and_history"`
 - Pré-condições: Banco social.db com suporte a mensagens e endpoint WS /ws/chat/{room_id}.
@@ -2334,7 +2334,7 @@
 
 #### SOCIAL-INT-03 — WebSocket de presença em tempo real e atualização de status de jogo (F-04 & F-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_social.py -k "test_websocket_presence_connect_and_snapshot or test_presence_status_update_playing"`
 - Pré-condições: Social Service em execução com rotas WS /ws/presence e POST /presence/status.
@@ -2347,7 +2347,7 @@
 
 #### SOCIAL-INT-04 — Enriquecimento do Feed de Atividades com eventos multi-domínio de compras e conquistas (F-06)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_social.py -k "test_feed_activities_enriched"`
 - Pré-condições: Tabela activities populada com múltiplos tipos de eventos.
@@ -2360,7 +2360,7 @@
 
 #### SOCIAL-INT-05 — Ciclo de vida de grupos da comunidade: criação, busca, adesão e saída (M-01 & M-02)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_groups_forum.py -k "test_create_and_list_groups or test_join_and_leave_group"`
 - Pré-condições: Banco de dados com tabelas `groups` e `group_members` ativas.
@@ -2374,7 +2374,7 @@
 
 #### SOCIAL-INT-06 — Fórum de discussões com tópicos, replies e moderação (M-03 & M-04)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_groups_forum.py -k "test_forum_posts_lifecycle or test_forum_replies_and_lock"`
 - Pré-condições: Grupo existente e membro autenticado.
@@ -2388,7 +2388,7 @@
 
 #### SOCIAL-INT-07 — Bate-papo coletivo do grupo com WebSocket e histórico (M-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_groups_forum.py -k "test_group_chat_websocket_and_history"`
 - Pré-condições: Grupo existente com mensagens persistidas na tabela `group_messages`.
@@ -2403,7 +2403,7 @@
 ### Integração Cross-Service (Store, Library, Social)
 #### LIB-SOC-INT-01 — Integração de presença: início e encerramento de sessão de jogo notificando Social Service (F-05)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_sessions.py -k "test_session_dispatches_presence_events"`
 - Pré-condições: Library Service configurado com URL do Social Service para dispatch de presença.
@@ -2416,7 +2416,7 @@
 
 #### STORE-SOC-INT-01 — Integração de feed: disparo automático de atividade game_purchased na conclusão do checkout (F-06)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/store-service/tests/test_checkout.py -k "test_checkout_dispatches_activity_to_social_service"`
 - Pré-condições: Store Service com rota POST /checkout funcional e integração com social-service configurada.
@@ -2433,7 +2433,7 @@
 ### Navegação e Ciclo de Vida da Aplicação
 #### E2E-NAV-01 — Alternância entre páginas sem corrupção de contexto ou lentidão
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- navigation.spec.ts`
 - Pré-condições: Frontend MIST em execução com usuário autenticado e saldo inicial carregado.
@@ -2448,7 +2448,7 @@
 ### Autenticação e Gestão de Sessão (Bloco B)
 #### E2E-AUTH-01 — Fluxo de cadastro, autenticação com bônus de R$ 200,00 e logout
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- auth.spec.ts -g "E2E-AUTH-01"`
 - Pré-condições: Frontend MIST em execução com servidor de desenvolvimento Playwright.
@@ -2462,7 +2462,7 @@
 ### Disclaimer Acadêmico e Avisos Regulatórios
 #### E2E-DISCLAIMER-01 — Exibição, persistência de 5 segundos do botão fechar e remoção do banner acadêmico na Home-page
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- academic-disclaimer.spec.ts`
 - Pré-condições: Frontend MIST em execução.
@@ -2475,7 +2475,7 @@
 
 #### E2E-AUTH-02 — Validação de erro ao tentar login com credenciais inválidas
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/auth.spec.ts -g "E2E-AUTH-02"`
 - Pré-condições: Modal de autenticação aberto no modo login.
@@ -2488,7 +2488,7 @@
 
 #### E2E-PROF-01 — Edição de perfil e atualização de dados cadastrais
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/auth.spec.ts -g "E2E-PROF-01"`
 - Pré-condições: Usuário autenticado na aplicação.
@@ -2501,7 +2501,7 @@
 
 #### E2E-PROF-02 — Redirecionamento para a Loja ao deslogar no Perfil e eliminação de mock legado
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/auth.spec.ts -g "E2E-PROF-02"`
 - Pré-condições: Usuário autenticado na aplicação e navegando na tela de Perfil.
@@ -2515,7 +2515,7 @@
 
 #### E2E-WALLET-01 — Abertura de AddFundsModal, recarga e crédito de saldo instantâneo
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/auth.spec.ts -g "E2E-WALLET-01"`
 - Pré-condições: Usuário autenticado com saldo em carteira.
@@ -2529,7 +2529,7 @@
 ### Loja, Catálogo, Reviews e AI Curator (Blocos C, H, S)
 #### E2E-STORE-01 — Busca de jogos em tempo real com debounce e modal de detalhes
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/store.spec.ts -g "E2E-STORE-01"`
 - Pré-condições: Catálogo da loja com jogos disponíveis.
@@ -2542,7 +2542,7 @@
 
 #### E2E-STORE-02 — Checkout unitário de jogo com saldo da carteira e crédito de pontos MIST
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/store.spec.ts -g "E2E-STORE-02"`
 - Pré-condições: Usuário autenticado com saldo suficiente na carteira.
@@ -2555,7 +2555,7 @@
 
 #### E2E-REV-01 — Submissão de avaliação comunitária com recomendação e horas jogadas
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/store.spec.ts -g "E2E-REV-01"`
 - Pré-condições: Usuário autenticado na modal de detalhes do jogo.
@@ -2568,7 +2568,7 @@
 
 #### E2E-REV-02 — Renderização de percentual de aprovação comunitária e contagem de reviews
 - Prioridade: P2
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/store.spec.ts -g "E2E-REV-02"`
 - Pré-condições: Jogo com avaliações comunitárias cadastradas.
@@ -2581,7 +2581,7 @@
 
 #### E2E-CUR-01 — Navegação pelas abas de tendências do MIST AI Curator
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/store.spec.ts -g "E2E-CUR-01"`
 - Pré-condições: Sessão na página inicial da loja.
@@ -2594,7 +2594,7 @@
 
 #### E2E-CUR-02 — Exibição do banner inteligente de oportunidade da Wishlist
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/store.spec.ts -g "E2E-CUR-02"`
 - Pré-condições: Usuário autenticado com item da wishlist em promoção.
@@ -2608,7 +2608,7 @@
 ### Biblioteca e Licenças de Jogos (Bloco D)
 #### E2E-LIB-01 — Listagem de jogos da biblioteca, tempo de jogo e conquistas
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/library.spec.ts -g "E2E-LIB-01"`
 - Pré-condições: Usuário autenticado com títulos associados na biblioteca.
@@ -2622,7 +2622,7 @@
 ### Histórico Financeiro da Carteira (Bloco T)
 #### E2E-WAL-02 — Extrato detalhado da carteira e listagem contábil de transações
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/wallet_history.spec.ts -g "E2E-WAL-02"`
 - Pré-condições: Usuário autenticado com histórico contábil na carteira.
@@ -2636,7 +2636,7 @@
 ### Loja de Pontos e Cosméticos (Bloco I)
 #### E2E-PTS-01 — Catálogo de cosméticos e resgate de item com saldo de pontos
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/points_shop.spec.ts -g "E2E-PTS-01"`
 - Pré-condições: Usuário autenticado com saldo suficiente de Pontos MIST.
@@ -2649,7 +2649,7 @@
 
 #### E2E-PTS-02 — Equipagem de moldura de avatar adquirida refletida no perfil
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/points_shop.spec.ts -g "E2E-PTS-02"`
 - Pré-condições: Cosmético disponível no inventário do usuário.
@@ -2663,7 +2663,7 @@
 ### Inventário, Cards, Insígnias e XP (Blocos J, K)
 #### E2E-INV-01 — Listagem de itens no grid de inventário e filtros por categoria
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/inventory.spec.ts -g "E2E-INV-01"`
 - Pré-condições: Usuário autenticado com cartas e cosméticos no inventário.
@@ -2676,7 +2676,7 @@
 
 #### E2E-INV-02 — Equipagem e desequipagem de cosmético diretamente do card
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/inventory.spec.ts -g "E2E-INV-02"`
 - Pré-condições: Item equipável presente no inventário.
@@ -2689,7 +2689,7 @@
 
 #### E2E-XP-01 — Barra de progresso de nível e acúmulo de XP na sidebar
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/inventory.spec.ts -g "E2E-XP-01"`
 - Pré-condições: Usuário autenticado com nível e XP computados.
@@ -2702,7 +2702,7 @@
 
 #### E2E-CRF-01 — Painel de forja de insígnias e evolução de nível
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/inventory.spec.ts -g "E2E-CRF-01"`
 - Pré-condições: Conjunto de cartas disponível para crafting de insígnia.
@@ -2716,7 +2716,7 @@
 ### Mercado da Comunidade e Trocas (Bloco L)
 #### E2E-MKT-01 — Listagem de ofertas no Mercado da Comunidade e compra direta
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/market_trade.spec.ts -g "E2E-MKT-01"`
 - Pré-condições: Ofertas de itens listadas por outros jogadores no mercado.
@@ -2729,7 +2729,7 @@
 
 #### E2E-MKT-02 — Gestão de anúncios próprios e cancelamento de ofertas
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/market_trade.spec.ts -g "E2E-MKT-02"`
 - Pré-condições: Usuário autenticado com anúncio ativo na aba "Meus Anúncios".
@@ -2742,7 +2742,7 @@
 
 #### E2E-TRD-01 — Visualização e aceite de propostas de troca entre usuários
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/market_trade.spec.ts -g "E2E-TRD-01"`
 - Pré-condições: Proposta de troca pendente recebida de outro jogador.
@@ -2756,7 +2756,7 @@
 ### Grupos e Fóruns da Comunidade (Bloco M)
 #### E2E-GRP-01 — Listagem de grupos da comunidade e adesão como membro
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/community_groups.spec.ts -g "E2E-GRP-01"`
 - Pré-condições: Grupos comunitários disponíveis na plataforma.
@@ -2769,7 +2769,7 @@
 
 #### E2E-FRM-01 — Discussões de tópicos nos fóruns da comunidade
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/community_groups.spec.ts -g "E2E-FRM-01"`
 - Pré-condições: Grupo comunitário com tópicos de discussão ativos.
@@ -2782,7 +2782,7 @@
 
 #### E2E-GCHT-01 — Abertura e interface do chat de grupo comunitário
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/community_groups.spec.ts -g "E2E-GCHT-01"`
 - Pré-condições: Grupo comunitário com canal de chat ativo.
@@ -2796,7 +2796,7 @@
 ### Showcase de Capturas de Tela — UGC (Bloco N)
 #### E2E-UGC-01 — Galeria comunitária de capturas de tela e curtidas
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/ugc_screenshots.spec.ts -g "E2E-UGC-01"`
 - Pré-condições: Screenshots comunitárias publicadas na plataforma.
@@ -2809,7 +2809,7 @@
 
 #### E2E-UGC-02 — Abertura de modal de publicação de screenshot
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/ugc_screenshots.spec.ts -g "E2E-UGC-02"`
 - Pré-condições: Usuário autenticado na aba de capturas de tela.
@@ -2823,7 +2823,7 @@
 ### Oficina da Comunidade — Mods e Criações (Bloco O)
 #### E2E-WKS-01 — Catálogo da Oficina e inscrição em mods
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/workshop.spec.ts -g "E2E-WKS-01"`
 - Pré-condições: Mods e criações disponíveis no Workshop.
@@ -2836,7 +2836,7 @@
 
 #### E2E-WKS-02 — Exibição de criações publicadas no perfil do autor
 - Prioridade: P2
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/workshop.spec.ts -g "E2E-WKS-02"`
 - Pré-condições: Usuário com criações de mods associadas à sua conta.
@@ -2850,7 +2850,7 @@
 ### Perfil Público e Privacidade (Bloco P)
 #### E2E-PUB-01 — Visualização de perfil público de terceiros com badges
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/public_profile.spec.ts -g "E2E-PUB-01"`
 - Pré-condições: Perfil de jogador público existente no sistema.
@@ -2863,7 +2863,7 @@
 
 #### E2E-PRV-01 — Modal de configurações de privacidade e visibilidade de seções
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/public_profile.spec.ts -g "E2E-PRV-01"`
 - Pré-condições: Usuário autenticado na tela de Perfil.
@@ -2877,7 +2877,7 @@
 ### Notificações Globais e Busca Unificada (Blocos Q, R)
 #### E2E-NOT-01 — Badge de notificações não lidas e dropdown de alertas
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/notifications_search.spec.ts -g "E2E-NOT-01"`
 - Pré-condições: Usuário autenticado com alertas pendentes na conta.
@@ -2890,7 +2890,7 @@
 
 #### E2E-NOT-02 — Leitura e baixa de notificações do usuário
 - Prioridade: P2
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/notifications_search.spec.ts -g "E2E-NOT-02"`
 - Pré-condições: Dropdown de notificações aberto com itens não lidos.
@@ -2903,7 +2903,7 @@
 
 #### E2E-SCH-01 — Busca global agregada no Header com categorias
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/notifications_search.spec.ts -g "E2E-SCH-01"`
 - Pré-condições: Barra de busca no Header disponível.
@@ -2917,7 +2917,7 @@
 ### Chat Social e Amigos (Bloco G)
 #### E2E-SOC-01 — Lista de amigos e gerenciamento de convites
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/social_chat.spec.ts -g "E2E-SOC-01"`
 - Pré-condições: Usuário autenticado na tela de Comunidade / Amigos.
@@ -2930,7 +2930,7 @@
 
 #### E2E-SOC-02 — Janela de chat privado em tempo real entre amigos
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/social_chat.spec.ts -g "E2E-SOC-02"`
 - Pré-condições: Amizade estabelecida entre dois jogadores.
@@ -2944,7 +2944,7 @@
 ### Fluxo Mestre Integrado — Fase 5 Dia 13
 #### E2E-INTEG-01 — Jornada mestre transversal completa pelo ecossistema MIST
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/master_flow.spec.ts -g "E2E-INTEG-01"`
 - Pré-condições: Todos os blocos da plataforma em funcionamento integrado.
@@ -2958,7 +2958,7 @@
 ### Sobre e Reviews do MIST
 #### E2E-ABT-01 — Navegação pelo rodapé até a página Sobre com validação do README e link público
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/about_reviews.spec.ts -g "E2E-ABT-01"`
 - Pré-condições: Frontend em execução no servidor de desenvolvimento e rotas mockadas.
@@ -2975,7 +2975,7 @@
 
 #### E2E-SYSREV-01 — Acesso de visitante à página de Reviews do MIST com aviso e atalho de login
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/about_reviews.spec.ts -g "E2E-SYSREV-01"`
 - Pré-condições: Usuário em sessão anônima (não autenticado).
@@ -2992,7 +2992,7 @@
 
 #### E2E-SYSREV-02 — Autenticação com usuário de teste mkritli e submissão com sucesso de review do sistema
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: playwright
 - Comando: `npm --prefix frontend run test:e2e -- e2e/about_reviews.spec.ts -g "E2E-SYSREV-02"`
 - Pré-condições: Usuário autenticado com credenciais de teste válidas de `usuarios.txt` (`mkritli`).
@@ -3012,7 +3012,7 @@
 ### Frontend
 #### REG-FRONT-01 — Preservação da paleta de cor secundária (#1F4D36)
 - Prioridade: P2
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/test/theme.test.ts`
 - Pré-condições: Variáveis de tema e estilos Tailwind carregados.
@@ -3026,7 +3026,7 @@
 
 #### REG-FRONT-02 — Garantia de alta legibilidade com texto preto (#000000) e fundo branco em inputs, textareas e selects
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Groups.test.tsx`
 - Causa raiz: Inputs em modais de grupos, chat e campos de formulário utilizavam `text-white` com fundos sujeitos a resets de navegador ou falta de contraste, resultando em caracteres digitados invisíveis ou ilegíveis.
@@ -3042,7 +3042,7 @@
 
 #### REG-FRONT-03 — Fundo opaco com efeito backdrop-blur e bordas temáticas no Dropdown de Busca Global (idêntico às notificações e modais)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit src/components/GlobalSearchDropdown.test.tsx`
 - Causa raiz: O container do dropdown utilizava a classe `bg-brand-dark/95`, não mapeada nas cores do tema Tailwind, resultando em fundo transparente no dropdown da busca ao lado do ícone de notificações (sino).
@@ -3058,7 +3058,7 @@
 
 #### REG-FRONT-04 — Crédito imediato de Pontos MIST no saldo do usuário após checkout
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/CheckoutModal.test.tsx -t "deve creditar pontos e atualizar saldo"`
 - Causa raiz: `CheckoutModal.tsx` e `CartDrawer.tsx` chamavam `updateUserBalance(res.new_wallet_balance)` omitindo o segundo parâmetro `newPoints` e não despachavam `mist:points-updated`. O saldo permanecia inalterado no frontend até navegações ou compras subsequentes.
@@ -3074,7 +3074,7 @@
 
 #### REG-FRONT-05 — Estilização dourada autêntica para a Moldura Mestre Dourada (frame_gold)
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Profile.test.tsx -t "aplica estilização dourada"`
 - Causa raiz: O avatar no `Profile.tsx` possuía classes fixas em tons ciano/azul (`ring-cyan-400`, `border-cyan-300/80`, `shadow-[0_0_30px_rgba(6,182,212,0.7)]`) para qualquer moldura equipada, fazendo a moldura dourada parecer azul.
@@ -3090,7 +3090,7 @@
 
 #### REG-FRONT-06 — Título e descrição do Hero Banner da Loja de Pontos
 - Prioridade: P2
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/PointsShop.test.tsx -t "exibe o banner atualizado"`
 - Causa raiz: O banner exibia texto estático "A LOJA DE PONTOS / Compre jogos, ganhe pontos" em vez da redação atualizada do layout.
@@ -3106,7 +3106,7 @@
 
 #### REG-FRONT-07 — Exclusão e saneamento de registros corrompidos com game_id 0
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Library.test.tsx -t "game_id 0"`
 - Causa raiz: Registros com `game_id: 0` geravam cards de título com fallback "Jogo #0" e imagem genérica tanto na Biblioteca quanto na listagem de jogos do Perfil.
@@ -3122,7 +3122,7 @@
 
 #### REG-FRONT-08 — Estilização dourada no card de preview da Moldura Mestre Dourada na Loja de Pontos
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/PointsShop.test.tsx -t "aplica estilização com borda dourada"`
 - Causa raiz: No `PointsShop.tsx`, o card de item do tipo `avatar_frame` possuía classes fixas em tom ciano (`border-cyan-400/80`, `shadow-[0_0_15px_rgba(6,182,212,0.6)]`) no anel em torno do avatar de exemplo para qualquer moldura do catálogo.
@@ -3138,7 +3138,7 @@
 
 #### REG-FRONT-09 — Exibição exata do novo saldo da carteira na tela de sucesso pós-compra unitária (Comprar Agora)
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/CheckoutModal.test.tsx -t "deve creditar pontos e atualizar saldo"`
 - Causa raiz: A tela de sucesso do `CheckoutModal.tsx` calculava `projectedBalance = walletBalance - gamePrice`. Como o callback `updateUserBalance` já atualizava o saldo do contexto global para o novo valor debitado, o re-render recalculava `walletBalance - gamePrice` sobre o saldo já abatido, provocando dupla subtração e exibindo valores errados ou negativos caso o saldo restante fosse menor que o valor do jogo.
@@ -3154,7 +3154,7 @@
 
 #### REG-FRONT-10 — Contraste e visibilidade imediata do texto digitado no chat com MIST Bot
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/components/ChatWindow.test.tsx -t "garante contraste legível com bg-brand-card"`
 - Causa raiz: No `ChatWindow.tsx`, o `<input>` e os botões de sugestão rápida utilizavam a classe inexistente `bg-brand-dark/80` (não configurada no `tailwind.config.js`). O navegador aplicava fundo branco padrão enquanto a classe `text-white` renderizava o texto digitado na cor branca, resultando em texto invisível/em branco.
@@ -3171,7 +3171,7 @@
 ### Autenticação
 #### REG-AUTH-01 — Suporte a débito de R$ 0,00 para jogos gratuitos
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/auth-service/tests/test_wallet.py -k "test_debit_wallet_zero_amount"`
 - Causa raiz: O schema Pydantic WalletDebitRequest exigia amount: float = Field(..., gt=0.0). Compras de R$ 0,00 falhavam com erro 422 e mensagem "Falha ao processar débito na carteira MIST".
@@ -3188,7 +3188,7 @@
 ### Biblioteca e Conquistas (Library Service)
 #### REG-LIB-01 — Isolamento e purga automática de conquistas intrusas e duplicadas entre jogos
 - Prioridade: P0
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/library-service/tests/test_achievements.py -k "test_seed_purges_corrupted_mixed_achievements"`
 - Causa raiz: Inconsistência histórica entre o fallback estático e o catálogo oficial provocou a atribuição de conquistas de jogos distintos aos mesmos IDs (ex: Baldur's Gate 3 com conquistas de MIST Forca no ID 13, e MIST Labirinto com conquistas de Quiz no ID 15). O seed não limpava conquistas órfãs ou pertencentes a outros títulos ao atualizar o banco.
@@ -3205,7 +3205,7 @@
 ### Social e Chat (Social Service)
 #### REG-SOC-01 — Deduplicação estrita de atividades repetidas e purga de títulos mock no feed
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: vitest
 - Comando: `npm --prefix frontend run test:unit -- src/pages/Social.test.tsx -t "deve deduplicar itens repetidos do feed de atividades"`
 - Causa raiz: Múltiplas sessões repetidas de jogo ou testes gravavam instâncias redundantes da mesma conquista/compra na tabela de atividades do `social.db` sem unicidade. Além disso, o seed e o feed carregavam atividades antigas contendo jogos inexistentes no catálogo (ex: Space Marine 2).
@@ -3221,7 +3221,7 @@
 
 #### REG-SOC-02 — Respostas inteligentes e contextuais sobre títulos do catálogo no MIST Companion Bot
 - Prioridade: P1
-- Status: aprovado
+- Status: approved
 - Runner: pytest
 - Comando: `pytest services/social-service/tests/test_companion_bot.py -k "test_bot_contextual_game_strategy_reply"`
 - Causa raiz: Na indisponibilidade de chave válida para LLM externa (ou retorno de fallback padrão), o bot retornava respostas genéricas estáticas repetidas de conquistas ao responder a perguntas específicas sobre títulos como Hollow Knight: Silksong ou Baldur's Gate 3.
@@ -3240,10 +3240,10 @@
 ### Health Check dos Serviços
 #### SMOKE-HEALTH-01 — Conectividade básica de todos os microsserviços
 - Prioridade: P0
-- Status: planejado
-- Runner: pytest
-- Comando: 
-- Pré-condições: Gateway, Auth, Store, Library e Social iniciados.
+- Status: approved
+- Runner: python
+- Comando: python scripts/smoke_health_check.py
+- Pré-condições: Gateway, Auth, Store, Library, Market, Social e UGC serviços iniciados via Docker Compose.
 - Passos:
   - Dado que os serviços estão em execução
   - Quando uma requisição GET for enviada aos endpoints de health check de cada serviço
