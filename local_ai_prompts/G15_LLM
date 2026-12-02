@@ -309,3 +309,28 @@ Run vitest on Library.test.tsx and test the smoke_health_check.py script
 - ✅ game_id 0 filtering
 - ✅ localStorage persistence across reloads
 - ✅ Multiplatform modal display
+
+---
+**Prompt:**
+O que o qwen vai ter de infraestrutura pronta?
+
+**Decisions:**
+- Verificado: usuário já criou a branch `trailers-ia-nuvem` (commit 0de4d54, 28 arquivos, sem Notas_Pessoais.txt nem .local/) e voltou ao `dev`, que está no estado anterior à sessão.
+- Este registro, no `dev`, propositalmente não descreve o design da feature de nuvem, para não contaminar o experimento caso o agente local leia este arquivo.
+- Separado o que é infraestrutura (rodar o Qwen e o MIST sem Docker) do que é a tarefa; apontados pontos que entregariam pistas ao agente local.
+
+**Outputs/Changes:**
+- Nenhuma alteração de código; resposta explicativa.
+
+---
+**Prompt:**
+Pode fazer o recomendado. Mantenha a outra branch já criada só para fazer a avaliação (comparando com o conteudo criado pelo Claude Code), depois que o QWEN terminar a implementação. Vamos para um nova branch para o QWEN trabalhar e vamos fazer o primeiro prompt para ele.
+
+**Decisions:**
+- Branch `trailers-ia-nuvem` mantida intacta, apenas para a avaliação final.
+- Infraestrutura neutra commitada no `dev`: scripts do Qwen (`Qwen_Local/windows`), documentos originais do G15, `iniciar_mist_local.{ps1,bat}`, `.gitignore` (`.local/`, `Notas_Pessoais.txt`) e README "Opção 2". Removidas as referências à tarefa: variáveis de ambiente de integração com a LLM no `iniciar_mist_local.ps1` (o `-WithLLM` só liga o servidor), menções à funcionalidade no README e no guia, e a seção do guia que descrevia a solução da nuvem.
+- Nova branch `trailers-ia-local` criada a partir do `dev` para o Qwen trabalhar.
+- Primeiro prompt do Qwen: o mesmo pedido original do usuário, mais duas restrições do experimento (não consultar outras branches/histórico; registrar no G15_LLM conforme AGENTS.md).
+
+**Outputs/Changes:**
+- Commit de infraestrutura no `dev`; branch `trailers-ia-local`. Validado: `iniciar_mist_local.ps1` sem erros de sintaxe e com os 7 serviços respondendo /health.

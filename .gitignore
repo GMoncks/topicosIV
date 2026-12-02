@@ -287,4 +287,8 @@ Thumbs.db
 ehthumbs.db
 [Dd]esktop.ini
 
+# Anotações pessoais da LLM local (contêm a LLAMA_API_KEY do servidor G15)
+Qwen_Local/Notas_Pessoais.txt
 
+# Arquivos locais desta maquina (LLM local: llama.cpp, modelo de 20 GB, api_key.txt; PIDs do iniciar_mist_local)
+.local/
