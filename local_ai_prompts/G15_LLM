@@ -346,3 +346,17 @@ Pode fazer o recomendado. Mantenha a outra branch já criada só para fazer a av
 
 **Outputs/Changes:**
 - Validado pelo `.bat`: instalador resolve `C:\dev\topicosIV\.local\llm`; `iniciar-llm-windows.bat` subiu o Qwen (VRAM 11,4/12,2 GB). Qwen deixado ligado para o usuário configurar o Cline.
+
+---
+**Prompt:**
+Tem como você fazer isso e reportar pra mim a cada resposta do Qwen? Assim voce fica responsavel por cronometrar, por exemplo
+
+**Decisions:**
+- Usuário escolheu a configuração "Claude Code + Qwen": o mesmo agente (Claude Code 2.1.334) usado na versão de nuvem, apontado para o llama-server local (que aceita a API Anthropic em `/v1/messages`). Só o modelo muda.
+- Qwen reiniciado com 128k de contexto (`-CtxSize 131072 -NCpuMoe 27`, VRAM 11,6/12,2 GB), pois as instruções do agente ocupam ~23k tokens.
+- Configuração do agente isolada em `.local/qwen-agent/config` (sem memórias nem conversas do Claude Code de nuvem); execução não interativa (`claude -p`, `bypassPermissions`, mesmo nível de autonomia do modo automático da versão de nuvem) com saída `stream-json` cronometrada em `.local/qwen-agent/runs/`.
+- O Claude Code de nuvem apenas inicia, monitora, cronometra e reporta cada resposta do Qwen; não escreve código da tarefa.
+- Teste de fumaça (não cronometrado): o Qwen usou uma ferramenta e respondeu corretamente em 27s.
+
+**Outputs/Changes:**
+- Nenhuma alteração de código. A partir daqui, as entradas seguintes neste arquivo podem ser escritas pelo agente Qwen.
