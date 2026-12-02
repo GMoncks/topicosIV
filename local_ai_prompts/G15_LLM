@@ -360,3 +360,15 @@ Tem como você fazer isso e reportar pra mim a cada resposta do Qwen? Assim voce
 
 **Outputs/Changes:**
 - Nenhuma alteração de código. A partir daqui, as entradas seguintes neste arquivo podem ser escritas pelo agente Qwen.
+
+---
+**Prompt:**
+Mudei de ideia, quero a outra opção para a pergunta "Qual configuração usamos para o Qwen?": usando o cline + Qwen, e você monitora, cronometra, reporta a cada resposta sem escrever codigo da tarefa.
+
+**Decisions:**
+- Execução "Claude Code + Qwen" interrompida após ~21 min (73 ações, quase só leitura; começou a criar `frontend/src/api/trailers.ts` e `TrailerModal.tsx`). O trabalho parcial foi guardado na branch `trailers-ia-local-claudecode` para o relatório; `trailers-ia-local` voltou ao estado limpo.
+- Nova configuração: Cline CLI 3.0.76 (`npm i -g cline`) com provedor OpenAI-compatible → `http://127.0.0.1:8080/v1`, modelo Qwen3.6-35B-A3B-UD-Q4_K_M.gguf, contexto 128k. Configuração isolada em `.local/cline-agent/`. Modo padrão do Cline com prompt (auto-aprovação de ferramentas), equivalente ao modo automático da versão de nuvem.
+- Mesmo primeiro prompt da tentativa anterior. O Claude Code de nuvem só inicia, cronometra e reporta cada iteração do Qwen.
+
+**Outputs/Changes:**
+- Nenhuma alteração de código da tarefa. A partir daqui, as entradas seguintes podem ser escritas pelo Qwen (via Cline).
