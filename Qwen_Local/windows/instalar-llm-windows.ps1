@@ -22,7 +22,7 @@
 [CmdletBinding()]
 param(
     # Tudo fica dentro do repositorio, em .local\llm (ignorado pelo git)
-    [string]$InstallDir = (Join-Path $PSScriptRoot '..\..\.local\llm'),
+    [string]$InstallDir = '',
     [string]$ModelRepo  = 'unsloth/Qwen3.6-35B-A3B-GGUF',
     [string]$ModelFile  = 'Qwen3.6-35B-A3B-UD-Q4_K_M.gguf',
     [string]$CudaFlavor = 'cuda-13',
@@ -32,6 +32,11 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+# $PSScriptRoot fica vazio dentro do param() no PowerShell 5.1 quando chamado via -File (.bat)
+if (-not $InstallDir) {
+    $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+    $InstallDir = Join-Path $scriptDir '..\..\.local\llm'
+}
 $InstallDir = [IO.Path]::GetFullPath($InstallDir)
 $ModelDir = Join-Path $InstallDir 'models'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12

@@ -334,3 +334,15 @@ Pode fazer o recomendado. Mantenha a outra branch já criada só para fazer a av
 
 **Outputs/Changes:**
 - Commit de infraestrutura no `dev`; branch `trailers-ia-local`. Validado: `iniciar_mist_local.ps1` sem erros de sintaxe e com os 7 serviços respondendo /health.
+
+---
+**Prompt:**
+(Colado) `code --install-extension saoudrizwan.claude-dev` → Cline v4.1.28 instalado. `.\Qwen_Local\windows\iniciar-llm-windows.bat` → "Join-Path : Não é possível associar o argumento ao parâmetro 'Path' porque ele é uma cadeia de caracteres vazia." (linha 29, `$PSScriptRoot` no param).
+
+**Decisions:**
+- Causa: no Windows PowerShell 5.1, `$PSScriptRoot` fica vazio dentro dos valores padrão do `param()` quando o script é chamado via `-File` (como o `.bat` faz). Os testes anteriores chamaram o script de outra forma (via `& $LlmScript`), por isso não pegaram o bug.
+- Correção nos dois scripts (`iniciar-` e `instalar-llm-windows.ps1`): `$InstallDir` padrão vazio, calculado depois do `param()` a partir de `$MyInvocation.MyCommand.Path`.
+- Correção commitada no `dev` (infraestrutura) e trazida para `trailers-ia-local` por fast-forward.
+
+**Outputs/Changes:**
+- Validado pelo `.bat`: instalador resolve `C:\dev\topicosIV\.local\llm`; `iniciar-llm-windows.bat` subiu o Qwen (VRAM 11,4/12,2 GB). Qwen deixado ligado para o usuário configurar o Cline.

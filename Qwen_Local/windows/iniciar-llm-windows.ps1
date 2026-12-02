@@ -26,13 +26,18 @@ param(
     [int]$Port = 8080,
     [string]$BindHost = '127.0.0.1',
     # Tudo fica dentro do repositorio, em .local\llm (ignorado pelo git)
-    [string]$InstallDir = (Join-Path $PSScriptRoot '..\..\.local\llm'),
+    [string]$InstallDir = '',
     [string]$ModelFile = 'Qwen3.6-35B-A3B-UD-Q4_K_M.gguf',
     [int]$HealthTimeoutSeconds = 600,
     [switch]$Stop
 )
 
 $ErrorActionPreference = 'Stop'
+# $PSScriptRoot fica vazio dentro do param() no PowerShell 5.1 quando chamado via -File (.bat)
+if (-not $InstallDir) {
+    $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+    $InstallDir = Join-Path $scriptDir '..\..\.local\llm'
+}
 $InstallDir = [IO.Path]::GetFullPath($InstallDir)
 
 if ($Stop) {
