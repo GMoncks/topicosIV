@@ -222,6 +222,7 @@ export interface GameApiResponse {
 export interface GameDetailApiResponse extends GameApiResponse {
   description: string;
   screenshots: string[];
+  trailer_url?: string | null;
   reviews_count: number;
   positive_count: number;
   approval_pct: number | null;

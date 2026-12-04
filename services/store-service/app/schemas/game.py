@@ -13,6 +13,7 @@ class GameBase(BaseModel):
     category: str = Field(..., max_length=50, description="Categoria principal")
     banner_url: str = Field(..., description="URL da imagem de banner/capa")
     screenshots: List[str] = Field(default_factory=list, description="Lista de URLs com capturas de tela")
+    trailer_url: Optional[str] = Field(default=None, max_length=500, description="URL do trailer oficial do jogo (YouTube ou similar)")
     release_date: date = Field(..., description="Data de lançamento")
     developer: str = Field(..., max_length=100, description="Estúdio original desenvolvedor")
     publisher: str = Field(..., max_length=100, description="Plataforma origem (MIST Studios ou Steam Imported)")
@@ -34,6 +35,7 @@ class GameUpdate(BaseModel):
     category: Optional[str] = None
     banner_url: Optional[str] = None
     screenshots: Optional[List[str]] = None
+    trailer_url: Optional[str] = Field(default=None, max_length=500)
     release_date: Optional[date] = None
     developer: Optional[str] = None
     publisher: Optional[str] = None
@@ -50,6 +52,7 @@ class GameListItemResponse(BaseModel):
     tags: List[str]
     category: str
     banner_url: str
+    trailer_url: Optional[str] = None
     release_date: date
     developer: str
     publisher: str
@@ -70,6 +73,7 @@ class GameDetailResponse(BaseModel):
     category: str
     banner_url: str
     screenshots: List[str]
+    trailer_url: Optional[str] = None
     release_date: date
     developer: str
     publisher: str

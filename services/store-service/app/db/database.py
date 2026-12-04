@@ -46,6 +46,7 @@ def init_db():
                 "game_file": "VARCHAR(255) DEFAULT NULL",
                 "original_price": "FLOAT DEFAULT NULL",
                 "discount_percentage": "INTEGER DEFAULT 0",
+                "trailer_url": "VARCHAR(500) DEFAULT NULL",
             }
 
             for col_name, col_def in column_definitions.items():
