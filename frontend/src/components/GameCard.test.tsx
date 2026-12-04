@@ -53,4 +53,10 @@ describe('GameCard Component (FRONT-UNIT-01)', () => {
 
     expect(screen.getByText('Adquirido')).toBeInTheDocument();
   });
+
+  it('deve exibir gameCategory no badge de categoria quando informado', () => {
+    render(<GameCard game={{ ...mockGame, gameCategory: 'RPG' }} />);
+
+    expect(screen.getByTestId('game-card-category')).toHaveTextContent('RPG');
+  });
 });

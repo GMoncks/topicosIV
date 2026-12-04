@@ -2,6 +2,9 @@ export interface GameItem {
   id: string;
   title: string;
   category: 'EXPANSÃƒO' | 'DESEJO' | 'PACOTE' | 'JOGO';
+  // Phase 4 — TDD Cycle 4: categoria real do jogo vinda da API (gênero, ex.: "RPG", "Ação").
+  // Distinta de `category` acima, que representa o tipo de item da loja.
+  gameCategory?: string;
   publisherOrParent?: string;
   tags?: string;
   image: string;

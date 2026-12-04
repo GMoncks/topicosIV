@@ -10,7 +10,7 @@ class Game(Base):
     description = Column(Text, nullable=False)
     price = Column(Float, nullable=False)
     tags = Column(JSON, nullable=False, default=list)
-    category = Column(String(50), index=True, nullable=False)
+    category = Column(String(50), index=True, nullable=True)
     banner_url = Column(String(500), nullable=False)
     screenshots = Column(JSON, nullable=False, default=list)
     trailer_url = Column(String(500), nullable=True, default=None)

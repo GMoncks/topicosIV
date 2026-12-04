@@ -253,6 +253,11 @@ export interface ListGamesParams {
   limit?: number;
 }
 
+export interface GameCategoryResponse {
+  category: string;
+  count: number;
+}
+
 export const storeApi = {
   async listGames(params?: ListGamesParams): Promise<GameApiResponse[]> {
     const query = new URLSearchParams();
@@ -266,6 +271,12 @@ export const storeApi = {
     const qs = query.toString();
     const endpoint = qs ? `/api/games?${qs}` : '/api/games';
     return fetchApi<GameApiResponse[]>(endpoint, { method: 'GET' });
+  },
+
+  // Phase 4 — TDD Cycle 4: categorias distintas do catálogo com contagem
+  // (GET /api/games/categories -> store-service /games/categories)
+  async getCategories(): Promise<GameCategoryResponse[]> {
+    return fetchApi<GameCategoryResponse[]>('/api/games/categories', { method: 'GET' });
   },
 
   async getGameDetails(gameId: number): Promise<GameDetailApiResponse> {

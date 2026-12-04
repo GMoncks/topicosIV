@@ -10,6 +10,7 @@ from sqlalchemy import or_, desc, asc
 from app.models.game import Game
 from app.models.purchase import Purchase
 from app.services.ai_client import AIClient
+from app.services.category_service import CategoryService
 from app.config import AUTH_SERVICE_URL, LIBRARY_SERVICE_URL, SOCIAL_SERVICE_URL, MARKET_SERVICE_URL
 
 
@@ -29,9 +30,10 @@ class StoreService:
     ) -> List[Game]:
         query = db.query(Game)
 
-        # Filtro por Categoria
-        if category:
-            query = query.filter(Game.category.ilike(category.strip()))
+        # Filtro por Categoria (ignora strings vazias/espaços e normaliza acentos/case para compatibilidade com SQLite)
+        if category and category.strip():
+            normalized_category = CategoryService.normalize_category(category)
+            query = query.filter(Game.category.ilike(normalized_category))
 
         # Filtro por Tag (dentro do array JSON, suportando tanto formato UTF-8 direto quanto unicode escapado)
         if tag:
