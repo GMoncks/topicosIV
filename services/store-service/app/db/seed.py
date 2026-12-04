@@ -2,6 +2,7 @@ from datetime import date
 from typing import List, Dict, Any
 from sqlalchemy.orm import Session
 from app.models.game import Game
+from app.services.category_service import CategoryService
 
 SEED_GAMES: List[Dict[str, Any]] = [
     {
@@ -548,6 +549,10 @@ def seed_games(db: Session) -> int:
 
     if changes_count > 0:
         db.commit()
+
+    # Backfill (Phase 1 — TDD Cycle 1): classifica jogos com categoria ausente/vazia
+    # e normaliza categorias fora da forma canônica.
+    CategoryService.backfill_missing_categories(db)
 
     return changes_count
 

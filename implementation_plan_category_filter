@@ -1,0 +1,317 @@
+The user is asking for a plan covering the following:
+
+Implementation of category filtering in MIST
+Classification of games by category
+Automated E2E testing using Playwright and the existing tech stack
+The entire implementation plan must follow TDD
+I've already explored the codebase thoroughly. Let me summarize what I know:
+
+Current state:
+
+Backend (store-service):
+
+GET /games already supports a category filter (exact match via ilike), tag, min_price, max_price, search, sort_by, order, skip, limit
+The Game model has a category column (String(50), indexed)
+The seed data has categories: RPG, Simulação, Ação, Estratégia, Terror, Tiro, Aventura, Casual
+GameListItemResponse includes category
+No endpoint to list distinct categories
+No "category classification" service — categories are hardcoded in the seed
+Frontend:
+
+Store.tsx has subtabs: destaques, wishlist, promotions — no category filter UI
+storeApi.listGames(params) supports a category parameter in ListGamesParams
+GameCard displays the category badge
+GameDetailModal displays the category
+No category filter component exists
+mapApiToGameItem maps category: 'JOGO' (hardcoded!) — interestingly, the frontend's GameItem type has category as 'EXPANSÃO' | 'DESEJO' | 'PACOTE' | 'JOGO', which is a different concept (item type, not game genre)
+Testing:
+
+Backend: pytest with in-memory SQLite, TestClient, @pytest.mark.unit / @pytest.mark.integration
+Frontend unit: vitest + @testing-library/react
+E2E: Playwright with page.route mocks, helpers.ts with setupAuthenticatedSession, webServer npm run dev, baseURL localhost:3000, chromium + firefox projects
+Gaps to fill (the actual work):
+
+Game classification by category:
+
+Backend: a classification service that assigns/derives categories (e.g., from tags) — classify_game_category in app/services/category_service.py
+Endpoint GET /games/categories that returns distinct categories with counts
+Migration/backfill: classify existing games that have missing/empty categories
+Validation: category normalization (whitespace, case)
+Category filter:
+
+Backend: GET /games?category=X already exists — but we can improve it: case-insensitive, trimmed, plus a GET /games/categories endpoint for the filter UI
+Frontend: a CategoryFilter component in Store.tsx (chips/pills) that calls storeApi.listGames({category}) or filters client-side; fetch categories from the new endpoint
+API client: add getCategories() to storeApi
+E2E testing with Playwright:
+
+New spec e2e/category_filter.spec.ts
+Mock **/api/games* and **/api/games/categories
+Tests: filter display, click a category chip, filtered results, clear filter, empty state, combination with search
+TDD approach — the plan must be structured in RED → GREEN → REFACTOR cycles:
+
+Phase 0: Baseline and test infrastructure Phase 1 (TDD cycle 1): Backend — category classification
+
+RED: write failing tests (unit: classification service; integration: categories endpoint, backfill)
+GREEN: implement CategoryService, endpoint, backfill on seed
+REFACTOR
+Phase 2 (TDD cycle 2): Backend — category filter improvements
+
+RED: tests for case-insensitive filter, trimmed input, 404/empty behavior, category counts
+GREEN: implement
+REFACTOR
+Phase 3 (TDD cycle 3): Frontend unit — CategoryFilter component
+
+RED: vitest tests for the component
+GREEN: implement the component
+REFACTOR
+Phase 4 (TDD cycle 4): Frontend integration — Store page with the filter
+
+RED: extend Store.test.tsx
+GREEN: wire up the filter in Store.tsx
+REFACTOR
+Phase 5 (TDD cycle 5): E2E Playwright
+
+RED: write e2e/category_filter.spec.ts (fails because the UI doesn't exist yet — actually, in TDD the E2E tests are written before the final integration; but since the component already exists from Phase 4, the E2E tests should pass. In TDD, E2E tests are written first as acceptance criteria, then verified)
+GREEN: run against the dev server
+REFACTOR
+Phase 6: Regression and full-stack verification
+
+Run the full suite: pytest, vitest, playwright
+docker-compose verification
+Let me think about the details of each test.
+
+Backend tests (new file tests/test_category_filter.py):
+
+Unit tests:
+
+test_classify_game_by_tags — classification logic: given tags, derive the category (e.g., tags containing "RPG" → RPG; "Terror" → Terror; default → "Ação" or "Outros")
+test_classify_normalizes_category — "rpg " → "RPG"
+test_classify_preserves_existing_valid_category
+test_get_distinct_categories — returns categories with counts
+Integration tests:
+
+test_get_games_categories_endpoint — GET /games/categories returns a list of {category, count}
+test_get_games_filter_category_case_insensitive — GET /games?category=rpg returns RPG games
+test_get_games_filter_category_trimmed
+test_get_games_filter_category_no_results — empty list
+test_seed_backfills_missing_categories — games with empty category get classified
+Frontend unit tests:
+
+CategoryFilter.test.tsx:
+
+renders the list of categories with counts
+highlights the active category
+calls onSelect when a chip is clicked
+"Todos" chip clears the filter
+Store.test.tsx (extension):
+
+renders the category filter bar
+clicking a category calls listGames with the category parameter
+filtered games are displayed
+E2E tests (e2e/category_filter.spec.ts):
+
+E2E-CAT-01: the category filter bar is displayed with categories from the API
+E2E-CAT-02: clicking a category chip filters the grid (only games of that category are displayed)
+E2E-CAT-03: clicking "Todos" restores the full catalog
+E2E-CAT-04: the empty state is displayed for a category with no results
+E2E-CAT-05: the category filter works in combination with the search query
+E2E-CAT-06: the category badge on the card matches the filter
+Mock data: games with categories RPG, Ação, Terror, etc.
+
+TDD structure — each phase:
+
+RED: write the test, run it, confirm it fails for the right reason
+GREEN: implement the minimum code to make it pass
+REFACTOR: clean up while keeping the tests green
+Also, I should mention the commands:
+
+Backend: cd services/store-service && python -m pytest tests/test_category_filter.py -v
+Frontend unit: cd frontend && npx vitest run src/components/CategoryFilter.test.tsx
+E2E: cd frontend && npx playwright test e2e/category_filter.spec.ts
+Full: npm run test:unit, npm run test:e2e
+Also, docker-compose for full-stack verification.
+
+Let me also think about the classification design:
+
+CategoryService in services/store-service/app/services/category_service.py:
+
+
+Apply
+CATEGORY_RULES = [
+    ("RPG", ["rpg", "d&d", "soulslike", "rpg tático"]),
+    ("Ação", ["ação", "hack and slash", "tiro", "roguelike", "roguelite"]),
+    ("Terror", ["terror", "sobrevivência", "zumbis"]),
+    ("Estratégia", ["estratégia", "quebra-cabeça", "turnos"]),
+    ("Simulação", ["simulação", "agricultura", "espaço"]),
+    ("Aventura", ["aventura", "metroidvania", "exploração"]),
+    ("Casual", ["casual", "palavras", "trivia", "retro"]),
+    ("Corrida", ["corrida", "automobilismo"]),
+]
+DEFAULT_CATEGORY = "Ação"
+
+def classify_game(tags, existing_category=None) -> str:
+    # normalize existing
+    # match tags against rules (first match wins, or score-based)
+Score-based: count the number of tag matches per category, pick the highest, tie → default.
+
+Endpoint:
+
+
+Apply
+@router.get("/games/categories")
+def list_categories(db=Depends(get_db)):
+    return CategoryService.get_distinct_categories(db)
+Returns [{"category": "RPG", "count": 5}, ...] sorted by count descending.
+
+Note: the route must be registered before /games/{game_id}. Otherwise "categories" will be parsed as an int game_id → 422. In fact, with game_id: int, "categories" will fail validation and return 422. So the order matters — define /games/categories before /games/{game_id}. This is an important detail to include in the plan.
+
+Frontend:
+
+CategoryFilter.tsx:
+
+
+Apply
+interface CategoryFilterProps {
+  categories: { category: string; count: number }[];
+  selected: string | null;
+  onSelect: (category: string | null) => void;
+}
+Renders chips: "Todos (N)" + each category with a count.
+
+Store.tsx:
+
+state selectedCategory: string | null
+fetch categories via storeApi.getCategories()
+pass category: selectedCategory || undefined to fetchGames
+render <CategoryFilter> above the grid
+reset the page when the category changes
+client.ts:
+
+
+Apply
+export interface GameCategoryResponse { category: string; count: number; }
+async getCategories(): Promise<GameCategoryResponse[]> {
+  return fetchApi<GameCategoryResponse[]>('/api/games/categories', { method: 'GET' });
+}
+Wait — the gateway proxies /api/games/{path} with GET/OPTIONS to the store-service's /games/{path}. So /api/games/categories → store's /games/categories. Good.
+
+E2E mocks:
+
+
+Apply
+await page.route('**/api/games/categories', ...)
+await page.route('**/api/games*', ...)
+Order matters in Playwright: routes registered later take priority (actually, in Playwright, the last-registered route handler takes priority). In the existing store.spec.ts, **/api/games/1 is registered before **/api/games*, and the more specific one wins. So register **/api/games/categories before the generic **/api/games*.
+
+Now, the TDD plan structure. The user asked in English, but the codebase is in Portuguese. The user's message is in English ("Hello! Please create a plan..."). I'll write the plan in English, but keep the Portuguese domain terms where appropriate (test names, etc.). Actually, since the user wrote in English, I'll respond in English.
+
+Let me structure the plan:
+
+MIST Category Filter — TDD Implementation Plan
+1. Scope and Current State Analysis
+What exists (backend category column + filter, seed categories, frontend subtabs, no category UI)
+What's missing
+2. Architecture Overview
+Backend: CategoryService, /games/categories endpoint, backfill
+Frontend: CategoryFilter component, Store integration, API client
+E2E: new spec
+3. TDD Cycles
+Cycle 1 — Backend: Game Classification (RED → GREEN → REFACTOR)
+RED: tests
+GREEN: implementation
+REFACTOR
+Cycle 2 — Backend: Category Filter + Categories Endpoint
+RED
+GREEN
+REFACTOR
+Cycle 3 — Frontend Unit: CategoryFilter Component
+RED
+GREEN
+REFACTOR
+Cycle 4 — Frontend Integration: Store Page
+RED
+GREEN
+REFACTOR
+Cycle 5 — E2E Playwright
+RED (acceptance tests first)
+GREEN
+REFACTOR
+4. Test Catalog (all test IDs)
+5. Execution Order and Commands
+6. Regression and Full-Stack Verification
+7. Risks and Mitigations
+Let me write out the specific test cases:
+
+Cycle 1 — Classification (tests/test_category_classification.py)
+
+Unit:
+
+CAT-UNIT-01: classify by tag match (tags ["RPG","Mundo Aberto"] → "RPG")
+CAT-UNIT-02: classify with multiple matches picks the highest score
+CAT-UNIT-03: classify with no match returns the default category
+CAT-UNIT-04: normalize existing category (lowercase/whitespace → canonical form)
+CAT-UNIT-05: preserve existing valid category (don't reclassify)
+CAT-UNIT-06: empty tags → default
+Integration:
+
+CAT-INT-01: seed backfills games with missing/empty category
+CAT-INT-02: all seeded games have a non-empty canonical category
+Cycle 2 — Filter endpoint (tests/test_category_filter.py)
+
+Integration:
+
+CAT-INT-03: GET /games/categories returns distinct categories with counts (200, list, sorted)
+CAT-INT-04: GET /games?category=RPG returns only RPG games
+CAT-INT-05: case-insensitive: ?category=rpg == ?category=RPG
+CAT-INT-06: trimmed: ?category=%20RPG%20 works
+CAT-INT-07: unknown category → 200 empty list
+CAT-INT-08: category filter combines with search and price filters
+CAT-INT-09: route ordering — /games/categories doesn't collide with /games/{game_id}
+Cycle 3 — CategoryFilter component (src/components/CategoryFilter.test.tsx)
+
+CAT-FE-01: renders "Todos" + each category with count
+CAT-FE-02: highlights the selected category
+CAT-FE-03: clicking a chip calls onSelect with the category
+CAT-FE-04: clicking "Todos" calls onSelect(null)
+CAT-FE-05: clicking the active chip deselects it (optional)
+Cycle 4 — Store page (extension of Store.test.tsx)
+
+CAT-FE-06: the category filter bar is rendered with categories from the API
+CAT-FE-07: clicking a category re-fetches with the category parameter (listGames is called with {category})
+CAT-FE-08: the grid shows only the filtered games
+CAT-FE-09: selecting a category resets pagination to page 1
+CAT-FE-10: the empty state is displayed when there are no results
+Cycle 5 — E2E (e2e/category_filter.spec.ts)
+
+E2E-CAT-01: the filter bar is displayed with categories and counts from the API
+E2E-CAT-02: clicking "RPG" shows only RPG games in the grid
+E2E-CAT-03: clicking "Todos" restores the full catalog
+E2E-CAT-04: a category with no games displays the empty state
+E2E-CAT-05: the category filter combines with the global search
+E2E-CAT-06: the category badge on the card matches the active filter
+Mock data: 6 games spanning RPG (2), Ação (2), Terror (1), Simulação (1).
+
+Commands:
+
+cd topicosIV/services/store-service && python -m pytest tests/test_category_classification.py tests/test_category_filter.py -v
+cd topicosIV/frontend && npx vitest run src/components/CategoryFilter.test.tsx src/pages/Store.test.tsx
+cd topicosIV/frontend && npx playwright test e2e/category_filter.spec.ts --project=chromium
+Full regression: python -m pytest tests/ -v, npm run test:unit, npm run test:e2e
+Docker: docker compose up --build + manual smoke test
+Key implementation details to call out:
+
+Route ordering: /games/categories must be declared before /games/{game_id} in routes.py
+The gateway already proxies /api/games/{path} with GET — no gateway changes needed
+The frontend's GameItem.category type is a union of item types ('JOGO' etc.) — the filter uses the API's category separately; don't conflate them. Actually, mapApiToGameItem hardcodes category: 'JOGO' for the badge. The filter operates on the raw API data. Hmm — the Store maps to GameItem and loses the real category. Options: keep the raw category in the mapped item (extend GameItem with gameCategory?: string), or filter client-side against the raw list. Better: since the backend already filters server-side, Store passes the category to listGames and the backend returns only that category. The badge can display the real category via an extended field.
+Let me keep it simple: extend GameItem with an optional gameCategory?: string and map it from apiGame.category. The filter chips come from /api/games/categories.
+
+TDD discipline: each cycle starts with a failing test; run and confirm RED before writing production code.
+
+E2E uses the existing webServer (npm run dev) and page.route mocks — consistent with the existing specs; no backend needed for E2E (mocked), but full-stack verification via docker-compose is done separately.
+
+Also, the plan should include a file change list:
+
+New files:
+
+services/store-service/app/services/category_service.py
+services/store-service/tests/test_category_classification.py
