@@ -538,6 +538,11 @@ def seed_games(db: Session) -> int:
                 existing.discount_percentage = game_data.get("discount_percentage", 0)
                 updated = True
 
+            # Trailer: preenche só se o jogo ainda não tiver um (bancos criados antes da coluna)
+            if not existing.trailer_url and game_data.get("trailer_url"):
+                existing.trailer_url = game_data["trailer_url"]
+                updated = True
+
             if updated:
                 changes_count += 1
 
