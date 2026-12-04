@@ -165,59 +165,33 @@ Ideal para inicializar o cluster de microsserviços completo com um único coman
 
 ### Opção 2: Modo Desenvolvimento Nativo (Sem Docker)
 
-Ideal para desenvolvimento ativo com hot-reload rápido.
+Ideal para desenvolvimento ativo e para máquinas sem virtualização (Docker/WSL indisponíveis).
+
+> **Atenção:** mantenha o repositório fora do Google Drive/OneDrive (ex.: `C:\dev\topicosIV`). O npm não consegue instalar `node_modules` em pastas sincronizadas.
 
 #### Pré-requisitos:
 - Python 3.10+ e Node.js 18+ com npm.
 
-#### 1. Configurar o Ambiente Virtual Python:
-```bash
-# Windows (PowerShell)
+#### 1. Ambiente virtual Python (uma vez):
+```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
-# Linux / macOS
-python3 -m venv .venv
-source .venv/bin/activate
-
-# Instalar dependências
-pip install -r requirements-dev.txt
 ```
+Na primeira execução, o `iniciar_mist_local.bat` instala sozinho as dependências Python (o `requirements.txt` da raiz **e** o de cada serviço; só o da raiz não basta) e as do frontend (`npm ci`).
 
-#### 2. Iniciar os Microsserviços Backend:
-Execute cada serviço em terminais dedicados com o `.venv` ativo:
-```bash
-# Auth Service
-uvicorn services.auth_service.app.main:app --port ${PORT_AUTH} --reload
-
-# Store Service
-uvicorn services.store_service.app.main:app --port ${PORT_STORE} --reload
-
-# Library Service
-uvicorn services.library_service.app.main:app --port ${PORT_LIBRARY} --reload
-
-# Social Service
-uvicorn services.social_service.app.main:app --port ${PORT_SOCIAL} --reload
-
-# Market Service
-uvicorn services.market_service.app.main:app --port ${PORT_MARKET} --reload
-
-# API Gateway
-uvicorn gateway.app.main:app --port ${PORT_GATEWAY} --reload
+#### 2. Subir tudo com um comando:
+```powershell
+.\iniciar_mist_local.bat              # 6 serviços + gateway + frontend + daemon de jogos
+.\iniciar_mist_local.bat -WithLLM     # idem + LLM local Qwen
+.\iniciar_mist_local.bat -Stop        # encerra tudo
 ```
+Cada componente abre numa janela própria (`MIST - <nome>`). O script espera o `/health` de cada serviço e mostra:
+- **Frontend:** http://localhost:3000
+- **API Gateway (Swagger):** http://localhost:8000/docs
 
-#### 3. Iniciar o Frontend SPA:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Acesse em: `http://${DAEMON_HOST}:${PORT_FRONTEND_DEV}`.
+Outras opções: `-Reload` (hot-reload do backend), `-NoFrontend`, `-NoDaemon`. Arquivos gerados (PIDs, LLM) ficam em `.local\`, ignorada pelo git.
 
-#### 4. Iniciar o MIST Local Daemon:
-```bash
-python runner/mist_daemon.py
-```
+#### 3. LLM local (Qwen3.6-35B-A3B):
+Instalação, uso diário, conexão com VS Code e solução de problemas: [`Qwen_Local/windows/LEIAME_WINDOWS.md`](./Qwen_Local/windows/LEIAME_WINDOWS.md).
 
 ---
 

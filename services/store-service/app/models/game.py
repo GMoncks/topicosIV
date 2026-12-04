@@ -10,9 +10,10 @@ class Game(Base):
     description = Column(Text, nullable=False)
     price = Column(Float, nullable=False)
     tags = Column(JSON, nullable=False, default=list)
-    category = Column(String(50), index=True, nullable=False)
+    category = Column(String(50), index=True, nullable=True)
     banner_url = Column(String(500), nullable=False)
     screenshots = Column(JSON, nullable=False, default=list)
+    trailer_url = Column(String(500), nullable=True, default=None)
     release_date = Column(Date, index=True, nullable=False)
     developer = Column(String(100), index=True, nullable=True, default="")
     publisher = Column(String(100), index=True, nullable=False)
@@ -33,6 +34,7 @@ class Game(Base):
             "category": self.category,
             "banner_url": self.banner_url,
             "screenshots": self.screenshots,
+            "trailer_url": self.trailer_url,
             "release_date": self.release_date.isoformat() if self.release_date else None,
             "developer": self.developer,
             "publisher": self.publisher,

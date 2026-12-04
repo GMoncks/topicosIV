@@ -1,0 +1,197 @@
+# Local AI Prompts — Log (Sessão isolada em mauricio_temp)
+
+---
+
+## Prompt
+> ola, crie um planejamento para  
+> - implementacao de um filtro por categorias ao Mist
+> - classificacao dos jogos por categoria
+> - Testes automatizados E2E usando playwright e toda a stack presente no projeto
+> - Este planejamento deve ser feito via TDD
+
+---
+
+## Output — Planejamento TDD (Categorias, Filtro por Categorias e E2E Full-Stack)
+
+### Decisões Arquiteturais e Técnicas Tomadas
+- **Diagnóstico da Codebase**:
+  - `services/store-service` já possui o campo `category` no modelo `Game` e filtro simples `category` em `GET /games`, mas carece de taxonomia canônica, normalização de acentos, suporte a múltiplas categorias, classificador de jogos (`CategoryClassifier`) e endpoint `GET /games/categories` com contagem.
+  - No frontend, `Store.tsx` (`mapApiToGameItem`) fixa `category: 'JOGO'` hardcoded, ignorando `apiGame.category`, e `types/index.ts` possui mojibake (`'EXPANSÃƒO'`). Não há UI de filtro por categorias na Loja nem na Biblioteca.
+  - Em `frontend/e2e/`, os testes Playwright atuais utilizam `page.route(...)` para mockar APIs e `playwright.config.ts` possui linha duplicada `testDir`, sem integração com a stack real de microsserviços.
+- **Arquitetura Proposta (via TDD — Red → Green → Refactor em 5 Fases)**:
+  1. **Fase 1 (`store-service`)**: Taxonomia oficial de categorias (`GameCategory`), serviço `CategoryClassifier`, reconciliação da `SEED_GAMES` e endpoint `PATCH /store/games/{game_id}/category`, iniciando pelos testes em `services/store-service/tests/test_categories.py`.
+  2. **Fase 2 (`store-service` + `gateway`)**: Endpoint `GET /games/categories` (declarado antes de `/games/{game_id}`), suporte a múltiplas categorias e busca insensível a acentos em `StoreService.list_games()`, e testes de proxy no `gateway`.
+  3. **Fase 3 (`frontend`)**: Correção de `GameItem` e `mapApiToGameItem`, criação de `CategoryFilterBar` + `categoryStyles.ts`, badges de categoria reais no `GameCard`, e integração do filtro na `Store.tsx` e `Library.tsx`, guiados por testes Vitest/RTL.
+  4. **Fase 4 (E2E Full-Stack Playwright)**: `docker-compose.e2e.yml` com bancos SQLite efêmeros e todos os 6 microsserviços + Gateway + Frontend Nginx, projeto `fullstack-chromium` no `playwright.config.ts`, e specs sem mocks (`categories_filter.spec.ts` e `stack_journey.spec.ts`).
+  5. **Fase 5 (QA & Verificação)**: Atualização do `TESTS.md` e execução completa da pirâmide de testes (`pytest`, `vitest`, `vite build`, `playwright` full-stack).
+
+### Resumo das Saídas e Modificações Realizadas
+- Planejamento completo salvo em `mauricio_temp/planejamento_tdd_categorias_e2e.md` (e no artefato da conversa).
+- Nenhuma modificação realizada nos arquivos da aplicação.
+
+---
+
+## Prompt
+> todas as saidas deste chat nao devem modificar a aplicacao, nao adicione isto como regra, somente como observacao a este chat.
+>
+> as informacoes adicionadas conforme as regras do projeto devem ser criadas em arquivos em outra pasta q vamos chamar mauricio_temp.
+>
+> esta regra nao deve ser aplicada ao projeto em si, somente deve ser aplicada neste chat para tudo q entra e sai.
+>
+> Faca isto inclusive com as informacoes ja produzidas ate em tao.
+
+---
+
+## Output — Isolamento das Saídas do Chat em `mauricio_temp/`
+
+### Decisões Arquiteturais e Técnicas Tomadas
+- **Observação exclusiva deste chat**: nenhuma saída ou ação desta conversa modificará arquivos da aplicação nem regras do projeto (`AGENTS.md`, `GEMINI.md`, etc.).
+- Todo registro de prompts/saídas e documentos produzidos neste chat será gravado exclusivamente na pasta `mauricio_temp/`.
+
+### Resumo das Saídas e Modificações Realizadas
+- Revertida a alteração em `local_ai_prompts/G15_LLM` via `git checkout -- local_ai_prompts/G15_LLM`, deixando o arquivo original intacto.
+- Criada a pasta `mauricio_temp/` com:
+  - `mauricio_temp/G15_LLM` contendo o histórico completo de prompts e saídas desta conversa até o momento.
+  - `mauricio_temp/planejamento_tdd_categorias_e2e.md` contendo a íntegra do planejamento TDD gerado anteriormente.
+
+
+---
+
+## Prompt
+> vc esta em qual branch?
+
+---
+
+## Output — Verificação de Branch Atual
+
+### Decisões Arquiteturais e Técnicas Tomadas
+- Consulta somente leitura via `git branch --show-current`, mantendo a aplicação e os arquivos rastreados intocados.
+
+### Resumo das Saídas e Modificações Realizadas
+- Informado ao usuário que o repositório está na branch `main`.
+- Registro anexado em `mauricio_temp/G15_LLM`.
+
+
+---
+
+## Prompt
+> ok, tudo oq foi modificado eu quero q voce salve (faca git stash), mude para a branch dev, atualize a branch dev, e crie um branch nova a partir da branch dev para implementacao do filtro de categorias
+
+---
+
+## Output — Stash, Atualização da `dev` e Criação da Branch `feat/category-filter`
+
+### Decisões Arquiteturais e Técnicas Tomadas
+- Executado `git stash push -m "wip: alteracoes locais antes de mudar para dev"` para preservar as modificações em arquivos rastreados (`AGENTS.md`), mantendo os arquivos não rastreados (`mauricio_temp/`, `implementation_plan_category_filter`) disponíveis no workspace.
+- Alternado para `dev`, atualizado com `git pull origin dev` (já estava atualizada) e criada a nova branch `feat/category-filter` a partir de `dev`.
+
+### Resumo das Saídas e Modificações Realizadas
+- Stash criado: `stash@{0}: On main: wip: alteracoes locais antes de mudar para dev`.
+- Branch atual: `feat/category-filter` (baseada em `dev` atualizada).
+- Nenhum código da aplicação foi modificado; registro anexado em `mauricio_temp/G15_LLM`.
+
+
+---
+
+## Prompt
+> os arquivos modificados ja foram feito stash na nova branch?
+
+---
+
+## Output — Verificação do Stash e Status na Nova Branch
+
+### Decisões Arquiteturais e Técnicas Tomadas
+- Consulta somente leitura via `git stash show --stat` e `git status --short`.
+
+### Resumo das Saídas e Modificações Realizadas
+- Confirmado que `stash@{0}` contém as alterações de `AGENTS.md` (+9/-3 linhas) e **ainda não foi aplicado** (`git stash pop`/`apply`) na branch `feat/category-filter`.
+- Na branch `feat/category-filter`, não há arquivos rastreados modificados; apenas os não rastreados `implementation_plan_category_filter` e `mauricio_temp/`.
+- Registro anexado em `mauricio_temp/G15_LLM`.
+
+
+---
+
+## Prompt
+> aplique o stash
+
+---
+
+## Output — Aplicação do Stash na Branch `feat/category-filter`
+
+### Decisões Arquiteturais e Técnicas Tomadas
+- Executado `git stash apply` (preservando `stash@{0}` por segurança) na branch `feat/category-filter`.
+
+### Resumo das Saídas e Modificações Realizadas
+- Alterações de `AGENTS.md` restauradas com sucesso sem conflitos na branch `feat/category-filter`.
+- Registro anexado em `mauricio_temp/G15_LLM`.
+
+
+---
+
+## Prompt
+> implement the phase 5 from implementation_plan_category_filter file
+
+---
+
+## Output — Implementação da Fase 5 (TDD Cycle 5: E2E Playwright)
+
+### Decisões Arquiteturais e Técnicas Tomadas
+- **RED**: Criada a suíte E2E `frontend/e2e/category_filter.spec.ts` com 6 jogos mockados (`RPG` x2, `Ação` x2, `Terror` x1, `Simulação` x1), rotas interceptadas `**/api/games/categories` e `**/api/games*` (com filtragem dinâmica por `category` e `search`) e os 6 casos previstos no plano (`E2E-CAT-01` a `E2E-CAT-06`).
+- Na execução inicial do Playwright (`--project=chromium`), 5 testes passaram e `E2E-CAT-06` falhou (RED confirmado) porque `GameCard.tsx` exibia `game.category` (`'JOGO'`) em vez de `game.gameCategory || game.category`.
+- **GREEN**: Atualizado `frontend/src/components/GameCard.tsx` para renderizar `game.gameCategory || game.category` com `data-testid="game-card-category"` e adicionado teste unitário correspondente em `frontend/src/components/GameCard.test.tsx`.
+- **REFACTOR / Verify**: Reexecutados Playwright (`6 passed`) e Vitest (`3 test files, 18 tests passed`), todos verdes.
+
+### Resumo das Saídas e Modificações Realizadas
+- Criado `frontend/e2e/category_filter.spec.ts` (`E2E-CAT-01` a `E2E-CAT-06`).
+- Atualizado `frontend/src/components/GameCard.tsx` (badge exibindo `game.gameCategory || game.category` com `data-testid="game-card-category"`).
+- Atualizado `frontend/src/components/GameCard.test.tsx` (+1 teste unitário validando `gameCategory`).
+- Validação:
+  - Playwright (`chromium`): `6 passed (14.5s)`
+  - Vitest (`GameCard.test.tsx`, `CategoryFilter.test.tsx`, `Store.test.tsx`): `18 passed`
+- Registro anexado em `mauricio_temp/G15_LLM`.
+
+
+---
+
+## Prompt
+> bom dia, faca uma comparacao do arquivo de planejamento feito por voce (planehmaneto_tdd_categorias_e2e) e o arquivo de planejamento feito pelo Qwen 3.8 (implementation_plan_category_filter). Verifiquei o codigo implementado e faca uma analise critica sobre como o qwen 3.8 desenvolveu ele (o que foi entregue), se o codigo esta funcional ou nao e se voce implementaria diferente ou nao. Sempre embase, mas nao mude o codigo ja feito.
+>
+> este relatorio salve ele como .md na raiz do projeto
+
+---
+
+## Output — Relatório Comparativo e Análise Crítica (Salvo na Raiz do Projeto)
+
+### Decisões Arquiteturais e Técnicas Tomadas
+- Realizada auditoria somente leitura de todo o código entregue pelo Qwen 3.8 (`category_service.py`, `routes.py`, `seed.py`, `game.py`, `CategoryFilter.tsx`, `Store.tsx`, `client.ts`, `types/index.ts` e respectivos testes), sem modificar nenhum arquivo de código.
+- Executadas verificações empíricas via `pytest` (30/30 passando) e testes diretos de borda em Python/TestClient que comprovaram bugs reais no código do Qwen 3.8:
+  1. Falso positivo de substring (`"ação" in "simulação"` e `"ação" in "exploração"` fazendo jogos de Simulação/Exploração serem classificados como `"Ação"`).
+  2. SQLite `ILIKE` falhando com Unicode acentuado (`GET /games?category=AÇÃO` e `GET /games?category=acao` retornando 0 jogos).
+  3. Esquecimento da atualização do `GameCard.tsx` (mantinha badge fixo `JOGO` até ser corrigido na Fase 5).
+  4. Enfraquecimento de `Game.category` para `nullable=True` e adição de `pageSize=1` no `PaginationSelector` de produção apenas para facilitar testes.
+  5. Divergência quanto ao requisito de E2E com "toda a stack presente no projeto" (Qwen 3.8 planejou apenas Playwright mockado com `page.route()`).
+
+### Resumo das Saídas e Modificações Realizadas
+- Criado o relatório completo em `analise_comparativa_planejamento_e_codigo_qwen.md` na raiz do projeto.
+- Nenhum código da aplicação foi modificado.
+- Registro anexado em `mauricio_temp/G15_LLM`.
+
+
+---
+
+## Prompt
+> crie arquivos prompt.md dentro do local_ai_prompts com as informacoes disponiveis em  ~/.continue/sessions, cada session deve virar um arquivo e copie a entrada e saida q foi realizada no chat da extensao Continue do vscode na implementacao do projeto (os arquivos devem ser criados como se fosse feito o save das informacoes dos prompts dos chat). Identifique estes prompts com um identificador de QWEN38-Local
+
+---
+
+## Output — Exportação das 12 Sessões do Continue para `local_ai_prompts/` (`QWEN38-Local`)
+
+### Decisões Arquiteturais e Técnicas Tomadas
+- Lidas todas as 12 sessões registradas em `~/.continue/sessions/sessions.json` (modelo `Qwen 3.8 27B (PCAD Tupi)`), ordenadas cronologicamente por `dateCreated`.
+- Criado um arquivo `QWEN38-Local_<nn>_<sessionId8>_prompt.md` por sessão em `local_ai_prompts/`, seguindo o formato de log do projeto (`# Local AI Prompts — Log (QWEN38-Local)`, cabeçalho de metadados, turnos separados por `---` com `## Prompt #N (QWEN38-Local)` e `## Output #N (QWEN38-Local)` contendo as entradas exatas do usuário, saídas textuais do assistente e resumo das ferramentas acionadas no turno).
+
+### Resumo das Saídas e Modificações Realizadas
+- Criados 12 arquivos em `local_ai_prompts/`:
+  - `QWEN38-Local_01_f1feb28f_prompt.md` a `QWEN38-Local_12_1e5af4ec_prompt.md`.
+- Nenhum arquivo de código da aplicação foi modificado.
+- Registro anexado em `mauricio_temp/G15_LLM`.

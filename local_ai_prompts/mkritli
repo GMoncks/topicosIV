@@ -1,0 +1,358 @@
+# Local AI Prompts — Log (mkritli)
+
+---
+
+## Prompt
+> Read the file implementation_plan_category_filter and implement the phase 1
+
+---
+
+## Output — Phase 1 (TDD Cycle 1): Backend — Game Classification
+
+### 1. Scope
+Phase 1 of the plan = **TDD Cycle 1 — Backend: Game Classification** (RED → GREEN → REFACTOR):
+- RED: failing tests in `services/store-service/tests/test_category_classification.py`
+  (CAT-UNIT-01..06, CAT-INT-01..02)
+- GREEN: implement `CategoryService` + backfill on seed
+- REFACTOR: keep the full suite green
+
+### 2. Initial State Found
+- **RED already present**: `tests/test_category_classification.py` existed with all 8 tests.
+- **Partial GREEN**: `app/services/category_service.py` already existed (`CategoryService` with
+  `normalize_category`, `classify_game`, `backfill_missing_categories`). The 6 unit tests passed.
+- **2 integration tests FAILED**:
+  1. `test_backfill_missing_categories` → `IntegrityError: NOT NULL constraint failed` — the test
+     inserts a game with `category=None`, but `Game.category` was `nullable=False`.
+  2. `test_seed_backfills_missing_categories` → `AssertionError: Esperado 'Simulação', obtido: ''` —
+     `seed_games()` never triggered the backfill, so an orphan game kept its empty category.
+
+### 3. Changes Made (minimal GREEN)
+| File | Change |
+|---|---|
+| `services/store-service/app/models/game.py` | `category` column changed from `nullable=False` to `nullable=True` so legacy/orphan records (missing category) can exist and be backfilled. |
+| `services/store-service/app/db/seed.py` | Imported `CategoryService` and called `CategoryService.backfill_missing_categories(db)` at the end of `seed_games()` (after the commit), so the seed flow classifies games with missing/empty categories and normalizes non-canonical ones. |
+
+No changes to `category_service.py` (already correct) or to the tests (RED was already written).
+
+### 4. Verification
+- `python -m pytest tests/test_category_classification.py -v` → **8 passed** (was 6 passed / 2 failed).
+- Full regression `python -m pytest tests/ -q` → **99 passed**, no regressions.
+- Boot smoke test (fresh SQLite via `TestClient` lifespan): `GET /games` → 200, 25 games,
+  **0 games with empty/None category**, distinct categories:
+  `Aventura, Ação, Casual, Corrida, Estratégia, RPG, Simulação, Terror, Tiro`.
+
+### 5. Notes / Decisions
+- Making `category` nullable is safe: the API response schemas (`GameListItemResponse`,
+  `GameDetailResponse`) still declare `category: str`, and the seed/backfill guarantees every
+  catalog game ends up with a non-empty canonical category at boot. The nullable column only
+  represents the transient "unclassified" state that the backfill resolves.
+- The backfill is idempotent: already-classified games are preserved (only normalized if
+  non-canonical), so repeated boots do not reclassify.
+- Phase 1 is complete (RED → GREEN → REFACTOR). Next: Phase 2 (Backend — category filter
+  improvements + `GET /games/categories` endpoint).
+
+
+---
+
+## Prompt
+> analise o codigo feito para filtro de categorias implementado, me diga como subir ele localmente e quais scenarios de teste devo fazer manualmente
+
+---
+
+## Output — Análise da Implementação do Filtro de Categorias, Execução Local e Cenários de Teste Manual
+
+### 1. Análise do Código Implementado (`feat/category-filter`)
+Foram revisados todos os arquivos novos e modificados no backend, frontend e suíte de testes:
+- **Backend (`store-service`)**:
+  - `services/store-service/app/services/category_service.py`: implementa normalização canônica (`normalize_category`), classificação score-based por tags (`classify_game`), listagem de categorias distintas com contagem ordenada decrescentemente (`get_distinct_categories`) e migração/backfill idempotente (`backfill_missing_categories`).
+  - `services/store-service/app/api/routes.py`: adiciona `GET /games/categories` antes de `GET /games/{game_id}` (evitando colisão de rota / erro 422).
+  - `services/store-service/app/db/seed.py` e `app/models/game.py`: `Game.category` alterado para `nullable=True` para permitir backfill de registros legados/órfãos; `seed_games()` dispara `CategoryService.backfill_missing_categories(db)`.
+  - `gateway/app/main.py`: já faz proxy de `/api/games/{path:path}` (GET/OPTIONS) para o `store-service`, cobrindo `/api/games/categories` sem alterações extras.
+- **Frontend (`frontend`)**:
+  - `frontend/src/api/client.ts`: adiciona `GameCategoryResponse` e `storeApi.getCategories()`.
+  - `frontend/src/types/index.ts` e `frontend/src/components/GameCard.tsx`: adiciona `gameCategory?: string` em `GameItem` para separar o gênero do jogo do tipo de item (`category: 'JOGO'`), exibindo o gênero real no badge do card (`data-testid="game-card-category"`).
+  - `frontend/src/components/CategoryFilter.tsx`: componente acessível (`role="group"`, `aria-pressed`) com chip `"Todos"` (total) e chips por categoria com contagem e toggle (clicar novamente deseleciona).
+  - `frontend/src/pages/Store.tsx`: carrega categorias, passa `category` para `storeApi.listGames`, reseta `currentPage` para 1 ao trocar filtro, mantém fallback client-side no `useMemo` e degrada silenciosamente se `/api/games/categories` falhar.
+- **Pontos de atenção identificados na análise**:
+  1. `StoreService.list_games` usa `Game.category.ilike(category.strip())`: em SQLite, `LIKE/ILIKE` só é case-insensitive para caracteres ASCII (ex.: `ação` vs `Ação` com acento pode diferir se o case do caractere acentuado variar) e uma string só com espaços (`"   "`) passa no `if category:` e filtra por `""` retornando lista vazia.
+  2. Em `Store.tsx`, a barra `CategoryFilter` continua visível nas subabas **Lista de Desejos (`wishlist`)** e **Promoções (`promotions`)** exibindo as contagens do catálogo completo (e no `useMemo`, os `return` antecipados de `wishlist`/`promotions` delegam o filtro de categoria apenas ao backend).
+  3. Em `Store.tsx`, o estado vazio só exibe texto específico para `searchQuery`, mostrando o genérico `"Nenhum título por aqui."` quando uma categoria não possui resultados (ou em combinação com Wishlist/Promoções).
+  4. No modo nativo (sem Docker), `frontend/vite.config.ts` não configura proxy para `/api`, exigindo `VITE_API_GATEWAY_URL=http://localhost:8000` ao rodar `npm run dev`.
+
+### 2. Instruções de Execução Local e Cenários de Teste Manual
+- Documentadas as duas formas de subir localmente:
+  - **Opção A (Recomendada — Docker Compose)**: `docker compose up --build auth-service store-service library-service social-service market-service ugc-service gateway frontend` (evitando subir `cloudflared` sem `TUNNEL_TOKEN`), acessando `http://localhost:3000`.
+  - **Opção B (Nativa para dev rápido)**: rodar `store-service` (`:8002`), `gateway` (`:8000`) e `frontend` (`VITE_API_GATEWAY_URL=http://localhost:8000 npm run dev` na `:3000`).
+- Listados cenários de teste manual cobrindo: barra de categorias e ordenação/contagens, seleção/troca/toggle e botão `"Todos"`, badges nos cards, combinação com busca global, reset de paginação, interação com subabas (Promoções e Wishlist), testes diretos na API (case-insensitive, trim, categoria inexistente, ordenação de rota `/games/categories` vs `/games/{id}`) e resiliência/acessibilidade.
+- Nenhuma alteração de código funcional foi realizada (apenas análise e registro obrigatório em `local_ai_prompts/mkritli`).
+
+
+---
+
+## Prompt
+> rodo o projeto para mim
+
+---
+
+## Output — Inicialização Local do Projeto MIST via Docker Compose
+
+### 1. Decisão Técnica
+- Optou-se pela subida completa via **Docker Compose** com `--build` (para incluir as alterações locais mais recentes) dos 8 serviços da aplicação (`auth-service`, `store-service`, `library-service`, `social-service`, `market-service`, `ugc-service`, `gateway` e `frontend`), excluindo intencionalmente o serviço `cloudflared` por depender de `TUNNEL_TOKEN` (túnel de produção).
+
+### 2. Execução e Verificação
+- Comando executado:
+  ```bash
+  docker compose up -d --build auth-service store-service library-service social-service market-service ugc-service gateway frontend
+  ```
+- Todos os 8 containers iniciaram com status `Up` (`docker compose ps`).
+- Health check HTTP validado:
+  - `http://localhost:3000/` → `200 OK`
+  - `http://localhost:3000/api/games/categories` → `200 OK` (retornando as 9 categorias do catálogo com suas contagens).
+- Nenhuma alteração de código da aplicação foi feita (apenas registro obrigatório neste arquivo).
+
+
+---
+
+## Prompt
+> qual users ja vem com dados? existe um mauricio salvo?
+
+---
+
+## Output — Consulta de Usuários Seeded no Banco
+
+### 1. Verificação Realizada
+- Consultado [usuarios.txt](usuarios.txt), `services/auth-service/app/db/seed_users.py` e diretamente a tabela `users` no banco SQLite em execução dentro do container `mist-auth-service` (`/app/app/data/auth.db`).
+
+### 2. Resultado
+- **Sim, existe um usuário Mauricio salvo** (Usuário #1):
+  - **Username:** `mkritli`
+  - **E-mail:** `mauricio@live.com`
+  - **Senha:** `Password@123`
+  - **Nível:** 12 | **Saldo:** R$ 450,00 | **Pontos:** 3500 pts | **Biblioteca:** 6 jogos (Elden Ring, Baldur's Gate 3, Cyberpunk 2077, The Blood of the Dawnwalker, Hollow Knight: Silksong e MIST Forca).
+- **Todos os 6 usuários já populados no banco** (todos com senha `Password@123`):
+  1. `mkritli` (`mauricio@live.com`) — Nível 12, R$ 450,00
+  2. `gabriel_t800` (`gabriel@mistgames.com`) — Nível 24, R$ 1.250,00
+  3. `sarah_connor` (`sarah.connor@sky.net`) — Nível 8, R$ 380,00
+  4. `lucas_speed` (`lucas.speed@speedrun.io`) — Nível 6, R$ 85,00
+  5. `elena_rpg` (`elena.rostova@questguild.org`) — Nível 15, R$ 740,00
+  6. `novato_mist` (`novato@mist.com`) — Nível 1, R$ 200,00
+- Nenhuma alteração de código da aplicação foi feita (apenas consulta e registro obrigatório neste arquivo).
+
+
+---
+
+## Prompt
+> unica coisa q quero q implemente para mim: Ajuste os contadores (numero de jogos dentro de cada balao de filtro) conforme a aba (destaques, lista de desejos e promocoes) que o usuario selecionou e quantos e quais jogos possuem naquela aba
+
+---
+
+## Output — Ajuste Dinâmico de Categorias e Contadores por Subaba na Loja
+
+### 1. Decisões Técnicas e Arquiteturais
+- Em `frontend/src/pages/Store.tsx`:
+  - Adicionado o estado `catalogGames` para manter a lista base de jogos sem filtro de categoria (`!selectedCategory`), garantindo que ao clicar em um chip de categoria dentro de **Lista de Desejos** ou **Promoções** os demais chips e suas contagens não desapareçam nem sejam zerados.
+  - Criado o memo `displayedCategories`:
+    - Na aba **`destaques`**: mantém as categorias e contagens retornadas pela API (`GET /api/games/categories`).
+    - Nas abas **`wishlist`** e **`promotions`**: filtra `catalogGames` apenas pelos jogos pertencentes à subaba ativa (favoritados ou com `discountPercentage > 0`), agrupa por `gameCategory` (ignorando vazios) e ordena por contagem decrescente com desempate alfabético (`pt-BR`). O chip `"Todos"` automaticamente soma essas contagens.
+    - Quando uma subaba não possui jogos (ex.: wishlist vazia), `displayedCategories` fica vazio e a barra de filtro é ocultada.
+  - Adicionado reset automático de `selectedCategory` para `null` ao trocar de subaba (`activeSubTab`) e também caso a categoria ativa deixe de ter jogos na subaba (ex.: último jogo daquela categoria removido da Lista de Desejos).
+  - Ajustado `filteredGames` para também aplicar o filtro de `selectedCategory` client-side nas abas `wishlist` e `promotions` (antes havia `return` antecipado que ignorava `selectedCategory` no filtro local).
+
+### 2. Arquivos Modificados
+- `frontend/src/pages/Store.tsx`
+- `frontend/src/pages/Store.test.tsx` (4 novos testes cobrindo Promoções, Lista de Desejos com itens, Lista de Desejos vazia e troca de subaba com reset de filtro).
+
+### 3. Verificação
+- `npx vitest run src/components/CategoryFilter.test.tsx src/pages/Store.test.tsx` → **2 arquivos, 18 testes passando** (6 em `CategoryFilter.test.tsx` + 12 em `Store.test.tsx`).
+
+
+---
+
+## Prompt
+> reinicie o projeto para q ele reflita as modificacoes feitas por voce
+
+---
+
+## Output — Rebuild e Reinicialização do Projeto MIST via Docker Compose
+
+### 1. Decisão Técnica
+- Verificado `git status --short` confirmando modificações locais em `frontend/` e `services/store-service/`.
+- Executado rebuild completo e recriação forçada dos 8 containers da aplicação via Docker Compose (`--build --force-recreate`) para garantir que tanto o build estático do frontend (`tsc && vite build`) quanto o backend (`store-service` e demais serviços) reflitam o código mais recente.
+
+### 2. Execução e Verificação
+- Comando executado:
+  ```bash
+  docker compose up -d --build --force-recreate auth-service store-service library-service social-service market-service ugc-service gateway frontend
+  ```
+- Todos os 8 containers foram reconstruídos e reiniciados com status `Up`.
+- Health check validado em `http://localhost:3000/` (`200 OK`) e `http://localhost:3000/api/games/categories` (`200 OK`).
+- Nenhuma alteração de código da aplicação foi feita nesta etapa (apenas rebuild/restart e registro obrigatório neste arquivo).
+
+
+---
+
+## Prompt
+> faca com que o filtro se comporte da mesma forma na aba destaques como ele se comporta nas abas lista de desejos e promocoes. Arrume tambem os bugs identificados por voce.
+
+---
+
+## Output — Unificação do Comportamento do Filtro em Todas as Subabas e Correção dos Bugs
+
+### 1. Decisões Técnicas e Correções Aplicadas
+1. **Unificação do filtro nas 3 subabas (`frontend/src/pages/Store.tsx`)**:
+   - Removida a divergência entre `destaques` e `wishlist`/`promotions`: agora `displayedCategories` calcula os chips e contadores da mesma forma em **todas** as subabas a partir dos jogos efetivamente presentes na aba (`catalogGames` filtrado por `activeSubTab`), exibindo apenas categorias com contagem > 0 ordenadas por quantidade decrescente (desempate alfabético `pt-BR`) e ocultando a barra quando não houver jogos.
+   - Removido o estado/fetch redundante de `categories` em `Store.tsx` (mantendo o endpoint `GET /games/categories` no backend e `storeApi.getCategories()` no client para compatibilidade).
+   - Estendida a guarda de reset automático de `selectedCategory` (protegida por `!loading`) para todas as subabas.
+2. **Bug de categoria vazia/espaços e acentos case-insensitive no SQLite (`services/store-service/app/services/store_service.py`)**:
+   - `StoreService.list_games` agora verifica `if category and category.strip():` (evitando retornar `[]` para `category="   "`).
+   - Aplica `CategoryService.normalize_category(category)` antes do `Game.category.ilike(...)`, garantindo filtro *case-insensitive* também para caracteres acentuados no SQLite (`AÇÃO`/`ação` → `Ação`, `ESTRATÉGIA` → `Estratégia`, etc.).
+3. **Mensagem de estado vazio contextual (`frontend/src/pages/Store.tsx`)**:
+   - Quando uma categoria está selecionada (com ou sem busca global), exibe mensagens específicas:
+     - `Nenhum título encontrado para "<busca>" na categoria "<categoria>".`
+     - `Nenhum título encontrado na categoria "<categoria>".`
+     - Mantém `Nenhum título por aqui.` quando não há busca nem categoria ativa.
+
+### 2. Arquivos Modificados
+- `services/store-service/app/services/store_service.py`
+- `services/store-service/tests/test_category_filter.py` (2 novos testes: `CAT-INT-06b` e `CAT-INT-05b`)
+- `frontend/src/pages/Store.tsx`
+- `frontend/src/pages/Store.test.tsx` (atualizados `CAT-FE-06` e `CAT-FE-10`)
+- `frontend/e2e/category_filter.spec.ts` (atualizado `E2E-CAT-04`)
+
+### 3. Verificação
+- Backend (`pytest tests/test_category_classification.py tests/test_category_filter.py -v`): **20 passed**.
+- Frontend unitário (`npx vitest run src/components/CategoryFilter.test.tsx src/pages/Store.test.tsx`): **18 passed**.
+- Frontend TypeScript (`npx tsc --noEmit`): **0 erros**.
+
+
+---
+
+## Prompt
+> reinicie o projeto para q ele reflita as modificacoes feitas por voce
+
+---
+
+## Output — Novo Rebuild e Reinicialização do Projeto MIST via Docker Compose
+
+### 1. Decisão Técnica
+- Verificado `git status --short`, identificando alterações atualizadas em `services/store-service/app/services/store_service.py` (além dos demais arquivos modificados em `store-service` e `frontend`).
+- Executado `docker compose up -d --build --force-recreate` para os 8 serviços da aplicação, garantindo imagem e containers atualizados.
+
+### 2. Execução e Verificação
+- Todos os 8 containers foram reconstruídos e iniciados com status `Up`.
+- Health check validado: `http://localhost:3000/` (`200 OK`) e `http://localhost:3000/api/games/categories` (`200 OK`).
+- Nenhuma alteração de código da aplicação foi feita nesta etapa (apenas rebuild/restart e registro obrigatório neste arquivo).
+
+
+---
+
+## Prompt
+> otimo, agora comite o codigo e suba ele para uma branch remota
+
+---
+
+## Output — Commit e Push na Branch Remota `feat/category-filter`
+
+### 1. Decisões
+- Mantida a branch atual `feat/category-filter` (criada a partir de `dev`).
+- Selecionados para commit apenas os arquivos da implementação do filtro de categorias (backend, frontend, testes unitários/integração/E2E), a atualização de `AGENTS.md` e o log `local_ai_prompts/mkritli`.
+- Deixados fora do commit (não rastreados) arquivos temporários/locais de análise (`mauricio_temp/`, `implementation_plan_category_filter`, `analise_comparativa_planejamento_e_codigo_qwen.md` e `local_ai_prompts/QWEN38-Local_*.md`).
+
+### 2. Ações Executadas
+- `git add` nos arquivos da feature + `AGENTS.md` + `local_ai_prompts/mkritli`.
+- `git commit` na branch `feat/category-filter`.
+- `git push -u origin feat/category-filter`.
+
+
+---
+
+## Prompt
+> otimo, agora comite o codigo e suba ele para uma branch remota
+
+---
+
+## Output — Commit e Push na Branch Remota `feat/category-filter`
+
+### 1. Decisões
+- Mantida a branch atual `feat/category-filter` (criada a partir de `dev`).
+- Selecionados para commit apenas os arquivos da implementação do filtro de categorias (backend, frontend, testes unitários/integração/E2E), a atualização de `AGENTS.md` e o log `local_ai_prompts/mkritli`.
+- Deixados fora do commit (não rastreados) arquivos temporários/locais de análise (`mauricio_temp/`, `implementation_plan_category_filter`, `analise_comparativa_planejamento_e_codigo_qwen.md` e `local_ai_prompts/QWEN38-Local_*.md`).
+
+### 2. Ações Executadas
+- `git add` nos arquivos da feature + `AGENTS.md` + `local_ai_prompts/mkritli`.
+- `git commit` na branch `feat/category-filter`.
+- `git push -u origin feat/category-filter`.
+
+
+---
+
+## Prompt
+> agora quero q voce atualize a branch local com o codigo da dev do repositorio remoto
+
+---
+
+## Output — Rebase da Branch Local `feat/category-filter` sobre `origin/dev`
+
+### 1. Ações Executadas
+- `git fetch origin dev` (trouxe os novos commits de `origin/dev` até `10213b5`, incluindo o PR #125 de trailers).
+- `git rebase --autostash origin/dev` (conforme orientação do usuário para usar rebase em vez de merge): rebase aplicado sem conflitos sobre `origin/dev`.
+- Reexecução das suítes de testes do filtro de categorias (backend + frontend) para validar integridade após o rebase.
+
+### 2. Observação
+- Como o histórico da branch local `feat/category-filter` foi reescrito pelo rebase, para sincronizar a branch remota será necessário `git push --force-with-lease origin feat/category-filter` (não executado automaticamente por não ter sido solicitado).
+
+
+---
+
+## Prompt
+> atualize o repo remoto
+
+---
+
+## Output — Atualização da Branch Remota `origin/feat/category-filter`
+
+### 1. Ações Executadas
+- Incorporadas as últimas entradas de `local_ai_prompts/mkritli` ao commit rebased (`git add local_ai_prompts/mkritli` + `git commit --amend --no-edit`).
+- Sincronizada a branch remota com `git push --force-with-lease origin feat/category-filter`.
+
+
+---
+
+## Prompt
+> pq voce nao subiu os arquivos q estao como reade for commit?
+
+---
+
+## Output — Explicação sobre os Arquivos Não Rastreados Mantidos Fora do Commit
+- Explicado que os arquivos restantes em `git status` (`analise_comparativa_planejamento_e_codigo_qwen.md`, `implementation_plan_category_filter`, `mauricio_temp/` e `local_ai_prompts/QWEN38-Local_01..12_*.md`) foram deixados propositalmente fora do commit por parecerem arquivos temporários/pessoais de planejamento/análise e para seguir a convenção de `AGENTS.md` (`local_ai_prompts/<username>` sem extensão `.md`).
+- Perguntado ao usuário quais deles (ou se todos) devem ser commitados e enviados para a branch remota.
+
+
+---
+
+## Prompt
+> sim, faca o commit e push deles
+
+---
+
+## Output — Commit e Push dos Arquivos de Planejamento, Análise e Prompts Locais
+- Adicionados e commitados na branch `feat/category-filter`: `analise_comparativa_planejamento_e_codigo_qwen.md`, `implementation_plan_category_filter`, `mauricio_temp/`, `local_ai_prompts/QWEN38-Local_01..12_*.md` e a atualização de `local_ai_prompts/mkritli`.
+- Enviado para `origin/feat/category-filter` via `git push origin feat/category-filter`.
+
+
+---
+
+## Prompt
+> reinicie o projeto para q ele reflita as modificacoes feitas por voce
+
+---
+
+## Output — Rebuild e Reinicialização do Projeto MIST via Docker Compose
+
+### 1. Decisão Técnica
+- Executado `docker compose up -d --build --force-recreate` para os 8 serviços da aplicação (`auth-service`, `store-service`, `library-service`, `social-service`, `market-service`, `ugc-service`, `gateway` e `frontend`) para garantir que as imagens e containers reflitam o estado atual do repositório.
+
+### 2. Execução e Verificação
+- Todos os 8 containers foram reconstruídos e reiniciados com status `Up`.
+- Health check validado em `http://localhost:3000/` e endpoints da API.
+- Nenhuma alteração de código da aplicação foi feita nesta etapa (apenas rebuild/restart e registro obrigatório neste arquivo).

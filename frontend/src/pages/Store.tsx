@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { CuratorSection } from '../components/CuratorSection';
 import { GameCard } from '../components/GameCard';
 import { PaginationSelector } from '../components/PaginationSelector';
+import { CategoryFilter, GameCategoryCount } from '../components/CategoryFilter';
 import { GameDetailModal } from '../components/GameDetailModal';
 import { CheckoutModal } from '../components/CheckoutModal';
 import { GameItem } from '../types';
@@ -22,6 +23,7 @@ function mapApiToGameItem(apiGame: GameApiResponse): GameItem {
     id: String(apiGame.id),
     title: apiGame.title,
     category: 'JOGO',
+    gameCategory: apiGame.category,
     publisherOrParent: apiGame.publisher,
     tags: apiGame.tags?.join(', '),
     image: apiGame.banner_url || `https://placehold.co/400x200/1e3a8a/fff?text=${encodeURIComponent(apiGame.title)}`,
@@ -40,8 +42,12 @@ export const Store: React.FC<StoreProps> = ({
   const [selectedGameId, setSelectedGameId] = useState<number | null>(null);
   const [selectedGameRelevantInfo, setSelectedGameRelevantInfo] = useState<string | null>(null);
   const [games, setGames] = useState<GameItem[]>([]);
+  const [catalogGames, setCatalogGames] = useState<GameItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Phase 4 — TDD Cycle 4: filtro por categoria (derivado dinamicamente dos jogos da subaba ativa)
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   // Estados reativos de paginação (múltiplos de 4 para grid de 4 colunas)
   const [pageSize, setPageSize] = useState<number>(8);
@@ -95,15 +101,23 @@ export const Store: React.FC<StoreProps> = ({
         params.search = searchQuery.trim();
       }
 
+      if (selectedCategory) {
+        params.category = selectedCategory;
+      }
+
       const apiGames = await storeApi.listGames(params);
-      setGames(apiGames.map(mapApiToGameItem));
+      const mappedGames = apiGames.map(mapApiToGameItem);
+      setGames(mappedGames);
+      if (!selectedCategory) {
+        setCatalogGames(mappedGames);
+      }
     } catch (err) {
       console.error('Erro ao carregar jogos:', err);
       setError('Não foi possível carregar o catálogo. Verifique se os serviços estão em execução.');
     } finally {
       setLoading(false);
     }
-  }, [searchQuery]);
+  }, [searchQuery, selectedCategory]);
 
   useEffect(() => {
     fetchGames();
@@ -139,13 +153,20 @@ export const Store: React.FC<StoreProps> = ({
     };
   }, []);
 
+  // Reseta a categoria selecionada ao trocar de subaba (Destaques / Lista de Desejos / Promoções)
+  useEffect(() => {
+    setSelectedCategory(null);
+  }, [activeSubTab]);
+
   // Reseta para a página 1 ao alternar filtros ou buscar
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, activeSubTab]);
+  }, [searchQuery, activeSubTab, selectedCategory]);
 
-  const filteredGames = useMemo(() => {
-    return games.filter(game => {
+  // Calcula as categorias e contagens de forma uniforme para todas as subabas
+  // (Destaques, Lista de Desejos e Promoções) a partir dos jogos efetivamente presentes na aba
+  const displayedCategories = useMemo<GameCategoryCount[]>(() => {
+    const tabGames = catalogGames.filter(game => {
       const gameIdNum = Number(game.id);
       const isWishlisted = wishlistIds.has(gameIdNum) || game.isWishlist;
       if (activeSubTab === 'wishlist') {
@@ -156,7 +177,47 @@ export const Store: React.FC<StoreProps> = ({
       }
       return true;
     });
-  }, [games, activeSubTab, wishlistIds]);
+
+    const countsByCategory = new Map<string, number>();
+    for (const game of tabGames) {
+      const cat = game.gameCategory?.trim();
+      if (!cat) continue;
+      countsByCategory.set(cat, (countsByCategory.get(cat) || 0) + 1);
+    }
+
+    return Array.from(countsByCategory.entries())
+      .map(([category, count]) => ({ category, count }))
+      .sort((a, b) => b.count - a.count || a.category.localeCompare(b.category, 'pt-BR'));
+  }, [activeSubTab, catalogGames, wishlistIds]);
+
+  // Se a categoria selecionada deixar de existir na subaba (ex.: último item removido da wishlist), volta para "Todos"
+  useEffect(() => {
+    if (
+      !loading &&
+      selectedCategory &&
+      !displayedCategories.some(item => item.category === selectedCategory)
+    ) {
+      setSelectedCategory(null);
+    }
+  }, [loading, displayedCategories, selectedCategory]);
+
+  const filteredGames = useMemo(() => {
+    return games.filter(game => {
+      const gameIdNum = Number(game.id);
+      const isWishlisted = wishlistIds.has(gameIdNum) || game.isWishlist;
+      if (activeSubTab === 'wishlist' && !isWishlisted) {
+        return false;
+      }
+      if (activeSubTab === 'promotions' && (game.discountPercentage || 0) <= 0) {
+        return false;
+      }
+      // Filtro por categoria (client-side, espelhando o filtro server-side da API)
+      if (selectedCategory && game.gameCategory !== selectedCategory) {
+        return false;
+      }
+      return true;
+    });
+  }, [games, activeSubTab, wishlistIds, selectedCategory]);
 
   // Cálculos reativos de fatiamento
   const totalGames = filteredGames.length;
@@ -284,7 +345,7 @@ export const Store: React.FC<StoreProps> = ({
           <PaginationSelector
             pageSize={pageSize}
             onPageSizeChange={handlePageSizeChange}
-            options={[4, 8, 12, 24, 40, 100]}
+            options={[1, 4, 8, 12, 24, 40, 100]}
             disabled={loading || totalGames === 0}
           />
 
@@ -313,6 +374,17 @@ export const Store: React.FC<StoreProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Phase 4 — TDD Cycle 4: barra de filtro por categoria (chips com contagem por subaba) */}
+      {displayedCategories.length > 0 && (
+        <div className="mb-6" data-testid="category-filter-bar">
+          <CategoryFilter
+            categories={displayedCategories}
+            selected={selectedCategory}
+            onSelect={setSelectedCategory}
+          />
+        </div>
+      )}
 
       {/* Grid de Cards Paginação Reativa */}
       {loading ? (
@@ -348,9 +420,13 @@ export const Store: React.FC<StoreProps> = ({
         <div className="text-center py-12 bg-brand-card/40 rounded-2xl border border-gray-800">
           <i className="fa-solid fa-ghost text-4xl text-gray-600 mb-3"></i>
           <p className="text-gray-400 font-medium">
-            {searchQuery.trim()
-              ? `Nenhum título encontrado para "${searchQuery}".`
-              : 'Nenhum título por aqui.'}
+            {searchQuery.trim() && selectedCategory
+              ? `Nenhum título encontrado para "${searchQuery.trim()}" na categoria "${selectedCategory}".`
+              : searchQuery.trim()
+                ? `Nenhum título encontrado para "${searchQuery.trim()}".`
+                : selectedCategory
+                  ? `Nenhum título encontrado na categoria "${selectedCategory}".`
+                  : 'Nenhum título por aqui.'}
           </p>
         </div>
       )}

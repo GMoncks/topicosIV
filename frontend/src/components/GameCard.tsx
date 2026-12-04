@@ -59,9 +59,12 @@ export const GameCard: React.FC<GameCardProps> = ({
             </div>
           ) : (
             <div className="absolute top-2 left-2 z-10">
-              <Tooltip content={`Categoria: ${game.category}`} position="bottom" align="left">
-                <div className="bg-brand-green/90 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-emerald-200 border border-emerald-500/40 shadow-md">
-                  {game.category}
+              <Tooltip content={`Categoria: ${game.gameCategory || game.category}`} position="bottom" align="left">
+                <div
+                  data-testid="game-card-category"
+                  className="bg-brand-green/90 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-emerald-200 border border-emerald-500/40 shadow-md"
+                >
+                  {game.gameCategory || game.category}
                 </div>
               </Tooltip>
             </div>

@@ -2,6 +2,7 @@ from datetime import date
 from typing import List, Dict, Any
 from sqlalchemy.orm import Session
 from app.models.game import Game
+from app.services.category_service import CategoryService
 
 SEED_GAMES: List[Dict[str, Any]] = [
     {
@@ -21,7 +22,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Bandai Namco",
         "publisher": "Steam Imported",
         "review_score": 9.1,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=te73UInH8H8'
     },
     {
         "title": "Orbitals",
@@ -40,7 +42,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Frontier Wave",
         "publisher": "Steam Imported",
         "review_score": 8.5,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=sAaJmrRIQrA'
     },
     {
         "title": "Onimusha: Way of the Sword",
@@ -59,7 +62,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Capcom",
         "publisher": "Steam Imported",
         "review_score": 8.9,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=pfMJY5qOVPg'
     },
     {
         "title": "Marvel's Wolverine",
@@ -78,7 +82,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Sony Interactive Entertainment",
         "publisher": "Steam Imported",
         "review_score": 9.4,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=3Z42tBfBLJY'
     },
     {
         "title": "Fire Emblem: Fortune's Weave",
@@ -97,7 +102,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Nintendo",
         "publisher": "Steam Imported",
         "review_score": 8.8,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=j6eNaiftiWE'
     },
     {
         "title": "Silent Hill: Townfall",
@@ -116,7 +122,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Konami",
         "publisher": "Steam Imported",
         "review_score": 8.7,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=9VjP6RyfGrQ'
     },
     {
         "title": "Control Resonant",
@@ -135,7 +142,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Remedy Entertainment",
         "publisher": "Steam Imported",
         "review_score": 9.3,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=WhQm-ExRz60'
     },
     {
         "title": "The Witcher 3: Wild Hunt — Remastered",
@@ -154,7 +162,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "CD PROJEKT RED",
         "publisher": "Steam Imported",
         "review_score": 9.8,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=OlmuIckOX0c'
     },
     {
         "title": "Wardogs",
@@ -173,7 +182,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Vanguard Studios",
         "publisher": "Steam Imported",
         "review_score": 8.2,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=Vz-SiC4hfNE'
     },
     {
         "title": "Hollow Knight: Silksong",
@@ -192,7 +202,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Team Cherry",
         "publisher": "Steam Imported",
         "review_score": 9.7,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=6XGeJwsUP9c'
     },
     {
         "title": "Elden Ring: Shadow of the Erdtree",
@@ -211,7 +222,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "FromSoftware",
         "publisher": "Steam Imported",
         "review_score": 9.6,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=qLZenOn7WUo'
     },
     {
         "title": "Cyberpunk 2077: Phantom Liberty",
@@ -230,7 +242,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "CD PROJEKT RED",
         "publisher": "Steam Imported",
         "review_score": 9.2,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=sJbexcm4Trk'
     },
     {
         "title": "Baldur's Gate 3",
@@ -249,7 +262,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Larian Studios",
         "publisher": "Steam Imported",
         "review_score": 9.9,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=1T22wNvoNiU'
     },
     {
         "title": "MIST Forca",
@@ -323,7 +337,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Rockstar Games",
         "publisher": "Rockstar Games",
         "review_score": 9.7,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=eaW0tYpxyp0'
     },
     {
         "title": "God of War Ragnarök",
@@ -342,7 +357,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Santa Monica Studio",
         "publisher": "PlayStation Publishing",
         "review_score": 9.6,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=hfJ4Km46A-0'
     },
     {
         "title": "Hades II",
@@ -361,7 +377,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Supergiant Games",
         "publisher": "Supergiant Games",
         "review_score": 9.8,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=ppEKFy83w-o'
     },
     {
         "title": "Forza Horizon 5",
@@ -380,7 +397,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Playground Games",
         "publisher": "Xbox Game Studios",
         "review_score": 9.1,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=FYH9n37B7Yw'
     },
     {
         "title": "Dead Cells",
@@ -398,7 +416,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Motion Twin",
         "publisher": "Motion Twin",
         "review_score": 9.4,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=gX4cGcwmdsY'
     },
     {
         "title": "Stardew Valley",
@@ -416,7 +435,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "ConcernedApe",
         "publisher": "ConcernedApe",
         "review_score": 9.9,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=ot7uXNQskhs'
     },
     {
         "title": "Resident Evil 4 — Remake",
@@ -435,7 +455,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "CAPCOM",
         "publisher": "CAPCOM",
         "review_score": 9.6,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=E69tKrfEQag'
     },
     {
         "title": "Portal 2",
@@ -453,7 +474,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Valve",
         "publisher": "Valve",
         "review_score": 9.9,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=tax4e4hBBZc'
     },
     {
         "title": "Black Myth: Wukong",
@@ -472,7 +494,8 @@ SEED_GAMES: List[Dict[str, Any]] = [
         "developer": "Game Science",
         "publisher": "Game Science",
         "review_score": 9.3,
-        "game_file": None
+        "game_file": None,
+        "trailer_url": 'https://www.youtube.com/watch?v=u83VdXAVq08'
     }
 ]
 
@@ -516,11 +539,20 @@ def seed_games(db: Session) -> int:
                 existing.discount_percentage = game_data.get("discount_percentage", 0)
                 updated = True
 
+            # Trailer: preenche só se o jogo ainda não tiver um (bancos criados antes da coluna)
+            if not existing.trailer_url and game_data.get("trailer_url"):
+                existing.trailer_url = game_data["trailer_url"]
+                updated = True
+
             if updated:
                 changes_count += 1
 
     if changes_count > 0:
         db.commit()
+
+    # Backfill (Phase 1 — TDD Cycle 1): classifica jogos com categoria ausente/vazia
+    # e normaliza categorias fora da forma canônica.
+    CategoryService.backfill_missing_categories(db)
 
     return changes_count
 
@@ -534,3 +566,63 @@ if __name__ == "__main__":
         print(f"Seed concluída com sucesso: {added} jogos inseridos/atualizados.")
     finally:
         db.close()
+
+
+# ---------------------------------------------------------------------------
+# Trailers verificados via YouTube oEmbed API
+# ---------------------------------------------------------------------------
+TRAILER_UPDATES = {
+    "The Blood of the Dawnwalker": "https://www.youtube.com/watch?v=te73UInH8H8",
+    "Orbitals": "https://www.youtube.com/watch?v=sAaJmrRIQrA",
+    "Onimusha: Way of the Sword": "https://www.youtube.com/watch?v=pfMJY5qOVPg",
+    "Marvel's Wolverine": "https://www.youtube.com/watch?v=3Z42tBfBLJY",
+    "Fire Emblem: Fortune's Weave": "https://www.youtube.com/watch?v=j6eNaiftiWE",
+    "Silent Hill: Townfall": "https://www.youtube.com/watch?v=9VjP6RyfGrQ",
+    "Control Resonant": "https://www.youtube.com/watch?v=WhQm-ExRz60",
+    "The Witcher 3: Wild Hunt — Remastered": "https://www.youtube.com/watch?v=OlmuIckOX0c",
+    "Wardogs": "https://www.youtube.com/watch?v=Vz-SiC4hfNE",
+    "Hollow Knight: Silksong": "https://www.youtube.com/watch?v=6XGeJwsUP9c",
+    "Elden Ring: Shadow of the Erdtree": "https://www.youtube.com/watch?v=qLZenOn7WUo",
+    "Cyberpunk 2077: Phantom Liberty": "https://www.youtube.com/watch?v=sJbexcm4Trk",
+    "Baldur's Gate 3": "https://www.youtube.com/watch?v=1T22wNvoNiU",
+    "Red Dead Redemption 2": "https://www.youtube.com/watch?v=eaW0tYpxyp0",
+    "God of War Ragnarök": "https://www.youtube.com/watch?v=hfJ4Km46A-0",
+    "Hades II": "https://www.youtube.com/watch?v=ppEKFy83w-o",
+    "Forza Horizon 5": "https://www.youtube.com/watch?v=FYH9n37B7Yw",
+    "Dead Cells": "https://www.youtube.com/watch?v=gX4cGcwmdsY",
+    "Stardew Valley": "https://www.youtube.com/watch?v=ot7uXNQskhs",
+    "Resident Evil 4 — Remake": "https://www.youtube.com/watch?v=E69tKrfEQag",
+    "Portal 2": "https://www.youtube.com/watch?v=tax4e4hBBZc",
+    "Black Myth: Wukong": "https://www.youtube.com/watch?v=u83VdXAVq08",
+}
+
+
+def update_trailer_urls() -> int:
+    """Atualiza trailer_url para todos os jogos que já existem no banco."""
+    from app.db.database import SessionLocal
+    db = SessionLocal()
+    try:
+        count = 0
+        for game in db.query(Game).all():
+            if game.title in TRAILER_UPDATES:
+                new_url = TRAILER_UPDATES[game.title]
+                old_url = game.trailer_url
+                if old_url != new_url:
+                    game.trailer_url = new_url
+                    count += 1
+                    print(f"  [update] {game.title}: {old_url} -> {new_url}")
+                else:
+                    print(f"  [ok]     {game.title}: {new_url}")
+            elif game.trailer_url:
+                print(f"  [keep]   {game.title}: {game.trailer_url}")
+        if count > 0:
+            db.commit()
+            print(f"\n{count} trailers atualizados!")
+        else:
+            print("\nNenhuma atualização necessária.")
+        return count
+    finally:
+        db.close()
+
+if __name__ == "__main__":
+    update_trailer_urls()

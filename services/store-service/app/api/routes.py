@@ -10,6 +10,7 @@ from app.schemas.review import ReviewCreate, ReviewResponse, ReviewHelpfulRespon
 from app.schemas.system_review import SystemReviewCreate, SystemReviewResponse
 from app.services.review_service import ReviewService
 from app.services.store_service import StoreService
+from app.services.category_service import CategoryService
 
 router = APIRouter(tags=["Store"])
 
@@ -50,6 +51,20 @@ def list_games(
         limit=limit
     )
     return games
+
+
+@router.get("/games/categories", status_code=status.HTTP_200_OK)
+def list_game_categories(
+    db: Session = Depends(get_db)
+):
+    """
+    Lista as categorias distintas do catálogo com a contagem de jogos de cada uma.
+    Retorna [{"category": "RPG", "count": 5}, ...] ordenado por contagem decrescente.
+
+    IMPORTANTE: esta rota deve ser declarada ANTES de /games/{game_id},
+    caso contrário "categories" seria interpretado como um game_id (int) e retornaria 422.
+    """
+    return CategoryService.get_distinct_categories(db)
 
 
 @router.get("/games/{game_id}", response_model=GameDetailResponse, status_code=status.HTTP_200_OK)

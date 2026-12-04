@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import { ReviewFormModal } from './ReviewFormModal';
 import { ReviewsList } from './ReviewsList';
 import { ScreenshotsGallery } from './ScreenshotsGallery';
+import { GameTrailerModal } from './GameTrailerModal';
 
 interface GameDetailModalProps {
   gameId: number | null;
@@ -37,6 +38,7 @@ const GameDetailModalComponent: React.FC<GameDetailModalProps> = ({
   const [wishlistLoading, setWishlistLoading] = useState(false);
   const [isReviewFormOpen, setIsReviewFormOpen] = useState(false);
   const [myReview, setMyReview] = useState<ReviewApiResponse | null>(null);
+  const [isTrailerModalOpen, setIsTrailerModalOpen] = useState(false);
 
   const { isInCart, toggleCart } = useCart();
   const inCart = game ? isInCart(game.id) : false;
@@ -372,6 +374,40 @@ const GameDetailModalComponent: React.FC<GameDetailModalProps> = ({
                   </div>
                 )}
 
+                {/* Seção de Trailer */}
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-xl font-display font-bold text-white border-b border-gray-800 pb-2 flex items-center gap-2">
+                      <i className="fa-solid fa-film text-red-400"></i>
+                      <span>Trailer</span>
+                    </h3>
+                    {game?.trailer_url && (
+                      <button
+                        type="button"
+                        onClick={() => setIsTrailerModalOpen(true)}
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-red-600/20 hover:bg-red-600/30 border border-red-600/40 text-red-300 rounded-xl text-sm font-semibold transition cursor-pointer"
+                      >
+                        <i className="fa-solid fa-circle-play text-xs"></i>
+                        <span>Assistir Trailer</span>
+                      </button>
+                    )}
+                  </div>
+                  {game?.trailer_url ? (
+                    <div className="aspect-video bg-black/60 rounded-xl flex items-center justify-center border border-gray-800 group cursor-pointer" onClick={() => setIsTrailerModalOpen(true)}>
+                      <div className="flex flex-col items-center gap-3">
+                        <div className="w-16 h-16 rounded-full bg-red-600/80 hover:bg-red-500 flex items-center justify-center transition-all shadow-lg shadow-red-950/40 group-hover:scale-110">
+                          <i className="fa-solid fa-play text-2xl text-white ml-1"></i>
+                        </div>
+                        <p className="text-sm text-gray-400">Clique para assistir o trailer oficial</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="aspect-video bg-black/40 rounded-xl flex items-center justify-center border-2 border-dashed border-gray-800">
+                      <p className="text-sm text-gray-500">Nenhum trailer disponível para este jogo</p>
+                    </div>
+                  )}
+                </div>
+
                 <div>
                   <h3 className="text-xl font-display font-bold text-white mb-4 border-b border-gray-800 pb-2">Sobre este jogo</h3>
                   <div className="prose prose-invert max-w-none text-gray-300 leading-relaxed">
@@ -537,6 +573,15 @@ const GameDetailModalComponent: React.FC<GameDetailModalProps> = ({
           existingReview={myReview}
           onClose={() => setIsReviewFormOpen(false)}
           onSubmitted={handleReviewSubmitted}
+        />
+      )}
+
+      {game && (
+        <GameTrailerModal
+          trailerUrl={game.trailer_url || null}
+          gameTitle={game.title}
+          isOpen={isTrailerModalOpen}
+          onClose={() => setIsTrailerModalOpen(false)}
         />
       )}
     </div>
