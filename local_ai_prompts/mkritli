@@ -314,3 +314,45 @@ Foram revisados todos os arquivos novos e modificados no backend, frontend e su�
 ### 1. Ações Executadas
 - Incorporadas as últimas entradas de `local_ai_prompts/mkritli` ao commit rebased (`git add local_ai_prompts/mkritli` + `git commit --amend --no-edit`).
 - Sincronizada a branch remota com `git push --force-with-lease origin feat/category-filter`.
+
+
+---
+
+## Prompt
+> pq voce nao subiu os arquivos q estao como reade for commit?
+
+---
+
+## Output — Explicação sobre os Arquivos Não Rastreados Mantidos Fora do Commit
+- Explicado que os arquivos restantes em `git status` (`analise_comparativa_planejamento_e_codigo_qwen.md`, `implementation_plan_category_filter`, `mauricio_temp/` e `local_ai_prompts/QWEN38-Local_01..12_*.md`) foram deixados propositalmente fora do commit por parecerem arquivos temporários/pessoais de planejamento/análise e para seguir a convenção de `AGENTS.md` (`local_ai_prompts/<username>` sem extensão `.md`).
+- Perguntado ao usuário quais deles (ou se todos) devem ser commitados e enviados para a branch remota.
+
+
+---
+
+## Prompt
+> sim, faca o commit e push deles
+
+---
+
+## Output — Commit e Push dos Arquivos de Planejamento, Análise e Prompts Locais
+- Adicionados e commitados na branch `feat/category-filter`: `analise_comparativa_planejamento_e_codigo_qwen.md`, `implementation_plan_category_filter`, `mauricio_temp/`, `local_ai_prompts/QWEN38-Local_01..12_*.md` e a atualização de `local_ai_prompts/mkritli`.
+- Enviado para `origin/feat/category-filter` via `git push origin feat/category-filter`.
+
+
+---
+
+## Prompt
+> reinicie o projeto para q ele reflita as modificacoes feitas por voce
+
+---
+
+## Output — Rebuild e Reinicialização do Projeto MIST via Docker Compose
+
+### 1. Decisão Técnica
+- Executado `docker compose up -d --build --force-recreate` para os 8 serviços da aplicação (`auth-service`, `store-service`, `library-service`, `social-service`, `market-service`, `ugc-service`, `gateway` e `frontend`) para garantir que as imagens e containers reflitam o estado atual do repositório.
+
+### 2. Execução e Verificação
+- Todos os 8 containers foram reconstruídos e reiniciados com status `Up`.
+- Health check validado em `http://localhost:3000/` e endpoints da API.
+- Nenhuma alteração de código da aplicação foi feita nesta etapa (apenas rebuild/restart e registro obrigatório neste arquivo).
